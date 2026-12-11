@@ -44,11 +44,16 @@
     .club-item[open] summary { background: #dcfce7; border-bottom: 1px solid #bbf7d0; }
     .club-details { padding: 0.85rem 1rem; background: #ffffff; color: #374151; font-size: 0.95rem; }
 
+    /* Side-by-Side Image Line + Full-Screen Expansion */
+    .gallery-line { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; align-items: flex-start; }
+    .gallery-line img { flex: 1 1 260px; max-width: 100%; height: auto; border-radius: 8px; display: block; }
+
     /* Full-Screen Page View Mode */
     body.page-mode nav,
     body.page-mode main > section:not(.active-page) { display: none; }
-    body.page-mode main { max-width: 1100px; margin: 1.5rem auto; }
+    body.page-mode main { max-width: 100%; width: 100%; margin: 1.5rem auto; padding: 0 1.5rem; }
     body.page-mode section.active-page { min-height: 75vh; padding: 2.25rem; }
+    body.page-mode .gallery-line img { flex: 1 1 360px; }
     .back-bar { display: none; margin-bottom: 1.25rem; }
     body.page-mode .back-bar { display: block; }
     .back-btn { background: #065f46; color: #ecfdf5; border: 1px solid #84cc16; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
@@ -58,7 +63,6 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="menu-wrapper">
       <button class="menu-btn" id="menuToggle" aria-label="Open menu">
@@ -77,7 +81,6 @@
         <a href="#join" data-page="join">Contact us</a>
       </div>
     </div>
-
     <span class="badge">On Air &bull; Campus Media</span>
     <h1>Mbita Broadcasting Corporation</h1>
     <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
@@ -106,10 +109,18 @@
         <li><strong>Friday Roundup:</strong> Sports updates, entertainment, and weekend previews.</li>
       </ul>
     </section>
+
     <section id="mbcs-constitution">
       <h2>MBC's Constitution</h2>
-      <p>The constitution of Mbita Broadcasting Corporation (MBC) outlines our mission, editorial standards, member responsibilities, and leadership structure at Mbita High.<img scr="mbc-photo.jpg" alt="Mbita Broadcasting Corporation photo" style="width: 100%; max-width: 500px; height: auto; border radius: 8xp; margin-top: 0.75rem; display: block"></p>
+      <p>The constitution of Mbita Broadcasting Corporation (MBC) outlines our mission, editorial standards, member responsibilities, and leadership structure at Mbita High.</p>
+      <div class="gallery-line">
+        <img src="mbc-photo.jpg" alt="Mbita Broadcasting Corporation photo">
+        <!-- Add more images into the same line like this:
+        <img src="second-photo.jpg" alt="Second photo description">
+        -->
+      </div>
     </section>
+
     <section id="clubs">
       <h2>Clubs and Societies</h2>
       <p>Mbita School is home to a diverse student body, with learners coming from different backgrounds and various Kenyan counties. These students come together in smaller communities that merge personalities, interests, and ideas into common groups best known as clubs. These clubs bring people together, encourage social networking, and give students a channel to turn their creative and technological ideas into a resource that not only helps them, but also assists others. Here are some of the clubs that Mbita School offers to the student body:</p>
@@ -225,6 +236,5 @@
 
     backHomeBtn.addEventListener('click', showHomePage);
   </script>
-
 </body>
 </html>
