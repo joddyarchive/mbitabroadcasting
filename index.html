@@ -11,7 +11,7 @@
     header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
     header p { color: #d1fae5; max-width: 600px; margin: 0 auto 1.25rem; font-size: 1.1rem; }
     .badge { display: inline-block; background: #84cc16; color: #052e16; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
-    
+
     /* Top-Right Three-Line Menu */
     .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 1000; text-align: left; }
     .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; }
@@ -26,13 +26,34 @@
     nav { background: #065f46; padding: 0.75rem 1rem; text-align: center; }
     nav a { color: #ecfdf5; text-decoration: none; margin: 0 1rem; font-weight: 500; font-size: 0.95rem; }
     nav a:hover { color: #a3e635; }
+
     main { max-width: 850px; margin: 2.5rem auto; padding: 0 1.25rem; }
     section { background: #ffffff; padding: 1.75rem; border-radius: 10px; box-shadow: 0 1px 3px rgba(6, 78, 59, 0.1); margin-bottom: 1.5rem; border-top: 3px solid #84cc16; }
     h2 { color: #064e3b; margin-bottom: 0.75rem; font-size: 1.4rem; border-bottom: 2px solid #d1fae5; padding-bottom: 0.4rem; }
     ul { padding-left: 1.25rem; margin-top: 0.5rem; }
     li { margin-bottom: 0.5rem; }
-    .btn { display: inline-block; background: #16a34a; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; }
+    .btn { display: inline-block; background: #16a34a; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; border: none; cursor: pointer; }
     .btn:hover { background: #15803d; }
+
+    /* Expandable Club Items */
+    .club-item { margin-top: 0.75rem; border: 1px solid #d1fae5; border-left: 4px solid #16a34a; border-radius: 8px; background: #f4fbf7; overflow: hidden; }
+    .club-item summary { list-style: none; cursor: pointer; padding: 0.85rem 1rem; font-weight: 700; color: #064e3b; display: flex; justify-content: space-between; align-items: center; }
+    .club-item summary::-webkit-details-marker { display: none; }
+    .club-item summary::after { content: "+"; font-size: 1.2rem; color: #16a34a; font-weight: 800; }
+    .club-item[open] summary::after { content: "−"; }
+    .club-item[open] summary { background: #dcfce7; border-bottom: 1px solid #bbf7d0; }
+    .club-details { padding: 0.85rem 1rem; background: #ffffff; color: #374151; font-size: 0.95rem; }
+
+    /* Full-Screen Page View Mode */
+    body.page-mode nav,
+    body.page-mode main > section:not(.active-page) { display: none; }
+    body.page-mode main { max-width: 1100px; margin: 1.5rem auto; }
+    body.page-mode section.active-page { min-height: 75vh; padding: 2.25rem; }
+    .back-bar { display: none; margin-bottom: 1.25rem; }
+    body.page-mode .back-bar { display: block; }
+    .back-btn { background: #065f46; color: #ecfdf5; border: 1px solid #84cc16; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .back-btn:hover { background: #064e3b; color: #a3e635; }
+
     footer { text-align: center; padding: 2rem 1rem; color: #4b5563; font-size: 0.9rem; }
   </style>
 </head>
@@ -46,20 +67,51 @@
         <span></span>
       </button>
       <div class="dropdown-menu" id="dropdownMenu">
-        <a href="#mbitas-history">Mbita's history</a>
-        <a href="#meet-our-team">Meet our team</a>
-        <a href="#teaching-staff">Teaching staff</a>
-        <section id="clubs">
+        <a href="#mbitas-history" data-page="mbitas-history">Mbita's history</a>
+        <a href="#meet-our-team" data-page="meet-our-team">Meet our team</a>
+        <a href="#teaching-staff" data-page="teaching-staff">Teaching staff</a>
+        <a href="#clubs" data-page="clubs">Clubs and societies</a>
+        <a href="#event-participants" data-page="event-participants">Event participants</a>
+        <a href="#zest-newspaper" data-page="zest-newspaper">Zest newspaper</a>
+        <a href="#zest-awards" data-page="zest-awards">Zest awards</a>
+        <a href="#join" data-page="join">Contact us</a>
+      </div>
+    </div>
+
+    <span class="badge">On Air &bull; Campus Media</span>
+    <h1>Mbita Broadcasting Corporation</h1>
+    <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#schedule">Broadcasts</a>
+    <a href="#join">Join MBC</a>
+  </nav>
+
+  <main>
+    <div class="back-bar">
+      <button class="back-btn" id="backHomeBtn">&larr; Back to Home</button>
+    </div>
+
+    <section id="about">
+      <h2>About MBC</h2>
+      <p>Mbita Broadcasting Corporation (MBC) brings together student presenters, reporters and editors at Mbita High. We cover school events, produce weekly news updates, and amplify student voices.</p>
+    </section>
+
+    <section id="schedule">
+      <h2>Weekly Program Lineup</h2>
+      <ul>
+        <li><strong>Monday Morning Brief:</strong> Campus news, announcements, and weekly highlights.</li>
+        <li><strong>Friday Roundup:</strong> Sports updates, entertainment, and weekend previews.</li>
+      </ul>
+    </section>
+
+    <section id="clubs">
       <h2>Clubs and Societies</h2>
       <p>Mbita School is home to a diverse student body, with learners coming from different backgrounds and various Kenyan counties. These students come together in smaller communities that merge personalities, interests, and ideas into common groups best known as clubs. These clubs bring people together, encourage social networking, and give students a channel to turn their creative and technological ideas into a resource that not only helps them, but also assists others. Here are some of the clubs that Mbita School offers to the student body:</p>
 
       <details class="club-item">
-        <details class="club-item">
-        <summary>Muslim Society</summary>
-        <div class="club-details">
-          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
-        </div>
-      </details>
         <summary>Amani Club</summary>
         <div class="club-details">
           <p>Promotes peacebuilding, cohesion, conflict resolution, and unity across diverse backgrounds within Mbita School and the wider community.</p>
@@ -83,7 +135,7 @@
       <details class="club-item">
         <summary>Music Club</summary>
         <div class="club-details">
-          <p> nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
+          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
         </div>
       </details>
 
@@ -107,37 +159,13 @@
           <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
         </div>
       </details>
-    </section>
-        <a href="#event-participants">Event participants</a>
-        <a href="#zest-newspaper">Zest newspaper</a>
-        <a href="#zest-awards">Zest awards</a>
-        <a href="#join">Contact us</a>
-      </div>
-    </div>
 
-    <span class="badge">On Air &bull; Campus Media</span>
-    <h1>Mbita Broadcasting Corporation</h1>
-    <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
-  </header>
-
-  <nav>
-    <a href="#about">About</a>
-    <a href="#schedule">Broadcasts</a>
-    <a href="#join">Join MBC</a>
-  </nav>
-
-  <main>
-    <section id="about">
-      <h2>About MBC</h2>
-      <p>Mbita Broadcasting Corporation (MBC) brings together student presenters, reporters and editors at Mbita High. We cover school events, produce weekly news updates, and amplify student voices.</p>
-    </section>
-
-    <section id="schedule">
-      <h2>Weekly Program Lineup</h2>
-      <ul>
-        <li><strong>Monday Morning Brief:</strong> Campus news, announcements, and weekly highlights.</li>
-        <li><strong>Friday Roundup:</strong> Sports updates, entertainment, and weekend previews.</li>
-      </ul>
+      <details class="club-item">
+        <summary>Muslim Society</summary>
+        <div class="club-details">
+          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
+        </div>
+      </details>
     </section>
 
     <section id="join">
@@ -154,6 +182,7 @@
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const dropdownMenu = document.getElementById('dropdownMenu');
+    const backHomeBtn = document.getElementById('backHomeBtn');
 
     menuToggle.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -163,6 +192,35 @@
     document.addEventListener('click', () => {
       dropdownMenu.classList.remove('open');
     });
+
+    function showHomePage() {
+      document.body.classList.remove('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPageSection(targetId) {
+      const targetSection = document.getElementById(targetId);
+      if (!targetSection) return;
+      document.body.classList.add('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      targetSection.classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownMenu.classList.remove('open');
+        openPageSection(link.getAttribute('data-page'));
+      });
+    });
+
+    backHomeBtn.addEventListener('click', showHomePage);
   </script>
 
 </body>
