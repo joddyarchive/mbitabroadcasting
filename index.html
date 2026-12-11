@@ -4,13 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mbita Broadcasting Corporation (MBC)</title>
- <style>
+  <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; background: #f4fbf7; line-height: 1.6; }
-    header { background: #064e3b; color: #ffffff; padding: 3.5rem 1.5rem; text-align: center; }
+    header { position: relative; background: #064e3b; color: #ffffff; padding: 3.5rem 1.5rem; text-align: center; }
     header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
-    header p { color: #d1fae5; max-width: 600px; margin: 0 auto 1.25rem; }
-    .badge { display: inline-block; background: #84cc16; color: #052e16; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+    header p { color: #d1fae5; max-width: 600px; margin: 0 auto 1.25rem; font-size: 1.1rem; }
+    .badge { display: inline-block; background: #84cc16; color: #052e16; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+    
+    /* Top-Right Three-Line Menu */
+    .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 1000; text-align: left; }
+    .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; }
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .menu-btn span { display: block; width: 26px; height: 3px; background: #ffffff; border-radius: 2px; }
+    .dropdown-menu { display: none; position: absolute; right: 0; top: 44px; background: #065f46; min-width: 220px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); overflow: hidden; border: 1px solid #84cc16; }
+    .dropdown-menu.open { display: flex; flex-direction: column; }
+    .dropdown-menu a { color: #ecfdf5; text-decoration: none; padding: 0.75rem 1.15rem; font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid rgba(209, 250, 229, 0.15); }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover { background: #064e3b; color: #a3e635; }
+
     nav { background: #065f46; padding: 0.75rem 1rem; text-align: center; }
     nav a { color: #ecfdf5; text-decoration: none; margin: 0 1rem; font-weight: 500; font-size: 0.95rem; }
     nav a:hover { color: #a3e635; }
@@ -23,15 +35,30 @@
     .btn:hover { background: #15803d; }
     footer { text-align: center; padding: 2rem 1rem; color: #4b5563; font-size: 0.9rem; }
   </style>
-    footer { text-align: center; padding: 2rem 1rem; color: #64748b; font-size: 0.9rem; }
-  </style>
 </head>
 <body>
 
   <header>
+    <div class="menu-wrapper">
+      <button class="menu-btn" id="menuToggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="#mbitas-history">Mbita's history</a>
+        <a href="#meet-our-team">Meet our team</a>
+        <a href="#teaching-staff">Teaching staff</a>
+        <a href="#event-participants">Event participants</a>
+        <a href="#zest-newspaper">Zest newspaper</a>
+        <a href="#zest-awards">Zest awards</a>
+        <a href="#join">Contact us</a>
+      </div>
+    </div>
+
     <span class="badge">On Air &bull; Campus Media</span>
-    <h1>Mbita Broadcasting Club</h1>
-    <p>The official voice of our community—delivering student journalism, podcasts, event coverage, and live broadcasts.</p>
+    <h1>Mbita Broadcasting Corporation</h1>
+    <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
   </header>
 
   <nav>
@@ -42,8 +69,8 @@
 
   <main>
     <section id="about">
-      <h2>About the Club</h2>
-      <p>Mbita Broadcasting Club (MBC) brings together student presenters, reporters, producers, and sound engineers. We cover school events, produce weekly audio features, and amplify student voices.</p>
+      <h2>About MBC</h2>
+      <p>Mbita Broadcasting Corporation (MBC) brings together student presenters, reporters, producers, and sound engineers at Mbita High. We cover school events, produce weekly audio features, and amplify student voices.</p>
     </section>
 
     <section id="schedule">
@@ -57,14 +84,28 @@
 
     <section id="join">
       <h2>Get Involved</h2>
-      <p>Interested in presenting, scriptwriting, photography, or audio editing? New members are welcome at our weekly club meetings.</p>
-      <a class="btn" href="mailto:mbitabroadcasting@example.com">Contact the Club</a>
+      <p>Interested in presenting, scriptwriting, photography, or audio editing? New members are welcome at our weekly meetings.</p>
+      <a class="btn" href="mailto:mbitabroadcasting@example.com">Contact MBC</a>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Mbita Broadcasting Club (MBC). Hosted on GitHub Pages.
+    &copy; 2026 Mbita Broadcasting Corporation (MBC). Hosted on GitHub Pages.
   </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      dropdownMenu.classList.remove('open');
+    });
+  </script>
 
 </body>
 </html>
