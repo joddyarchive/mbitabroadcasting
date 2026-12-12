@@ -11,16 +11,17 @@
     /* Hero Header with Subtle Media Doodles & Title Bursts */
     header {
       position: relative;
-      overflow: hidden;
       background: #064e3b;
       color: #ffffff;
       padding: 3.6rem 1.5rem;
       text-align: center;
       border-bottom: 4px solid #84cc16;
+      z-index: 500;
     }
     .header-doodles {
       position: absolute;
       inset: 0;
+      overflow: hidden;
       pointer-events: none;
       z-index: 1;
     }
@@ -62,21 +63,34 @@
     }
 
     /* Top-Right Three-Line Menu */
-    .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 1000; text-align: left; }
+    .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 2000; text-align: left; }
     .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; touch-action: manipulation; }
     .menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
     .menu-btn span { display: block; width: 26px; height: 3px; background: #ffffff; border-radius: 2px; }
-    .dropdown-menu { display: none; position: absolute; right: 0; top: 44px; background: #065f46; min-width: 220px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); overflow: hidden; border: 1px solid #84cc16; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 44px;
+      background: #065f46;
+      min-width: 220px;
+      max-height: 75vh;
+      overflow-y: auto;
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      border: 1px solid #84cc16;
+      z-index: 2001;
+    }
     .dropdown-menu.open { display: flex; flex-direction: column; }
     .dropdown-menu a { color: #ecfdf5; text-decoration: none; padding: 0.75rem 1.15rem; font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid rgba(209, 250, 229, 0.15); }
     .dropdown-menu a:last-child { border-bottom: none; }
     .dropdown-menu a:hover { background: #064e3b; color: #a3e635; }
 
-    nav { background: #065f46; padding: 0.75rem 1rem; text-align: center; }
+    nav { position: relative; z-index: 10; background: #065f46; padding: 0.75rem 1rem; text-align: center; }
     nav a { color: #ecfdf5; text-decoration: none; margin: 0 1rem; font-weight: 500; font-size: 0.95rem; }
     nav a:hover { color: #a3e635; }
 
-    main { max-width: 850px; margin: 2.5rem auto; padding: 0 1.25rem; }
+    main { position: relative; z-index: 1; max-width: 850px; margin: 2.5rem auto; padding: 0 1.25rem; }
     section { background: #ffffff; padding: 1.75rem; border-radius: 10px; box-shadow: 0 1px 3px rgba(6, 78, 59, 0.1); margin-bottom: 1.5rem; border-top: 3px solid #84cc16; }
     h2 { color: #064e3b; margin-bottom: 0.75rem; font-size: 1.4rem; border-bottom: 2px solid #d1fae5; padding-bottom: 0.4rem; }
     h3 { color: #064e3b; font-size: 1.15rem; }
@@ -375,209 +389,3 @@
 
     menuToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      dropdownMenu.classList.toggle('open');
-    });
-
-    document.addEventListener('click', () => {
-      dropdownMenu.classList.remove('open');
-    });
-
-    function showHomePage() {
-      document.body.classList.remove('page-mode');
-      document.querySelectorAll('main > section').forEach((sec) => {
-        sec.classList.remove('active-page');
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openPageSection(targetId) {
-      const targetSection = document.getElementById(targetId);
-      if (!targetSection) return;
-      document.body.classList.add('page-mode');
-      document.querySelectorAll('main > section').forEach((sec) => {
-        sec.classList.remove('active-page');
-      });
-      targetSection.classList.add('active-page');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        dropdownMenu.classList.remove('open');
-        openPageSection(link.getAttribute('data-page'));
-      });
-    });
-
-    backHomeBtn.addEventListener('click', showHomePage);
-
-    const STUDIO_MEMBER_PROFILES = {
-      "ryanjoddy00@gmail.com": {
-        displayName: "Ryan Joddy",
-        clubStatus: "Active Studio Member",
-        role: "Studio Lead & Producer",
-        assignment: "Monday Morning Brief & Studio Coordination",
-        notes: "Access granted to studio desk briefs, script review, and member editorial."
-      },
-      "mysteriouscrimson09@gmail.com": {
-        displayName: "MBC Studio Member",
-        clubStatus: "Active Studio Member",
-        role: "Broadcast Contributor",
-        assignment: "Feature Reporting & Friday Roundup",
-        notes: "Submit draft segments ahead of weekly broadcast."
-      }
-    };
-
-    const ALUMNI_MEMBER_PROFILES = {};
-
-    const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
-    const EDITORIAL_STORAGE_KEY = "mbc_studio_member_editorial_v1";
-
-    const studioEditorialBox = document.getElementById('studioEditorialBox');
-    const studioEditorialText = document.getElementById('studioEditorialText');
-    const saveEditorialBtn = document.getElementById('saveEditorialBtn');
-    const editorialSavedStatus = document.getElementById('editorialSavedStatus');
-
-    function loadEditorialDraft() {
-      try {
-        studioEditorialText.value = localStorage.getItem(EDITORIAL_STORAGE_KEY) || '';
-      } catch (err) {
-        studioEditorialText.value = '';
-      }
-    }
-
-    saveEditorialBtn.addEventListener('click', () => {
-      try {
-        localStorage.setItem(EDITORIAL_STORAGE_KEY, studioEditorialText.value);
-        editorialSavedStatus.textContent = 'Editorial saved in this browser.';
-      } catch (err) {
-        editorialSavedStatus.textContent = 'Could not save locally.';
-      }
-    });
-
-    function setupMemberPanelGate({
-      formId,
-      inputId,
-      statusId,
-      panelId,
-      headingId,
-      greetingId,
-      clubStatusId,
-      roleId,
-      assignmentId,
-      notesId,
-      signOutId,
-      profilesByEmail,
-      defaultPanelTitle,
-      deniedMessage,
-      onLoginSuccess,
-      onSignOut
-    }) {
-      const form = document.getElementById(formId);
-      const input = document.getElementById(inputId);
-      const status = document.getElementById(statusId);
-      const panel = document.getElementById(panelId);
-      const heading = document.getElementById(headingId);
-      const greeting = document.getElementById(greetingId);
-      const clubStatusEl = document.getElementById(clubStatusId);
-      const roleEl = document.getElementById(roleId);
-      const assignmentEl = document.getElementById(assignmentId);
-      const notesEl = document.getElementById(notesId);
-      const signOutBtn = document.getElementById(signOutId);
-
-      const normalizedProfiles = {};
-      Object.keys(profilesByEmail).forEach((emailKey) => {
-        normalizedProfiles[emailKey.trim().toLowerCase()] = profilesByEmail[emailKey];
-      });
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const enteredEmail = input.value.trim().toLowerCase();
-        const profile = normalizedProfiles[enteredEmail];
-
-        if (profile) {
-          status.textContent = '';
-          heading.textContent = profile.displayName
-            ? `${profile.displayName}'s ${defaultPanelTitle}`
-            : defaultPanelTitle;
-          greeting.textContent = `Private session for ${enteredEmail}.`;
-          clubStatusEl.textContent = profile.clubStatus || "Member";
-          roleEl.textContent = profile.role || "MBC Member";
-          assignmentEl.textContent = profile.assignment || "General Broadcast Support";
-          notesEl.textContent = profile.notes || "No additional notes.";
-          panel.hidden = false;
-          form.hidden = true;
-          if (typeof onLoginSuccess === 'function') {
-            onLoginSuccess(enteredEmail);
-          }
-        } else {
-          panel.hidden = true;
-          status.textContent = deniedMessage;
-          if (typeof onSignOut === 'function') {
-            onSignOut();
-          }
-        }
-      });
-
-      signOutBtn.addEventListener('click', () => {
-        panel.hidden = true;
-        form.hidden = false;
-        input.value = '';
-        status.textContent = '';
-        if (typeof onSignOut === 'function') {
-          onSignOut();
-        }
-      });
-    }
-
-    setupMemberPanelGate({
-      formId: 'studioLoginForm',
-      inputId: 'studioEmailInput',
-      statusId: 'studioStatus',
-      panelId: 'studioPanel',
-      headingId: 'studioMemberHeading',
-      greetingId: 'studioMemberGreeting',
-      clubStatusId: 'studioClubStatus',
-      roleId: 'studioMemberRole',
-      assignmentId: 'studioMemberAssignment',
-      notesId: 'studioMemberNotes',
-      signOutId: 'studioSignOutBtn',
-      profilesByEmail: STUDIO_MEMBER_PROFILES,
-      defaultPanelTitle: 'Broadcast Studio Panel',
-      deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.',
-      onLoginSuccess: (email) => {
-        const canAccessEditorial = email === STUDIO_EDITOR_EMAIL.trim().toLowerCase();
-        studioEditorialBox.hidden = !canAccessEditorial;
-        editorialSavedStatus.textContent = '';
-        if (canAccessEditorial) {
-          loadEditorialDraft();
-        } else {
-          studioEditorialText.value = '';
-        }
-      },
-      onSignOut: () => {
-        studioEditorialBox.hidden = true;
-        studioEditorialText.value = '';
-        editorialSavedStatus.textContent = '';
-      }
-    });
-
-    setupMemberPanelGate({
-      formId: 'alumniLoginForm',
-      inputId: 'alumniEmailInput',
-      statusId: 'alumniStatus',
-      panelId: 'alumniPanel',
-      headingId: 'alumniMemberHeading',
-      greetingId: 'alumniMemberGreeting',
-      clubStatusId: 'alumniClubStatus',
-      roleId: 'alumniMemberRole',
-      assignmentId: 'alumniMemberAssignment',
-      notesId: 'alumniMemberNotes',
-      signOutId: 'alumniSignOutBtn',
-      profilesByEmail: ALUMNI_MEMBER_PROFILES,
-      defaultPanelTitle: 'Alumni Corner Panel',
-      deniedMessage: 'This email is not on the approved Alumni Corner allowlist.'
-    });
-  </script>
-</body>
-</html>
