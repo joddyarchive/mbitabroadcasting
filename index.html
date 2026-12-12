@@ -73,7 +73,7 @@
     main { position: relative; z-index: 1; max-width: 850px; margin: 2.5rem auto; padding: 0 1.25rem; }
     section { background: #ffffff; padding: 1.75rem; border-radius: 10px; box-shadow: 0 1px 3px rgba(6, 78, 59, 0.1); margin-bottom: 1.5rem; border-top: 3px solid #84cc16; }
     h2 { color: #064e3b; margin-bottom: 0.75rem; font-size: 1.4rem; border-bottom: 2px solid #d1fae5; padding-bottom: 0.4rem; }
-    h3 { color: #064e3b; font-size: 1.15rem; }
+    h3 { color: #064e3b; font-size: 1.2rem; }
     h4 { color: #064e3b; font-size: 1rem; margin-top: 1rem; }
     ul { padding-left: 1.25rem; margin-top: 0.5rem; }
     li { margin-bottom: 0.5rem; }
@@ -89,19 +89,19 @@
     .club-item[open] summary { background: #dcfce7; border-bottom: 1px solid #bbf7d0; }
     .club-details { padding: 0.85rem 1rem; background: #ffffff; color: #374151; font-size: 0.95rem; }
 
-    /* Member & Alumni Allowlist Gates + Personal/Communal Panels */
+    /* Member & Alumni Allowlist Gates + Full-Screen Workspaces */
     .studio-form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; align-items: center; }
     .studio-input { flex: 1 1 240px; padding: 0.65rem 0.9rem; border: 1px solid #86efac; border-radius: 6px; font-size: 0.95rem; color: #1f2937; background: #f4fbf7; }
     .studio-input:focus { outline: 2px solid #16a34a; border-color: #16a34a; }
     .studio-status { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: #b91c1c; }
     .studio-panel { margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; background: #f4fbf7; border: 1px solid #bbf7d0; }
-    .studio-panel[hidden], .studio-form[hidden], .editorial-box[hidden] { display: none; }
+    .studio-panel[hidden], .studio-form[hidden], .editorial-box[hidden], .gate-chrome[hidden] { display: none; }
     .member-meta { margin-top: 0.65rem; padding: 0.85rem 1rem; background: #ffffff; border-radius: 6px; border: 1px solid #d1fae5; }
     .status-pill { display: inline-block; background: #dcfce7; color: #064e3b; border: 1px solid #86efac; font-size: 0.82rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; margin-left: 0.35rem; }
 
     /* Restricted Member Editorial (ryanjoddy00@gmail.com only) */
     .editorial-box { margin-top: 1rem; padding: 1rem; background: #ecfdf5; border-left: 4px solid #065f46; border-radius: 6px; }
-    .editorial-textarea { width: 100%; min-height: 95px; margin-top: 0.5rem; padding: 0.7rem 0.85rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.95rem; color: #1f2937; background: #ffffff; resize: vertical; }
+    .editorial-textarea { width: 100%; min-height: 110px; margin-top: 0.5rem; padding: 0.7rem 0.85rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.95rem; color: #1f2937; background: #ffffff; resize: vertical; }
     .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.65rem; }
     .editorial-saved { font-size: 0.85rem; font-weight: 600; color: #065f46; }
     .profile-editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; margin-top: 0.6rem; }
@@ -134,6 +134,11 @@
       margin-bottom: 0;
       padding: clamp(1.5rem, 3vw, 2.5rem);
       border-radius: 12px;
+    }
+    body.group-session-active section.active-page .studio-panel {
+      margin-top: 0;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      min-height: calc(100vh - 11rem);
     }
 
     footer { text-align: center; padding: 2rem 1rem; color: #4b5563; font-size: 0.9rem; }
@@ -221,8 +226,10 @@
     </section>
 
     <section id="broadcast-studio">
-      <h2>Broadcast Studio</h2>
-      <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors. Each approved email opens its own private member panel.</p>
+      <div class="gate-chrome" id="studioGateChrome">
+        <h2>Broadcast Studio</h2>
+        <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors. Signing in opens your full-screen studio workspace.</p>
+      </div>
 
       <form class="studio-form" id="studioLoginForm">
         <input class="studio-input" type="email" id="studioEmailInput" placeholder="Enter your approved MBC email" required>
@@ -241,8 +248,8 @@
         </div>
 
         <div class="editorial-box" id="studioEditorialBox" hidden>
-          <h3>Member Editorial (Editor Access Only)</h3>
-          <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial space for <strong>ryanjoddy00@gmail.com</strong>.</p>
+          <h3>Member Editorial Workspace (Editor Access Only)</h3>
+          <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial workspace for <strong>ryanjoddy00@gmail.com</strong>.</p>
 
           <h4>Update a Member's Profile &amp; Club Status</h4>
           <div class="profile-editor-grid">
@@ -259,20 +266,22 @@
           </div>
 
           <h4 style="margin-top: 1.15rem;">Editorial Desk Notes</h4>
-          <textarea class="editorial-textarea" id="studioEditorialText" placeholder="Write editorial notes or broadcast directives..."></textarea>
+          <textarea class="editorial-textarea" id="studioEditorialText" placeholder="Write full-page editorial notes or broadcast directives..."></textarea>
           <div class="editorial-actions">
             <button class="btn" type="button" id="saveEditorialBtn" style="margin-top: 0;">Save Editorial</button>
             <span class="editorial-saved" id="editorialSavedStatus"></span>
           </div>
         </div>
 
-        <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 0.9rem;">Sign Out</button>
+        <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
       </div>
     </section>
 
     <section id="broadcast-channel">
-      <h2>Broadcast Channel</h2>
-      <p>Communal studio channel shared by all emails on the Broadcast Studio allowlist. Every approved member sees the same channel page after signing in.</p>
+      <div class="gate-chrome" id="channelGateChrome">
+        <h2>Broadcast Channel</h2>
+        <p>Communal studio channel shared by all emails on the Broadcast Studio allowlist. Signing in opens the full-screen shared channel page.</p>
+      </div>
 
       <form class="studio-form" id="channelLoginForm">
         <input class="studio-input" type="email" id="channelEmailInput" placeholder="Enter your approved MBC studio email" required>
@@ -289,7 +298,7 @@
           <p style="margin-top: 0.35rem;"><strong>Shared Team Bulletin:</strong> <span id="channelBulletinDisplay">All approved Broadcast Studio members share this space.</span></p>
         </div>
 
-        <div class="editorial-box" style="margin-top: 0.9rem;">
+        <div class="editorial-box" style="margin-top: 1rem;">
           <h4>Shared Channel Board (Visible to All Allowed Studio Emails)</h4>
           <textarea class="editorial-textarea" id="channelBulletinInput" placeholder="Post a shared note or rundown update for the studio team..."></textarea>
           <div class="editorial-actions">
@@ -298,13 +307,15 @@
           </div>
         </div>
 
-        <button class="back-btn" type="button" id="channelSignOutBtn" style="margin-top: 0.9rem;">Leave Channel</button>
+        <button class="back-btn" type="button" id="channelSignOutBtn" style="margin-top: 1rem;">Leave Channel</button>
       </div>
     </section>
 
     <section id="alumni-corner">
-      <h2>Alumni Corner</h2>
-      <p>Exclusive space for verified Mbita Broadcasting Corporation alumni. Each approved email opens its own alumni panel.</p>
+      <div class="gate-chrome" id="alumniGateChrome">
+        <h2>Alumni Corner</h2>
+        <p>Exclusive space for verified Mbita Broadcasting Corporation alumni. Signing in opens your full-screen alumni workspace.</p>
+      </div>
 
       <form class="studio-form" id="alumniLoginForm">
         <input class="studio-input" type="email" id="alumniEmailInput" placeholder="Enter your approved alumni email" required>
@@ -321,7 +332,7 @@
           <p style="margin-top: 0.35rem;"><strong>Current Assignment:</strong> <span id="alumniMemberAssignment"></span></p>
           <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="alumniMemberNotes"></span></p>
         </div>
-        <button class="back-btn" type="button" id="alumniSignOutBtn" style="margin-top: 0.9rem;">Sign Out</button>
+        <button class="back-btn" type="button" id="alumniSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
       </div>
     </section>
 
@@ -449,7 +460,7 @@
       }
 
       function showHomePage() {
-        document.body.classList.remove('page-mode', 'studio-fullscreen');
+        document.body.classList.remove('page-mode', 'studio-fullscreen', 'group-session-active');
         document.querySelectorAll('main > section').forEach((sec) => {
           sec.classList.remove('active-page');
         });
@@ -464,6 +475,9 @@
         if (!targetSection) return;
         document.body.classList.add('page-mode');
         document.body.classList.toggle('studio-fullscreen', FULLSCREEN_PAGE_IDS.has(targetId));
+        if (!FULLSCREEN_PAGE_IDS.has(targetId)) {
+          document.body.classList.remove('group-session-active');
+        }
         document.querySelectorAll('main > section').forEach((sec) => {
           sec.classList.remove('active-page');
         });
@@ -472,6 +486,16 @@
           history.replaceState(null, '', '#' + targetId);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function enterFullScreenGroupWorkspace(targetId) {
+        document.body.classList.add('page-mode', 'studio-fullscreen', 'group-session-active');
+        openPageSection(targetId);
+      }
+
+      function exitFullScreenGroupWorkspace(targetId) {
+        document.body.classList.remove('group-session-active');
+        openPageSection(targetId);
       }
 
       if (backHomeBtn) {
@@ -502,7 +526,6 @@
 
       const ALUMNI_MEMBER_PROFILES = {};
 
-      /* Single source of allowlisted studio emails shared by Broadcast Studio & Broadcast Channel */
       function getAllowedStudioEmails() {
         return Object.keys(STUDIO_MEMBER_PROFILES).map((email) => email.trim().toLowerCase());
       }
@@ -666,6 +689,8 @@
       }
 
       function setupMemberPanelGate({
+        sectionId,
+        gateChromeId,
         formId,
         inputId,
         statusId,
@@ -683,6 +708,7 @@
         onLoginSuccess,
         onSignOut
       }) {
+        const gateChrome = document.getElementById(gateChromeId);
         const form = document.getElementById(formId);
         const input = document.getElementById(inputId);
         const status = document.getElementById(statusId);
@@ -720,8 +746,12 @@
             roleEl.textContent = profile.role || "MBC Member";
             assignmentEl.textContent = profile.assignment || "General Broadcast Support";
             notesEl.textContent = profile.notes || "No additional notes.";
+            if (gateChrome) gateChrome.hidden = true;
             panel.hidden = false;
             form.hidden = true;
+            if (sectionId) {
+              enterFullScreenGroupWorkspace(sectionId);
+            }
             if (typeof onLoginSuccess === 'function') {
               onLoginSuccess(enteredEmail);
             }
@@ -736,9 +766,13 @@
 
         signOutBtn.addEventListener('click', () => {
           panel.hidden = true;
+          if (gateChrome) gateChrome.hidden = false;
           form.hidden = false;
           input.value = '';
           status.textContent = '';
+          if (sectionId) {
+            exitFullScreenGroupWorkspace(sectionId);
+          }
           if (typeof onSignOut === 'function') {
             onSignOut();
           }
@@ -746,6 +780,8 @@
       }
 
       setupMemberPanelGate({
+        sectionId: 'broadcast-studio',
+        gateChromeId: 'studioGateChrome',
         formId: 'studioLoginForm',
         inputId: 'studioEmailInput',
         statusId: 'studioStatus',
@@ -797,6 +833,7 @@
       });
 
       /* Communal Broadcast Channel Gate (same allowlist as Broadcast Studio) */
+      const channelGateChrome = document.getElementById('channelGateChrome');
       const channelLoginForm = document.getElementById('channelLoginForm');
       const channelEmailInput = document.getElementById('channelEmailInput');
       const channelStatus = document.getElementById('channelStatus');
@@ -850,8 +887,10 @@
               channelBulletinStatus.textContent = '';
             }
             loadChannelBulletin();
+            if (channelGateChrome) channelGateChrome.hidden = true;
             channelPanel.hidden = false;
             channelLoginForm.hidden = true;
+            enterFullScreenGroupWorkspace('broadcast-channel');
           } else {
             channelPanel.hidden = true;
             channelStatus.textContent = 'This email is not on the approved Broadcast Studio allowlist.';
@@ -860,16 +899,20 @@
 
         channelSignOutBtn.addEventListener('click', () => {
           channelPanel.hidden = true;
+          if (channelGateChrome) channelGateChrome.hidden = false;
           channelLoginForm.hidden = false;
           channelEmailInput.value = '';
           channelStatus.textContent = '';
           if (channelBulletinStatus) {
             channelBulletinStatus.textContent = '';
           }
+          exitFullScreenGroupWorkspace('broadcast-channel');
         });
       }
 
       setupMemberPanelGate({
+        sectionId: 'alumni-corner',
+        gateChromeId: 'alumniGateChrome',
         formId: 'alumniLoginForm',
         inputId: 'alumniEmailInput',
         statusId: 'alumniStatus',
