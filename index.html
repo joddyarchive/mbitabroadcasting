@@ -1,10 +1,3 @@
-You can now both add and remove emails from the studio allowlist directly inside your ryanjoddy00@gmail.com editorial workspace.
-What Changed
- * Remove Email from Allowlist: Inside Member Editorial Workspace, right beside Update Member Profile and Reset to Code Defaults, there is now a Remove Selected Email button that removes whichever email is currently chosen in the dropdown (while protecting ryanjoddy00@gmail.com so you can't lock yourself out).
- * Works for Both Hardcoded & Added Emails: Removing an email updates localStorage (mbc_studio_removed_members_v1), immediately revoking that email's access to both Broadcast studio and Broadcast channel.
- * Reset Restores Defaults: Clicking Reset to Code Defaults clears removed emails, added emails, and profile overrides back to the original list.
-Updated index.html
-Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the code with this version, and tap Commit changes...:
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,8 +106,6 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
     .editorial-saved { font-size: 0.85rem; font-weight: 600; color: #065f46; }
     .profile-editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; margin-top: 0.6rem; }
     .profile-field { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.92rem; color: #1f2937; background: #ffffff; }
-    .danger-btn { background: #b91c1c; color: #ffffff; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    .danger-btn:hover { background: #991b1b; }
 
     /* Full-Screen Page View Mode */
     body.page-mode nav,
@@ -260,17 +251,7 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
           <h3>Member Editorial Workspace (Editor Access Only)</h3>
           <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial workspace for <strong>ryanjoddy00@gmail.com</strong>.</p>
 
-          <h4>Add Email to Studio &amp; Channel Allowlist</h4>
-          <div class="profile-editor-grid">
-            <input class="profile-field" type="email" id="newAllowlistEmailInput" placeholder="New member email (e.g., name@gmail.com)">
-            <input class="profile-field" type="text" id="newAllowlistNameInput" placeholder="Display Name (optional)">
-          </div>
-          <div class="editorial-actions">
-            <button class="btn" type="button" id="addAllowlistEmailBtn" style="margin-top: 0;">Add to Allowlist</button>
-            <span class="editorial-saved" id="addAllowlistStatus"></span>
-          </div>
-
-          <h4 style="margin-top: 1.15rem;">Manage Member Profile or Remove from Allowlist</h4>
+          <h4>Update a Member's Profile &amp; Club Status</h4>
           <div class="profile-editor-grid">
             <select class="profile-field" id="targetMemberSelect" aria-label="Select member email"></select>
             <input class="profile-field" type="text" id="editClubStatusInput" placeholder="Club Status (e.g., Active Studio Member)">
@@ -280,7 +261,6 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
           <input class="profile-field" type="text" id="editNotesInput" placeholder="Personal Notes for this member" style="margin-top: 0.65rem;">
           <div class="editorial-actions">
             <button class="btn" type="button" id="updateMemberProfileBtn" style="margin-top: 0;">Update Member Profile</button>
-            <button class="danger-btn" type="button" id="removeAllowlistEmailBtn">Remove Selected Email</button>
             <button class="back-btn" type="button" id="resetMemberOverridesBtn">Reset to Code Defaults</button>
             <span class="editorial-saved" id="memberUpdateStatus"></span>
           </div>
@@ -553,49 +533,14 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
 
       const ALUMNI_MEMBER_PROFILES = {};
 
+      function getAllowedStudioEmails() {
+        return Object.keys(STUDIO_MEMBER_PROFILES).map((email) => email.trim().toLowerCase());
+      }
+
       const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
       const EDITORIAL_STORAGE_KEY = "mbc_studio_member_editorial_v1";
       const PROFILE_OVERRIDES_KEY = "mbc_studio_profile_overrides_v1";
-      const ADDED_MEMBERS_KEY = "mbc_studio_added_members_v1";
-      const REMOVED_MEMBERS_KEY = "mbc_studio_removed_members_v1";
       const CHANNEL_BULLETIN_KEY = "mbc_communal_broadcast_channel_v1";
-
-      function loadAddedMembers() {
-        try {
-          const raw = localStorage.getItem(ADDED_MEMBERS_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (err) {
-          return {};
-        }
-      }
-
-      function saveAddedMembers(addedMap) {
-        try {
-          localStorage.setItem(ADDED_MEMBERS_KEY, JSON.stringify(addedMap));
-          return true;
-        } catch (err) {
-          return false;
-        }
-      }
-
-      function loadRemovedMembers() {
-        try {
-          const raw = localStorage.getItem(REMOVED_MEMBERS_KEY);
-          const list = raw ? JSON.parse(raw) : [];
-          return Array.isArray(list) ? list.map((e) => String(e).trim().toLowerCase()) : [];
-        } catch (err) {
-          return [];
-        }
-      }
-
-      function saveRemovedMembers(removedList) {
-        try {
-          localStorage.setItem(REMOVED_MEMBERS_KEY, JSON.stringify(removedList));
-          return true;
-        } catch (err) {
-          return false;
-        }
-      }
 
       function loadProfileOverrides() {
         try {
@@ -617,30 +562,12 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
 
       function getMergedStudioProfiles() {
         const merged = {};
-        const added = loadAddedMembers();
         const overrides = loadProfileOverrides();
-        const removedSet = new Set(loadRemovedMembers());
-        const editorNorm = STUDIO_EDITOR_EMAIL.trim().toLowerCase();
-
         Object.keys(STUDIO_MEMBER_PROFILES).forEach((emailKey) => {
           const norm = emailKey.trim().toLowerCase();
-          if (norm === editorNorm || !removedSet.has(norm)) {
-            merged[norm] = Object.assign({}, STUDIO_MEMBER_PROFILES[emailKey], overrides[norm] || {});
-          }
+          merged[norm] = Object.assign({}, STUDIO_MEMBER_PROFILES[emailKey], overrides[norm] || {});
         });
-
-        Object.keys(added).forEach((emailKey) => {
-          const norm = emailKey.trim().toLowerCase();
-          if (!merged[norm] && (norm === editorNorm || !removedSet.has(norm))) {
-            merged[norm] = Object.assign({}, added[emailKey], overrides[norm] || {});
-          }
-        });
-
         return merged;
-      }
-
-      function getAllowedStudioEmails() {
-        return Object.keys(getMergedStudioProfiles());
       }
 
       const studioEditorialBox = document.getElementById('studioEditorialBox');
@@ -648,18 +575,12 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
       const saveEditorialBtn = document.getElementById('saveEditorialBtn');
       const editorialSavedStatus = document.getElementById('editorialSavedStatus');
 
-      const newAllowlistEmailInput = document.getElementById('newAllowlistEmailInput');
-      const newAllowlistNameInput = document.getElementById('newAllowlistNameInput');
-      const addAllowlistEmailBtn = document.getElementById('addAllowlistEmailBtn');
-      const addAllowlistStatus = document.getElementById('addAllowlistStatus');
-
       const targetMemberSelect = document.getElementById('targetMemberSelect');
       const editClubStatusInput = document.getElementById('editClubStatusInput');
       const editRoleInput = document.getElementById('editRoleInput');
       const editAssignmentInput = document.getElementById('editAssignmentInput');
       const editNotesInput = document.getElementById('editNotesInput');
       const updateMemberProfileBtn = document.getElementById('updateMemberProfileBtn');
-      const removeAllowlistEmailBtn = document.getElementById('removeAllowlistEmailBtn');
       const resetMemberOverridesBtn = document.getElementById('resetMemberOverridesBtn');
       const memberUpdateStatus = document.getElementById('memberUpdateStatus');
 
@@ -698,59 +619,6 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
         if (editNotesInput) editNotesInput.value = p.notes || '';
       }
 
-      if (addAllowlistEmailBtn && newAllowlistEmailInput) {
-        addAllowlistEmailBtn.addEventListener('click', () => {
-          const rawEmail = newAllowlistEmailInput.value.trim().toLowerCase();
-          const rawName = newAllowlistNameInput ? newAllowlistNameInput.value.trim() : '';
-
-          if (!rawEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
-            if (addAllowlistStatus) {
-              addAllowlistStatus.textContent = 'Enter a valid email address.';
-            }
-            return;
-          }
-
-          const existingProfiles = getMergedStudioProfiles();
-          if (existingProfiles[rawEmail]) {
-            populateMemberEditorSelect(rawEmail);
-            if (addAllowlistStatus) {
-              addAllowlistStatus.textContent = `${rawEmail} is already on the allowlist.`;
-            }
-            return;
-          }
-
-          const removed = loadRemovedMembers().filter((e) => e !== rawEmail);
-          saveRemovedMembers(removed);
-
-          const isHardcoded = Object.keys(STUDIO_MEMBER_PROFILES).some(
-            (k) => k.trim().toLowerCase() === rawEmail
-          );
-
-          let ok = true;
-          if (!isHardcoded) {
-            const added = loadAddedMembers();
-            added[rawEmail] = {
-              displayName: rawName || rawEmail.split('@')[0],
-              clubStatus: 'Active Studio Member',
-              role: 'Broadcast Contributor',
-              assignment: 'General Broadcast Support',
-              notes: 'Added via Editorial Workspace.'
-            };
-            ok = saveAddedMembers(added);
-          }
-
-          newAllowlistEmailInput.value = '';
-          if (newAllowlistNameInput) newAllowlistNameInput.value = '';
-          populateMemberEditorSelect(rawEmail);
-
-          if (addAllowlistStatus) {
-            addAllowlistStatus.textContent = ok
-              ? `Added ${rawEmail} to Broadcast Studio & Broadcast Channel.`
-              : 'Could not save new member locally.';
-          }
-        });
-      }
-
       if (targetMemberSelect) {
         targetMemberSelect.addEventListener('change', () => {
           if (memberUpdateStatus) memberUpdateStatus.textContent = '';
@@ -785,54 +653,10 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
         });
       }
 
-      if (removeAllowlistEmailBtn) {
-        removeAllowlistEmailBtn.addEventListener('click', () => {
-          if (!targetMemberSelect) return;
-          const targetEmail = targetMemberSelect.value.trim().toLowerCase();
-          const editorNorm = STUDIO_EDITOR_EMAIL.trim().toLowerCase();
-
-          if (!targetEmail) return;
-          if (targetEmail === editorNorm) {
-            if (memberUpdateStatus) {
-              memberUpdateStatus.textContent = 'Editor account cannot be removed from the allowlist.';
-            }
-            return;
-          }
-
-          const added = loadAddedMembers();
-          if (added[targetEmail]) {
-            delete added[targetEmail];
-            saveAddedMembers(added);
-          }
-
-          const overrides = loadProfileOverrides();
-          if (overrides[targetEmail]) {
-            delete overrides[targetEmail];
-            saveProfileOverrides(overrides);
-          }
-
-          const removed = loadRemovedMembers();
-          if (!removed.includes(targetEmail)) {
-            removed.push(targetEmail);
-          }
-          const ok = saveRemovedMembers(removed);
-
-          populateMemberEditorSelect(editorNorm);
-          if (addAllowlistStatus) addAllowlistStatus.textContent = '';
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = ok
-              ? `Removed ${targetEmail} from Broadcast Studio & Broadcast Channel.`
-              : 'Could not remove email locally.';
-          }
-        });
-      }
-
       if (resetMemberOverridesBtn) {
         resetMemberOverridesBtn.addEventListener('click', () => {
           try {
             localStorage.removeItem(PROFILE_OVERRIDES_KEY);
-            localStorage.removeItem(ADDED_MEMBERS_KEY);
-            localStorage.removeItem(REMOVED_MEMBERS_KEY);
           } catch (err) {
             // ignore storage errors
           }
@@ -845,9 +669,8 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
             if (studioMemberAssignmentEl) studioMemberAssignmentEl.textContent = base.assignment;
             if (studioMemberNotesEl) studioMemberNotesEl.textContent = base.notes;
           }
-          if (addAllowlistStatus) addAllowlistStatus.textContent = '';
           if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = 'Reset allowlist and profiles to code defaults.';
+            memberUpdateStatus.textContent = 'Reset member profiles to defaults.';
           }
         });
       }
@@ -992,9 +815,6 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
           if (memberUpdateStatus) {
             memberUpdateStatus.textContent = '';
           }
-          if (addAllowlistStatus) {
-            addAllowlistStatus.textContent = '';
-          }
           if (canAccessEditorial) {
             loadEditorialDraft();
             populateMemberEditorSelect(email);
@@ -1015,9 +835,6 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
           }
           if (memberUpdateStatus) {
             memberUpdateStatus.textContent = '';
-          }
-          if (addAllowlistStatus) {
-            addAllowlistStatus.textContent = '';
           }
         }
       });
@@ -1122,4 +939,3 @@ Tap the pencil icon on index.html in joddyarchive/mbitabroadcasting, replace the
   </script>
 </body>
 </html>
-
