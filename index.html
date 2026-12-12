@@ -117,6 +117,25 @@
     .back-btn { background: #065f46; color: #ecfdf5; border: 1px solid #84cc16; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
     .back-btn:hover { background: #064e3b; color: #a3e635; }
 
+    /* Dedicated Full-Screen Mode for Broadcast Studio, Broadcast Channel & Alumni Corner */
+    body.studio-fullscreen header,
+    body.studio-fullscreen nav,
+    body.studio-fullscreen footer { display: none; }
+    body.studio-fullscreen main {
+      max-width: 100%;
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+      background: #f4fbf7;
+    }
+    body.studio-fullscreen section.active-page {
+      min-height: calc(100vh - 5.5rem);
+      margin-bottom: 0;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: 12px;
+    }
+
     footer { text-align: center; padding: 2rem 1rem; color: #4b5563; font-size: 0.9rem; }
   </style>
 </head>
@@ -391,6 +410,12 @@
       const dropdownMenu = document.getElementById('dropdownMenu');
       const backHomeBtn = document.getElementById('backHomeBtn');
 
+      const FULLSCREEN_PAGE_IDS = new Set([
+        'broadcast-studio',
+        'broadcast-channel',
+        'alumni-corner'
+      ]);
+
       function setMenuOpen(isOpen) {
         if (!menuToggle || !dropdownMenu) return;
         dropdownMenu.classList.toggle('open', isOpen);
@@ -424,10 +449,13 @@
       }
 
       function showHomePage() {
-        document.body.classList.remove('page-mode');
+        document.body.classList.remove('page-mode', 'studio-fullscreen');
         document.querySelectorAll('main > section').forEach((sec) => {
           sec.classList.remove('active-page');
         });
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -435,15 +463,24 @@
         const targetSection = document.getElementById(targetId);
         if (!targetSection) return;
         document.body.classList.add('page-mode');
+        document.body.classList.toggle('studio-fullscreen', FULLSCREEN_PAGE_IDS.has(targetId));
         document.querySelectorAll('main > section').forEach((sec) => {
           sec.classList.remove('active-page');
         });
         targetSection.classList.add('active-page');
+        if (window.location.hash !== '#' + targetId) {
+          history.replaceState(null, '', '#' + targetId);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       if (backHomeBtn) {
         backHomeBtn.addEventListener('click', showHomePage);
+      }
+
+      const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+      if (initialHash && document.getElementById(initialHash)) {
+        openPageSection(initialHash);
       }
 
       const STUDIO_MEMBER_PROFILES = {
