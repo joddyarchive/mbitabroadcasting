@@ -8,7 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; background: #f4fbf7; line-height: 1.6; }
 
-    /* Hero Header with Subtle Media Doodles & Title Bursts */
+    /* Hero Header with Title Bursts */
     header {
       position: relative;
       background: #064e3b;
@@ -18,23 +18,6 @@
       border-bottom: 4px solid #84cc16;
       z-index: 500;
     }
-    .header-doodles {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .doodle {
-      position: absolute;
-      color: #a3e635;
-      opacity: 0.13;
-    }
-    .doodle-mic { width: 70px; height: 70px; top: 14px; left: 4%; transform: rotate(-14deg); }
-    .doodle-paper-left { width: 62px; height: 62px; bottom: 12px; left: 8%; transform: rotate(-8deg); }
-    .doodle-waves { width: 66px; height: 66px; top: 16px; right: 14%; transform: rotate(12deg); }
-    .doodle-paper-right { width: 76px; height: 76px; bottom: 10px; right: 5%; transform: rotate(10deg); }
-
     .header-content { position: relative; z-index: 2; }
     .title-row {
       display: inline-flex;
@@ -57,9 +40,6 @@
 
     @media (max-width: 540px) {
       .title-burst { width: 22px; height: 28px; }
-      .doodle-mic { width: 54px; height: 54px; left: 2%; }
-      .doodle-paper-right { width: 58px; height: 58px; right: 2%; }
-      .doodle-paper-left, .doodle-waves { opacity: 0.08; }
     }
 
     /* Top-Right Three-Line Menu */
@@ -139,35 +119,6 @@
 </head>
 <body>
   <header>
-    <div class="header-doodles" aria-hidden="true">
-      <svg class="doodle doodle-mic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="24" y="8" width="16" height="26" rx="8"/>
-        <path d="M16 26a16 16 0 0 0 32 0"/>
-        <line x1="32" y1="42" x2="32" y2="54"/>
-        <line x1="22" y1="54" x2="42" y2="54"/>
-      </svg>
-
-      <svg class="doodle doodle-paper-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 10h24l10 10v34H16z"/>
-        <polyline points="40 10 40 20 50 20"/>
-        <line x1="22" y1="28" x2="42" y2="28"/>
-        <line x1="22" y1="36" x2="36" y2="36"/>
-      </svg>
-
-      <svg class="doodle doodle-waves" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="32" cy="32" r="4"/>
-        <path d="M22 22a14 14 0 0 0 0 20"/>
-        <path d="M42 22a14 14 0 0 1 0 20"/>
-      </svg>
-
-      <svg class="doodle doodle-paper-right" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="12" y="14" width="36" height="40" rx="3"/>
-        <line x1="18" y1="24" x2="42" y2="24"/>
-        <line x1="18" y1="32" x2="42" y2="32"/>
-        <line x1="18" y1="40" x2="34" y2="40"/>
-      </svg>
-    </div>
-
     <div class="menu-wrapper">
       <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu">
         <span></span>
@@ -389,3 +340,93 @@
 
     menuToggle.addEventListener('click', (e) => {
       e.stopPropagation();
+      dropdownMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      dropdownMenu.classList.remove('open');
+    });
+
+    function showHomePage() {
+      document.body.classList.remove('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPageSection(targetId) {
+      const targetSection = document.getElementById(targetId);
+      if (!targetSection) return;
+      document.body.classList.add('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      targetSection.classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownMenu.classList.remove('open');
+        openPageSection(link.getAttribute('data-page'));
+      });
+    });
+
+    backHomeBtn.addEventListener('click', showHomePage);
+
+    const STUDIO_MEMBER_PROFILES = {
+      "ryanjoddy00@gmail.com": {
+        displayName: "Ryan Joddy",
+        clubStatus: "Active Studio Member",
+        role: "Studio Lead & Producer",
+        assignment: "Monday Morning Brief & Studio Coordination",
+        notes: "Access granted to studio desk briefs, script review, and member editorial."
+      },
+      "mysteriouscrimson09@gmail.com": {
+        displayName: "MBC Studio Member",
+        clubStatus: "Active Studio Member",
+        role: "Broadcast Contributor",
+        assignment: "Feature Reporting & Friday Roundup",
+        notes: "Submit draft segments ahead of weekly broadcast."
+      }
+    };
+
+    const ALUMNI_MEMBER_PROFILES = {};
+
+    const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
+    const EDITORIAL_STORAGE_KEY = "mbc_studio_member_editorial_v1";
+
+    const studioEditorialBox = document.getElementById('studioEditorialBox');
+    const studioEditorialText = document.getElementById('studioEditorialText');
+    const saveEditorialBtn = document.getElementById('saveEditorialBtn');
+    const editorialSavedStatus = document.getElementById('editorialSavedStatus');
+
+    function loadEditorialDraft() {
+      try {
+        studioEditorialText.value = localStorage.getItem(EDITORIAL_STORAGE_KEY) || '';
+      } catch (err) {
+        studioEditorialText.value = '';
+      }
+    }
+
+    saveEditorialBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(EDITORIAL_STORAGE_KEY, studioEditorialText.value);
+        editorialSavedStatus.textContent = 'Editorial saved in this browser.';
+      } catch (err) {
+        editorialSavedStatus.textContent = 'Could not save locally.';
+      }
+    });
+
+    function setupMemberPanelGate({
+      formId,
+      inputId,
+      statusId,
+      panelId,
+      headingId,
+      greetingId,
+      clubStatusId,
+      roleId,
+      assignmentId,
