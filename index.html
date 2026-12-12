@@ -1,934 +1,238 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mbita Broadcasting Corporation (MBC)</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; background: #f4fbf7; line-height: 1.6; }
+<div class="editorial-box" id="studioEditorialBox">
+  <h3>Editorial Allowlist Manager</h3>
+  <p>Manage emails whether they are currently on the allowlist or not.</p>
 
-    /* Hero Header with Title Bursts */
-    header {
-      position: relative;
-      background: #064e3b;
-      color: #ffffff;
-      padding: 3.6rem 1.5rem;
-      text-align: center;
-      border-bottom: 4px solid #84cc16;
-      z-index: 500;
-    }
-    .header-content { position: relative; z-index: 2; }
-    .title-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      margin-bottom: 0.5rem;
-      max-width: 100%;
-    }
-    header h1 {
-      font-size: clamp(1.85rem, 4.5vw, 2.35rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
-    .title-burst { width: 28px; height: 34px; flex-shrink: 0; color: #a3e635; }
-    header p { color: #d1fae5; max-width: 600px; margin: 0 auto 1.25rem; font-size: 1.1rem; }
-    .badge { display: inline-block; background: #84cc16; color: #052e16; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+  <!-- Add or restore any email -->
+  <h4>Add Email to Allowlist</h4>
+  <div class="profile-editor-grid">
+    <input class="profile-field" type="email" id="addEmailInput" placeholder="Email to add (e.g., member@gmail.com)">
+    <input class="profile-field" type="text" id="addNameInput" placeholder="Display Name (optional)">
+  </div>
+  <div class="editorial-actions">
+    <button class="btn" type="button" id="addEmailBtn">Add to Allowlist</button>
+    <span class="editorial-saved" id="addEmailStatus"></span>
+  </div>
 
-    @media (max-width: 540px) {
-      .title-burst { width: 22px; height: 28px; }
-    }
+  <!-- Remove selected from dropdown OR remove any typed email -->
+  <h4>Remove Email (Allowlisted or Not)</h4>
+  <div class="profile-editor-grid">
+    <select class="profile-field" id="memberSelect" aria-label="Select allowlisted email"></select>
+    <input class="profile-field" type="email" id="removeEmailInput" placeholder="Or type any email to remove">
+  </div>
+  <div class="editorial-actions">
+    <button class="danger-btn" type="button" id="removeSelectedBtn">Remove Selected</button>
+    <button class="danger-btn" type="button" id="removeTypedBtn">Remove Typed Email</button>
+    <button class="back-btn" type="button" id="resetAllowlistBtn">Reset Defaults</button>
+    <span class="editorial-saved" id="removeEmailStatus"></span>
+  </div>
+</div>
 
-    /* Top-Right Three-Line Menu */
-    .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 2000; text-align: left; }
-    .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; touch-action: manipulation; }
-    .menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
-    .menu-btn span { display: block; width: 26px; height: 3px; background: #ffffff; border-radius: 2px; }
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: 44px;
-      background: #065f46;
-      min-width: 220px;
-      max-height: 75vh;
-      overflow-y: auto;
-      border-radius: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      border: 1px solid #84cc16;
-      z-index: 2001;
-    }
-    .dropdown-menu.open { display: flex; flex-direction: column; }
-    .dropdown-menu a { color: #ecfdf5; text-decoration: none; padding: 0.75rem 1.15rem; font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid rgba(209, 250, 229, 0.15); }
-    .dropdown-menu a:last-child { border-bottom: none; }
-    .dropdown-menu a:hover { background: #064e3b; color: #a3e635; }
+<script>
+  (function () {
+    const EDITOR_EMAIL = "ryanjoddy00@gmail.com";
+    const ADDED_KEY = "mbc_studio_added_members_v1";
+    const REMOVED_KEY = "mbc_studio_removed_members_v1";
 
-    nav { position: relative; z-index: 10; background: #065f46; padding: 0.75rem 1rem; text-align: center; }
-    nav a { color: #ecfdf5; text-decoration: none; margin: 0 1rem; font-weight: 500; font-size: 0.95rem; }
-    nav a:hover { color: #a3e635; }
+    const DEFAULT_MEMBERS = {
+      "ryanjoddy00@gmail.com": { displayName: "Ryan Joddy", clubStatus: "Active Studio Member" },
+      "mysteriouscrimson09@gmail.com": { displayName: "MBC Studio Member", clubStatus: "Active Studio Member" },
+      "markbenderrrr@gmail.com": { displayName: "Mark Bender", clubStatus: "Active Studio Member" }
+    };
 
-    main { position: relative; z-index: 1; max-width: 850px; margin: 2.5rem auto; padding: 0 1.25rem; }
-    section { background: #ffffff; padding: 1.75rem; border-radius: 10px; box-shadow: 0 1px 3px rgba(6, 78, 59, 0.1); margin-bottom: 1.5rem; border-top: 3px solid #84cc16; }
-    h2 { color: #064e3b; margin-bottom: 0.75rem; font-size: 1.4rem; border-bottom: 2px solid #d1fae5; padding-bottom: 0.4rem; }
-    h3 { color: #064e3b; font-size: 1.2rem; }
-    h4 { color: #064e3b; font-size: 1rem; margin-top: 1rem; }
-    ul { padding-left: 1.25rem; margin-top: 0.5rem; }
-    li { margin-bottom: 0.5rem; }
-    .btn { display: inline-block; background: #16a34a; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; border: none; cursor: pointer; }
-    .btn:hover { background: #15803d; }
+    const addEmailInput = document.getElementById("addEmailInput");
+    const addNameInput = document.getElementById("addNameInput");
+    const addEmailBtn = document.getElementById("addEmailBtn");
+    const addEmailStatus = document.getElementById("addEmailStatus");
 
-    /* Expandable Items (+ / -) */
-    .club-item { margin-top: 0.75rem; border: 1px solid #d1fae5; border-left: 4px solid #16a34a; border-radius: 8px; background: #f4fbf7; overflow: hidden; }
-    .club-item summary { list-style: none; cursor: pointer; padding: 0.85rem 1rem; font-weight: 700; color: #064e3b; display: flex; justify-content: space-between; align-items: center; }
-    .club-item summary::-webkit-details-marker { display: none; }
-    .club-item summary::after { content: "+"; font-size: 1.2rem; color: #16a34a; font-weight: 800; }
-    .club-item[open] summary::after { content: "-"; }
-    .club-item[open] summary { background: #dcfce7; border-bottom: 1px solid #bbf7d0; }
-    .club-details { padding: 0.85rem 1rem; background: #ffffff; color: #374151; font-size: 0.95rem; }
+    const memberSelect = document.getElementById("memberSelect");
+    const removeEmailInput = document.getElementById("removeEmailInput");
+    const removeSelectedBtn = document.getElementById("removeSelectedBtn");
+    const removeTypedBtn = document.getElementById("removeTypedBtn");
+    const resetAllowlistBtn = document.getElementById("resetAllowlistBtn");
+    const removeEmailStatus = document.getElementById("removeEmailStatus");
 
-    /* Member & Alumni Allowlist Gates + Full-Screen Workspaces */
-    .studio-form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; align-items: center; }
-    .studio-input { flex: 1 1 240px; padding: 0.65rem 0.9rem; border: 1px solid #86efac; border-radius: 6px; font-size: 0.95rem; color: #1f2937; background: #f4fbf7; }
-    .studio-input:focus { outline: 2px solid #16a34a; border-color: #16a34a; }
-    .studio-status { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: #b91c1c; }
-    .studio-panel { margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; background: #f4fbf7; border: 1px solid #bbf7d0; }
-    .studio-panel[hidden], .studio-form[hidden], .editorial-box[hidden], .gate-chrome[hidden] { display: none; }
-    .member-meta { margin-top: 0.65rem; padding: 0.85rem 1rem; background: #ffffff; border-radius: 6px; border: 1px solid #d1fae5; }
-    .status-pill { display: inline-block; background: #dcfce7; color: #064e3b; border: 1px solid #86efac; font-size: 0.82rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; margin-left: 0.35rem; }
-
-    /* Restricted Member Editorial (ryanjoddy00@gmail.com only) */
-    .editorial-box { margin-top: 1rem; padding: 1rem; background: #ecfdf5; border-left: 4px solid #065f46; border-radius: 6px; }
-    .editorial-textarea { width: 100%; min-height: 110px; margin-top: 0.5rem; padding: 0.7rem 0.85rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.95rem; color: #1f2937; background: #ffffff; resize: vertical; }
-    .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.65rem; }
-    .editorial-saved { font-size: 0.85rem; font-weight: 600; color: #065f46; }
-    .profile-editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; margin-top: 0.6rem; }
-    .profile-field { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.92rem; color: #1f2937; background: #ffffff; }
-
-    /* Full-Screen Page View Mode */
-    body.page-mode nav,
-    body.page-mode main > section:not(.active-page) { display: none; }
-    body.page-mode main { max-width: 100%; width: 100%; margin: 1.5rem auto; padding: 0 1.5rem; }
-    body.page-mode section.active-page { min-height: 75vh; padding: 2.25rem; }
-    .back-bar { display: none; margin-bottom: 1.25rem; }
-    body.page-mode .back-bar { display: block; }
-    .back-btn { background: #065f46; color: #ecfdf5; border: 1px solid #84cc16; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    .back-btn:hover { background: #064e3b; color: #a3e635; }
-
-    /* Dedicated Full-Screen Mode for Broadcast Studio, Broadcast Channel & Alumni Corner */
-    body.studio-fullscreen header,
-    body.studio-fullscreen nav,
-    body.studio-fullscreen footer { display: none; }
-    body.studio-fullscreen main {
-      max-width: 100%;
-      width: 100%;
-      min-height: 100vh;
-      margin: 0;
-      padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
-      background: #f4fbf7;
-    }
-    body.studio-fullscreen section.active-page {
-      min-height: calc(100vh - 5.5rem);
-      margin-bottom: 0;
-      padding: clamp(1.5rem, 3vw, 2.5rem);
-      border-radius: 12px;
-    }
-    body.group-session-active section.active-page .studio-panel {
-      margin-top: 0;
-      padding: clamp(1.25rem, 3vw, 2rem);
-      min-height: calc(100vh - 11rem);
+    function normalizeEmail(val) {
+      return String(val || "").trim().toLowerCase();
     }
 
-    footer { text-align: center; padding: 2rem 1rem; color: #4b5563; font-size: 0.9rem; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="menu-wrapper">
-      <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="dropdown-menu" id="dropdownMenu">
-        <a href="#mbitas-history" data-page="mbitas-history">Mbita's history</a>
-        <a href="#meet-our-team" data-page="meet-our-team">Meet our team</a>
-        <a href="#teaching-staff" data-page="teaching-staff">Teaching staff</a>
-        <a href="#clubs" data-page="clubs">Clubs and societies</a>
-        <a href="#event-participants" data-page="event-participants">Event participants</a>
-        <a href="#presented-articles" data-page="presented-articles">Presented articles</a>
-        <a href="#zest-newspaper" data-page="zest-newspaper">Zest newspaper</a>
-        <a href="#zest-awards" data-page="zest-awards">Zest awards</a>
-        <a href="#broadcast-studio" data-page="broadcast-studio">Broadcast studio</a>
-        <a href="#broadcast-channel" data-page="broadcast-channel">Broadcast channel</a>
-        <a href="#alumni-corner" data-page="alumni-corner">Alumni corner</a>
-        <a href="#join" data-page="join">Contact us</a>
-      </div>
-    </div>
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
 
-    <div class="header-content">
-      <span class="badge">On Air &bull; Campus Media</span>
-      <div class="title-row">
-        <svg class="title-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
-          <line x1="25" y1="11" x2="9" y2="5"/>
-          <line x1="23" y1="20" x2="4" y2="19"/>
-          <line x1="25" y1="29" x2="10" y2="34"/>
-        </svg>
-
-        <h1>Mbita Broadcasting Corporation</h1>
-
-        <svg class="title-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
-          <line x1="7" y1="9" x2="22" y2="4"/>
-          <line x1="9" y1="18" x2="28" y2="19"/>
-          <line x1="7" y1="27" x2="23" y2="33"/>
-        </svg>
-      </div>
-      <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
-    </div>
-  </header>
-
-  <nav>
-    <a href="#about">About</a>
-    <a href="#schedule">Broadcasts</a>
-    <a href="#join">Contact Us</a>
-  </nav>
-
-  <main>
-    <div class="back-bar">
-      <button class="back-btn" id="backHomeBtn" type="button">&larr; Back to Home</button>
-    </div>
-
-    <section id="about">
-      <h2>About MBC</h2>
-      <p>Mbita Broadcasting Corporation (MBC) brings together student presenters, reporters and editors at Mbita High. We cover school events, produce weekly news updates, and amplify student voices.</p>
-    </section>
-
-    <section id="schedule">
-      <h2>Weekly Program Lineup</h2>
-      <ul>
-        <li><strong>Monday Morning Brief:</strong> Campus news, announcements, and weekly highlights.</li>
-        <li><strong>Friday Roundup:</strong> Sports updates, entertainment, and weekend previews.</li>
-      </ul>
-    </section>
-
-    <section id="presented-articles">
-      <h2>Presented Articles</h2>
-      <p>Scripts, broadcast features, and articles presented by Mbita Broadcasting Corporation members.</p>
-
-      <details class="club-item">
-        <summary>Featured Broadcast Articles</summary>
-        <div class="club-details">
-          <p>Add your presented articles, broadcast scripts, or feature notes here as your team publishes them.</p>
-        </div>
-      </details>
-    </section>
-
-    <section id="broadcast-studio">
-      <div class="gate-chrome" id="studioGateChrome">
-        <h2>Broadcast Studio</h2>
-        <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors. Signing in opens your full-screen studio workspace.*CLUB MEMEBERS ONLY.*</p>
-      </div>
-
-      <form class="studio-form" id="studioLoginForm">
-        <input class="studio-input" type="email" id="studioEmailInput" placeholder="Enter your approved MBC email" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Enter Studio</button>
-      </form>
-      <p class="studio-status" id="studioStatus" role="alert"></p>
-
-      <div class="studio-panel" id="studioPanel" hidden>
-        <h3 id="studioMemberHeading">Member Panel</h3>
-        <p id="studioMemberGreeting" style="margin-top: 0.35rem;"></p>
-        <div class="member-meta">
-          <p><strong>Club Status:</strong> <span class="status-pill" id="studioClubStatus"></span></p>
-          <p style="margin-top: 0.5rem;"><strong>Role:</strong> <span id="studioMemberRole"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Current Assignment:</strong> <span id="studioMemberAssignment"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="studioMemberNotes"></span></p>
-        </div>
-
-        <div class="editorial-box" id="studioEditorialBox" hidden>
-          <h3>Member Editorial Workspace (Editor Access Only)</h3>
-          <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial workspace for <strong>ryanjoddy00@gmail.com</strong>.</p>
-
-          <h4>Update a Member's Profile &amp; Club Status</h4>
-          <div class="profile-editor-grid">
-            <select class="profile-field" id="targetMemberSelect" aria-label="Select member email"></select>
-            <input class="profile-field" type="text" id="editClubStatusInput" placeholder="Club Status (e.g., Active Studio Member)">
-            <input class="profile-field" type="text" id="editRoleInput" placeholder="Role (e.g., Broadcast Contributor)">
-            <input class="profile-field" type="text" id="editAssignmentInput" placeholder="Current Assignment">
-          </div>
-          <input class="profile-field" type="text" id="editNotesInput" placeholder="Personal Notes for this member" style="margin-top: 0.65rem;">
-          <div class="editorial-actions">
-            <button class="btn" type="button" id="updateMemberProfileBtn" style="margin-top: 0;">Update Member Profile</button>
-            <button class="back-btn" type="button" id="resetMemberOverridesBtn">Reset to Code Defaults</button>
-            <span class="editorial-saved" id="memberUpdateStatus"></span>
-          </div>
-
-          <h4 style="margin-top: 1.15rem;">Editorial Desk Notes</h4>
-          <textarea class="editorial-textarea" id="studioEditorialText" placeholder="Write full-page editorial notes or broadcast directives..."></textarea>
-          <div class="editorial-actions">
-            <button class="btn" type="button" id="saveEditorialBtn" style="margin-top: 0;">Save Editorial</button>
-            <span class="editorial-saved" id="editorialSavedStatus"></span>
-          </div>
-        </div>
-
-        <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
-      </div>
-    </section>
-
-    <section id="broadcast-channel">
-      <div class="gate-chrome" id="channelGateChrome">
-        <h2>Broadcast Channel</h2>
-        <p>Communal studio channel shared by all emails on the Broadcast Studio allowlist. Signing in opens the full-screen shared channel page.*CLUB MEMEBERS ONLY.**</p>
-      </div>
-
-      <form class="studio-form" id="channelLoginForm">
-        <input class="studio-input" type="email" id="channelEmailInput" placeholder="Enter your approved MBC studio email" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Join Broadcast Channel</button>
-      </form>
-      <p class="studio-status" id="channelStatus" role="alert"></p>
-
-      <div class="studio-panel" id="channelPanel" hidden>
-        <h3>MBC Communal Broadcast Channel</h3>
-        <p id="channelActiveMember" style="margin-top: 0.35rem;"></p>
-        <div class="member-meta">
-          <p><strong>Shared Room Status:</strong> <span class="status-pill">Communal Studio Access</span></p>
-          <p style="margin-top: 0.5rem;"><strong>Active Rundown:</strong> Coordinated segments for Monday Morning Brief and Friday Roundup.</p>
-          <p style="margin-top: 0.35rem;"><strong>Shared Team Bulletin:</strong> <span id="channelBulletinDisplay">All approved Broadcast Studio members share this space.</span></p>
-        </div>
-
-        <div class="editorial-box" style="margin-top: 1rem;">
-          <h4>Shared Channel Board (Visible to All Allowed Studio Emails)</h4>
-          <textarea class="editorial-textarea" id="channelBulletinInput" placeholder="Post a shared note or rundown update for the studio team..."></textarea>
-          <div class="editorial-actions">
-            <button class="btn" type="button" id="saveChannelBulletinBtn" style="margin-top: 0;">Post to Channel</button>
-            <span class="editorial-saved" id="channelBulletinStatus"></span>
-          </div>
-        </div>
-
-        <button class="back-btn" type="button" id="channelSignOutBtn" style="margin-top: 1rem;">Leave Channel</button>
-      </div>
-    </section>
-
-    <section id="alumni-corner">
-      <div class="gate-chrome" id="alumniGateChrome">
-        <h2>Alumni Corner</h2>
-        <p>Exclusive space for verified Mbita Broadcasting Corporation alumni. Signing in opens your full-screen alumni workspace.*ALUMNI ONLY.*</p>
-      </div>
-
-      <form class="studio-form" id="alumniLoginForm">
-        <input class="studio-input" type="email" id="alumniEmailInput" placeholder="Enter your approved alumni email" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Enter Alumni Corner</button>
-      </form>
-      <p class="studio-status" id="alumniStatus" role="alert"></p>
-
-      <div class="studio-panel" id="alumniPanel" hidden>
-        <h3 id="alumniMemberHeading">Alumni Panel</h3>
-        <p id="alumniMemberGreeting" style="margin-top: 0.35rem;"></p>
-        <div class="member-meta">
-          <p><strong>Club Status:</strong> <span class="status-pill" id="alumniClubStatus"></span></p>
-          <p style="margin-top: 0.5rem;"><strong>Role:</strong> <span id="alumniMemberRole"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Current Assignment:</strong> <span id="alumniMemberAssignment"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="alumniMemberNotes"></span></p>
-        </div>
-        <button class="back-btn" type="button" id="alumniSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
-      </div>
-    </section>
-
-    <section id="clubs">
-      <h2>Clubs and Societies</h2>
-      <p>Mbita School is home to a diverse student body, with learners coming from different backgrounds and various Kenyan counties. These students come together in smaller communities that merge personalities, interests, and ideas into common groups best known as clubs. These clubs bring people together, encourage social networking, and give students a channel to turn their creative and technological ideas into a resource that not only helps them, but also assists others. Here are some of the clubs that Mbita School offers to the student body:</p>
-
-      <details class="club-item">
-        <summary>Amani Club</summary>
-        <div class="club-details">
-          <p>Promotes peacebuilding, cohesion, conflict resolution, and unity across diverse backgrounds within Mbita School and the wider community.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Chess Club</summary>
-        <div class="club-details">
-          <p>Sharpens strategic thinking, patience, focus, and problem-solving skills through regular practice matches and inter-house or school tournaments.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Seventh Day Adventists (SDAs)</summary>
-        <div class="club-details">
-          <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Music Club</summary>
-        <div class="club-details">
-          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Science Club</summary>
-        <div class="club-details">
-          <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Christian Union (CU)</summary>
-        <div class="club-details">
-          <p>Brings students together for Christian fellowship, mentorship, worship, Bible study, and positive peer support.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Young Catholic Society (YCS)</summary>
-        <div class="club-details">
-          <p>Guides Catholic students in faith formation, leadership, prayer, and service.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Student Council</summary>
-        <div class="club-details">
-          <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Muslim Society</summary>
-        <div class="club-details">
-          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
-        </div>
-      </details>
-    </section>
-
-    <section id="join">
-      <h2>Contact Us</h2>
-      <p>Interested in presenting, scriptwriting, or reaching out to Mbita Broadcasting Corporation? Connect with our team at weekly meetings or by email.</p>
-      <a class="btn" href="mailto:mbitabroadcasting@example.com">Email MBC</a>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 Mbita Broadcasting Corporation (MBC).
-  </footer>
-
-  <script>
-    (function () {
-      const menuToggle = document.getElementById('menuToggle');
-      const dropdownMenu = document.getElementById('dropdownMenu');
-      const backHomeBtn = document.getElementById('backHomeBtn');
-
-      const FULLSCREEN_PAGE_IDS = new Set([
-        'broadcast-studio',
-        'broadcast-channel',
-        'alumni-corner'
-      ]);
-
-      function setMenuOpen(isOpen) {
-        if (!menuToggle || !dropdownMenu) return;
-        dropdownMenu.classList.toggle('open', isOpen);
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
       }
+    }
 
-      if (menuToggle && dropdownMenu) {
-        menuToggle.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setMenuOpen(!dropdownMenu.classList.contains('open'));
-        });
-
-        dropdownMenu.addEventListener('click', (e) => {
-          e.stopPropagation();
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-            setMenuOpen(false);
-          }
-        });
-
-        document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
-          link.addEventListener('click', (e) => {
-            e.preventDefault();
-            setMenuOpen(false);
-            openPageSection(link.getAttribute('data-page'));
-          });
-        });
+    function writeJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (_) {
+        return false;
       }
+    }
 
-      function showHomePage() {
-        document.body.classList.remove('page-mode', 'studio-fullscreen', 'group-session-active');
-        document.querySelectorAll('main > section').forEach((sec) => {
-          sec.classList.remove('active-page');
-        });
-        if (window.location.hash) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    function getActiveAllowlist() {
+      const added = readJson(ADDED_KEY, {});
+      const removed = new Set(readJson(REMOVED_KEY, []).map(normalizeEmail));
+      const editorNorm = normalizeEmail(EDITOR_EMAIL);
+      const active = {};
 
-      function openPageSection(targetId) {
-        const targetSection = document.getElementById(targetId);
-        if (!targetSection) return;
-        document.body.classList.add('page-mode');
-        document.body.classList.toggle('studio-fullscreen', FULLSCREEN_PAGE_IDS.has(targetId));
-        if (!FULLSCREEN_PAGE_IDS.has(targetId)) {
-          document.body.classList.remove('group-session-active');
-        }
-        document.querySelectorAll('main > section').forEach((sec) => {
-          sec.classList.remove('active-page');
-        });
-        targetSection.classList.add('active-page');
-        if (window.location.hash !== '#' + targetId) {
-          history.replaceState(null, '', '#' + targetId);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function enterFullScreenGroupWorkspace(targetId) {
-        document.body.classList.add('page-mode', 'studio-fullscreen', 'group-session-active');
-        openPageSection(targetId);
-      }
-
-      function exitFullScreenGroupWorkspace(targetId) {
-        document.body.classList.remove('group-session-active');
-        openPageSection(targetId);
-      }
-
-      if (backHomeBtn) {
-        backHomeBtn.addEventListener('click', showHomePage);
-      }
-
-      const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
-      if (initialHash && document.getElementById(initialHash)) {
-        openPageSection(initialHash);
-      }
-
-      const STUDIO_MEMBER_PROFILES = {
-        "ryanjoddy00@gmail.com": {
-          displayName: "Ryan Joddy",
-          clubStatus: "Active Studio Member",
-          role: "Studio Lead & Producer",
-          assignment: "Monday Morning Brief & Studio Coordination",
-          notes: "Access granted to studio desk briefs, script review, and member editorial."
-        },
-        "mysteriouscrimson09@gmail.com": {
-          displayName: "MBC Studio Member",
-          clubStatus: "Active Studio Member",
-          role: "Broadcast Contributor",
-          assignment: "Feature Reporting & Friday Roundup",
-          notes: "Submit draft segments ahead of weekly broadcast."
-        }
-      };
-
-      const ALUMNI_MEMBER_PROFILES = {};
-
-      function getAllowedStudioEmails() {
-        return Object.keys(STUDIO_MEMBER_PROFILES).map((email) => email.trim().toLowerCase());
-      }
-
-      const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
-      const EDITORIAL_STORAGE_KEY = "mbc_studio_member_editorial_v1";
-      const PROFILE_OVERRIDES_KEY = "mbc_studio_profile_overrides_v1";
-      const CHANNEL_BULLETIN_KEY = "mbc_communal_broadcast_channel_v1";
-
-      function loadProfileOverrides() {
-        try {
-          const raw = localStorage.getItem(PROFILE_OVERRIDES_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (err) {
-          return {};
-        }
-      }
-
-      function saveProfileOverrides(overrides) {
-        try {
-          localStorage.setItem(PROFILE_OVERRIDES_KEY, JSON.stringify(overrides));
-          return true;
-        } catch (err) {
-          return false;
-        }
-      }
-
-      function getMergedStudioProfiles() {
-        const merged = {};
-        const overrides = loadProfileOverrides();
-        Object.keys(STUDIO_MEMBER_PROFILES).forEach((emailKey) => {
-          const norm = emailKey.trim().toLowerCase();
-          merged[norm] = Object.assign({}, STUDIO_MEMBER_PROFILES[emailKey], overrides[norm] || {});
-        });
-        return merged;
-      }
-
-      const studioEditorialBox = document.getElementById('studioEditorialBox');
-      const studioEditorialText = document.getElementById('studioEditorialText');
-      const saveEditorialBtn = document.getElementById('saveEditorialBtn');
-      const editorialSavedStatus = document.getElementById('editorialSavedStatus');
-
-      const targetMemberSelect = document.getElementById('targetMemberSelect');
-      const editClubStatusInput = document.getElementById('editClubStatusInput');
-      const editRoleInput = document.getElementById('editRoleInput');
-      const editAssignmentInput = document.getElementById('editAssignmentInput');
-      const editNotesInput = document.getElementById('editNotesInput');
-      const updateMemberProfileBtn = document.getElementById('updateMemberProfileBtn');
-      const resetMemberOverridesBtn = document.getElementById('resetMemberOverridesBtn');
-      const memberUpdateStatus = document.getElementById('memberUpdateStatus');
-
-      const studioClubStatusEl = document.getElementById('studioClubStatus');
-      const studioMemberRoleEl = document.getElementById('studioMemberRole');
-      const studioMemberAssignmentEl = document.getElementById('studioMemberAssignment');
-      const studioMemberNotesEl = document.getElementById('studioMemberNotes');
-
-      let activeStudioEmail = null;
-
-      function populateMemberEditorSelect(selectedEmail) {
-        if (!targetMemberSelect) return;
-        const profiles = getMergedStudioProfiles();
-        const emails = Object.keys(profiles);
-        targetMemberSelect.innerHTML = '';
-        emails.forEach((email) => {
-          const opt = document.createElement('option');
-          opt.value = email;
-          opt.textContent = profiles[email].displayName ? `${profiles[email].displayName} (${email})` : email;
-          targetMemberSelect.appendChild(opt);
-        });
-        const chosen = selectedEmail && profiles[selectedEmail] ? selectedEmail : emails[0];
-        if (chosen) {
-          targetMemberSelect.value = chosen;
-          loadMemberFieldsIntoEditor(chosen);
-        }
-      }
-
-      function loadMemberFieldsIntoEditor(email) {
-        const profiles = getMergedStudioProfiles();
-        const p = profiles[email];
-        if (!p) return;
-        if (editClubStatusInput) editClubStatusInput.value = p.clubStatus || '';
-        if (editRoleInput) editRoleInput.value = p.role || '';
-        if (editAssignmentInput) editAssignmentInput.value = p.assignment || '';
-        if (editNotesInput) editNotesInput.value = p.notes || '';
-      }
-
-      if (targetMemberSelect) {
-        targetMemberSelect.addEventListener('change', () => {
-          if (memberUpdateStatus) memberUpdateStatus.textContent = '';
-          loadMemberFieldsIntoEditor(targetMemberSelect.value);
-        });
-      }
-
-      if (updateMemberProfileBtn) {
-        updateMemberProfileBtn.addEventListener('click', () => {
-          if (!targetMemberSelect) return;
-          const targetEmail = targetMemberSelect.value.trim().toLowerCase();
-          const overrides = loadProfileOverrides();
-          overrides[targetEmail] = {
-            clubStatus: (editClubStatusInput ? editClubStatusInput.value : '').trim() || 'Member',
-            role: (editRoleInput ? editRoleInput.value : '').trim() || 'MBC Member',
-            assignment: (editAssignmentInput ? editAssignmentInput.value : '').trim() || 'General Broadcast Support',
-            notes: (editNotesInput ? editNotesInput.value : '').trim() || 'No additional notes.'
-          };
-          const ok = saveProfileOverrides(overrides);
-          if (activeStudioEmail === targetEmail) {
-            const updated = getMergedStudioProfiles()[targetEmail];
-            if (studioClubStatusEl) studioClubStatusEl.textContent = updated.clubStatus;
-            if (studioMemberRoleEl) studioMemberRoleEl.textContent = updated.role;
-            if (studioMemberAssignmentEl) studioMemberAssignmentEl.textContent = updated.assignment;
-            if (studioMemberNotesEl) studioMemberNotesEl.textContent = updated.notes;
-          }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = ok
-              ? `Updated ${targetEmail} in this browser.`
-              : 'Could not save profile update.';
-          }
-        });
-      }
-
-      if (resetMemberOverridesBtn) {
-        resetMemberOverridesBtn.addEventListener('click', () => {
-          try {
-            localStorage.removeItem(PROFILE_OVERRIDES_KEY);
-          } catch (err) {
-            // ignore storage errors
-          }
-          const currentTarget = targetMemberSelect ? targetMemberSelect.value : activeStudioEmail;
-          populateMemberEditorSelect(currentTarget);
-          if (activeStudioEmail && getMergedStudioProfiles()[activeStudioEmail]) {
-            const base = getMergedStudioProfiles()[activeStudioEmail];
-            if (studioClubStatusEl) studioClubStatusEl.textContent = base.clubStatus;
-            if (studioMemberRoleEl) studioMemberRoleEl.textContent = base.role;
-            if (studioMemberAssignmentEl) studioMemberAssignmentEl.textContent = base.assignment;
-            if (studioMemberNotesEl) studioMemberNotesEl.textContent = base.notes;
-          }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = 'Reset member profiles to defaults.';
-          }
-        });
-      }
-
-      function loadEditorialDraft() {
-        if (!studioEditorialText) return;
-        try {
-          studioEditorialText.value = localStorage.getItem(EDITORIAL_STORAGE_KEY) || '';
-        } catch (err) {
-          studioEditorialText.value = '';
-        }
-      }
-
-      if (saveEditorialBtn && studioEditorialText && editorialSavedStatus) {
-        saveEditorialBtn.addEventListener('click', () => {
-          try {
-            localStorage.setItem(EDITORIAL_STORAGE_KEY, studioEditorialText.value);
-            editorialSavedStatus.textContent = 'Editorial saved in this browser.';
-          } catch (err) {
-            editorialSavedStatus.textContent = 'Could not save locally.';
-          }
-        });
-      }
-
-      function setupMemberPanelGate({
-        sectionId,
-        gateChromeId,
-        formId,
-        inputId,
-        statusId,
-        panelId,
-        headingId,
-        greetingId,
-        clubStatusId,
-        roleId,
-        assignmentId,
-        notesId,
-        signOutId,
-        getProfilesMap,
-        defaultPanelTitle,
-        deniedMessage,
-        onLoginSuccess,
-        onSignOut
-      }) {
-        const gateChrome = document.getElementById(gateChromeId);
-        const form = document.getElementById(formId);
-        const input = document.getElementById(inputId);
-        const status = document.getElementById(statusId);
-        const panel = document.getElementById(panelId);
-        const heading = document.getElementById(headingId);
-        const greeting = document.getElementById(greetingId);
-        const clubStatusEl = document.getElementById(clubStatusId);
-        const roleEl = document.getElementById(roleId);
-        const assignmentEl = document.getElementById(assignmentId);
-        const notesEl = document.getElementById(notesId);
-        const signOutBtn = document.getElementById(signOutId);
-
-        if (!form || !input || !status || !panel || !heading || !greeting || !clubStatusEl || !roleEl || !assignmentEl || !notesEl || !signOutBtn) {
-          return;
-        }
-
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const enteredEmail = input.value.trim().toLowerCase();
-          const rawProfiles = getProfilesMap();
-          const normalizedProfiles = {};
-          Object.keys(rawProfiles).forEach((emailKey) => {
-            normalizedProfiles[emailKey.trim().toLowerCase()] = rawProfiles[emailKey];
-          });
-
-          const profile = normalizedProfiles[enteredEmail];
-
-          if (profile) {
-            status.textContent = '';
-            heading.textContent = profile.displayName
-              ? `${profile.displayName}'s ${defaultPanelTitle}`
-              : defaultPanelTitle;
-            greeting.textContent = `Private session for ${enteredEmail}.`;
-            clubStatusEl.textContent = profile.clubStatus || "Member";
-            roleEl.textContent = profile.role || "MBC Member";
-            assignmentEl.textContent = profile.assignment || "General Broadcast Support";
-            notesEl.textContent = profile.notes || "No additional notes.";
-            if (gateChrome) gateChrome.hidden = true;
-            panel.hidden = false;
-            form.hidden = true;
-            if (sectionId) {
-              enterFullScreenGroupWorkspace(sectionId);
-            }
-            if (typeof onLoginSuccess === 'function') {
-              onLoginSuccess(enteredEmail);
-            }
-          } else {
-            panel.hidden = true;
-            status.textContent = deniedMessage;
-            if (typeof onSignOut === 'function') {
-              onSignOut();
-            }
-          }
-        });
-
-        signOutBtn.addEventListener('click', () => {
-          panel.hidden = true;
-          if (gateChrome) gateChrome.hidden = false;
-          form.hidden = false;
-          input.value = '';
-          status.textContent = '';
-          if (sectionId) {
-            exitFullScreenGroupWorkspace(sectionId);
-          }
-          if (typeof onSignOut === 'function') {
-            onSignOut();
-          }
-        });
-      }
-
-      setupMemberPanelGate({
-        sectionId: 'broadcast-studio',
-        gateChromeId: 'studioGateChrome',
-        formId: 'studioLoginForm',
-        inputId: 'studioEmailInput',
-        statusId: 'studioStatus',
-        panelId: 'studioPanel',
-        headingId: 'studioMemberHeading',
-        greetingId: 'studioMemberGreeting',
-        clubStatusId: 'studioClubStatus',
-        roleId: 'studioMemberRole',
-        assignmentId: 'studioMemberAssignment',
-        notesId: 'studioMemberNotes',
-        signOutId: 'studioSignOutBtn',
-        getProfilesMap: getMergedStudioProfiles,
-        defaultPanelTitle: 'Broadcast Studio Panel',
-        deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.',
-        onLoginSuccess: (email) => {
-          activeStudioEmail = email;
-          const canAccessEditorial = email === STUDIO_EDITOR_EMAIL.trim().toLowerCase();
-          if (studioEditorialBox) {
-            studioEditorialBox.hidden = !canAccessEditorial;
-          }
-          if (editorialSavedStatus) {
-            editorialSavedStatus.textContent = '';
-          }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = '';
-          }
-          if (canAccessEditorial) {
-            loadEditorialDraft();
-            populateMemberEditorSelect(email);
-          } else if (studioEditorialText) {
-            studioEditorialText.value = '';
-          }
-        },
-        onSignOut: () => {
-          activeStudioEmail = null;
-          if (studioEditorialBox) {
-            studioEditorialBox.hidden = true;
-          }
-          if (studioEditorialText) {
-            studioEditorialText.value = '';
-          }
-          if (editorialSavedStatus) {
-            editorialSavedStatus.textContent = '';
-          }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = '';
-          }
+      Object.keys(DEFAULT_MEMBERS).forEach((key) => {
+        const email = normalizeEmail(key);
+        if (email === editorNorm || !removed.has(email)) {
+          active[email] = DEFAULT_MEMBERS[key];
         }
       });
 
-      /* Communal Broadcast Channel Gate (same allowlist as Broadcast Studio) */
-      const channelGateChrome = document.getElementById('channelGateChrome');
-      const channelLoginForm = document.getElementById('channelLoginForm');
-      const channelEmailInput = document.getElementById('channelEmailInput');
-      const channelStatus = document.getElementById('channelStatus');
-      const channelPanel = document.getElementById('channelPanel');
-      const channelActiveMember = document.getElementById('channelActiveMember');
-      const channelBulletinDisplay = document.getElementById('channelBulletinDisplay');
-      const channelBulletinInput = document.getElementById('channelBulletinInput');
-      const saveChannelBulletinBtn = document.getElementById('saveChannelBulletinBtn');
-      const channelBulletinStatus = document.getElementById('channelBulletinStatus');
-      const channelSignOutBtn = document.getElementById('channelSignOutBtn');
-
-      function loadChannelBulletin() {
-        const fallback = 'All approved Broadcast Studio members share this space.';
-        try {
-          const saved = localStorage.getItem(CHANNEL_BULLETIN_KEY);
-          const text = saved && saved.trim() ? saved : fallback;
-          if (channelBulletinDisplay) channelBulletinDisplay.textContent = text;
-          if (channelBulletinInput) channelBulletinInput.value = saved || '';
-        } catch (err) {
-          if (channelBulletinDisplay) channelBulletinDisplay.textContent = fallback;
+      Object.keys(added).forEach((key) => {
+        const email = normalizeEmail(key);
+        if (!active[email] && (email === editorNorm || !removed.has(email))) {
+          active[email] = added[key];
         }
-      }
-
-      if (saveChannelBulletinBtn && channelBulletinInput && channelBulletinDisplay) {
-        saveChannelBulletinBtn.addEventListener('click', () => {
-          const nextText = channelBulletinInput.value.trim();
-          try {
-            localStorage.setItem(CHANNEL_BULLETIN_KEY, nextText);
-          } catch (err) {
-            // ignore storage errors
-          }
-          channelBulletinDisplay.textContent = nextText || 'All approved Broadcast Studio members share this space.';
-          if (channelBulletinStatus) {
-            channelBulletinStatus.textContent = 'Shared channel board updated.';
-          }
-        });
-      }
-
-      if (channelLoginForm && channelEmailInput && channelStatus && channelPanel && channelSignOutBtn) {
-        channelLoginForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const enteredEmail = channelEmailInput.value.trim().toLowerCase();
-          const allowedStudioEmails = getAllowedStudioEmails();
-
-          if (allowedStudioEmails.includes(enteredEmail)) {
-            channelStatus.textContent = '';
-            if (channelActiveMember) {
-              channelActiveMember.textContent = `Signed in to shared channel as ${enteredEmail}.`;
-            }
-            if (channelBulletinStatus) {
-              channelBulletinStatus.textContent = '';
-            }
-            loadChannelBulletin();
-            if (channelGateChrome) channelGateChrome.hidden = true;
-            channelPanel.hidden = false;
-            channelLoginForm.hidden = true;
-            enterFullScreenGroupWorkspace('broadcast-channel');
-          } else {
-            channelPanel.hidden = true;
-            channelStatus.textContent = 'This email is not on the approved Broadcast Studio allowlist.';
-          }
-        });
-
-        channelSignOutBtn.addEventListener('click', () => {
-          channelPanel.hidden = true;
-          if (channelGateChrome) channelGateChrome.hidden = false;
-          channelLoginForm.hidden = false;
-          channelEmailInput.value = '';
-          channelStatus.textContent = '';
-          if (channelBulletinStatus) {
-            channelBulletinStatus.textContent = '';
-          }
-          exitFullScreenGroupWorkspace('broadcast-channel');
-        });
-      }
-
-      setupMemberPanelGate({
-        sectionId: 'alumni-corner',
-        gateChromeId: 'alumniGateChrome',
-        formId: 'alumniLoginForm',
-        inputId: 'alumniEmailInput',
-        statusId: 'alumniStatus',
-        panelId: 'alumniPanel',
-        headingId: 'alumniMemberHeading',
-        greetingId: 'alumniMemberGreeting',
-        clubStatusId: 'alumniClubStatus',
-        roleId: 'alumniMemberRole',
-        assignmentId: 'alumniMemberAssignment',
-        notesId: 'alumniMemberNotes',
-        signOutId: 'alumniSignOutBtn',
-        getProfilesMap: () => ALUMNI_MEMBER_PROFILES,
-        defaultPanelTitle: 'Alumni Corner Panel',
-        deniedMessage: 'This email is not on the approved Alumni Corner allowlist.'
       });
-    })();
-  </script>
-</body>
-</html>
+
+      return active;
+    }
+
+    function refreshDropdown(preferredEmail) {
+      if (!memberSelect) return;
+      const list = getActiveAllowlist();
+      const emails = Object.keys(list);
+      memberSelect.innerHTML = "";
+
+      emails.forEach((email) => {
+        const opt = document.createElement("option");
+        opt.value = email;
+        opt.textContent = list[email].displayName ? `${list[email].displayName} (${email})` : email;
+        memberSelect.appendChild(opt);
+      });
+
+      if (preferredEmail && list[preferredEmail]) {
+        memberSelect.value = preferredEmail;
+      } else if (emails.length > 0) {
+        memberSelect.value = emails[0];
+      }
+    }
+
+    function addEmailToAllowlist(rawEmail, rawName) {
+      const email = normalizeEmail(rawEmail);
+      const name = String(rawName || "").trim();
+
+      if (!isValidEmail(email)) {
+        addEmailStatus.textContent = "Enter a valid email address.";
+        return;
+      }
+
+      const currentList = getActiveAllowlist();
+      if (currentList[email]) {
+        refreshDropdown(email);
+        addEmailStatus.textContent = `${email} is already on the allowlist.`;
+        return;
+      }
+
+      // Un-mark from removed list if it was previously removed
+      const updatedRemoved = readJson(REMOVED_KEY, [])
+        .map(normalizeEmail)
+        .filter((item) => item !== email);
+      writeJson(REMOVED_KEY, updatedRemoved);
+
+      // Add to custom added map if not a default entry
+      const isDefault = Object.keys(DEFAULT_MEMBERS).some((k) => normalizeEmail(k) === email);
+      let saved = true;
+      if (!isDefault) {
+        const added = readJson(ADDED_KEY, {});
+        added[email] = {
+          displayName: name || email.split("@")[0],
+          clubStatus: "Active Studio Member"
+        };
+        saved = writeJson(ADDED_KEY, added);
+      }
+
+      addEmailInput.value = "";
+      if (addNameInput) addNameInput.value = "";
+      removeEmailStatus.textContent = "";
+      refreshDropdown(email);
+      addEmailStatus.textContent = saved
+        ? `Added ${email} to the allowlist.`
+        : "Could not save changes in browser storage.";
+    }
+
+    function removeEmailFromAllowlist(rawEmail) {
+      const email = normalizeEmail(rawEmail);
+      const editorNorm = normalizeEmail(EDITOR_EMAIL);
+
+      if (!isValidEmail(email)) {
+        removeEmailStatus.textContent = "Enter or select a valid email address.";
+        return;
+      }
+
+      if (email === editorNorm) {
+        removeEmailStatus.textContent = "Editor email cannot be removed.";
+        return;
+      }
+
+      const currentList = getActiveAllowlist();
+      const wasOnAllowlist = Boolean(currentList[email]);
+
+      // Remove from custom added members if present
+      const added = readJson(ADDED_KEY, {});
+      if (added[email]) {
+        delete added[email];
+        writeJson(ADDED_KEY, added);
+      }
+
+      // Record in removed list so default or external emails are blocked
+      const removed = new Set(readJson(REMOVED_KEY, []).map(normalizeEmail));
+      removed.add(email);
+      const saved = writeJson(REMOVED_KEY, Array.from(removed));
+
+      addEmailStatus.textContent = "";
+      refreshDropdown(editorNorm);
+
+      if (!saved) {
+        removeEmailStatus.textContent = "Could not save changes in browser storage.";
+      } else if (wasOnAllowlist) {
+        removeEmailStatus.textContent = `Removed ${email} from the allowlist.`;
+      } else {
+        removeEmailStatus.textContent = `${email} was not on the allowlist and is blocked.`;
+      }
+    }
+
+    addEmailBtn.addEventListener("click", () => {
+      addEmailToAllowlist(addEmailInput.value, addNameInput ? addNameInput.value : "");
+    });
+
+    removeSelectedBtn.addEventListener("click", () => {
+      removeEmailFromAllowlist(memberSelect.value);
+    });
+
+    removeTypedBtn.addEventListener("click", () => {
+      const typed = removeEmailInput.value;
+      removeEmailFromAllowlist(typed);
+      if (isValidEmail(normalizeEmail(typed)) && normalizeEmail(typed) !== normalizeEmail(EDITOR_EMAIL)) {
+        removeEmailInput.value = "";
+      }
+    });
+
+    resetAllowlistBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(ADDED_KEY);
+        localStorage.removeItem(REMOVED_KEY);
+      } catch (_) {
+        // ignore storage errors
+      }
+      addEmailStatus.textContent = "";
+      removeEmailInput.value = "";
+      refreshDropdown(normalizeEmail(EDITOR_EMAIL));
+      removeEmailStatus.textContent = "Allowlist reset to defaults.";
+    });
+
+    refreshDropdown(normalizeEmail(EDITOR_EMAIL));
+  })();
+</script>
