@@ -35,18 +35,26 @@
     .btn { display: inline-block; background: #16a34a; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; border: none; cursor: pointer; }
     .btn:hover { background: #15803d; }
 
-    /* Expandable Items (+ / −) */
+    /* Expandable Items (+ / -) */
     .club-item { margin-top: 0.75rem; border: 1px solid #d1fae5; border-left: 4px solid #16a34a; border-radius: 8px; background: #f4fbf7; overflow: hidden; }
     .club-item summary { list-style: none; cursor: pointer; padding: 0.85rem 1rem; font-weight: 700; color: #064e3b; display: flex; justify-content: space-between; align-items: center; }
     .club-item summary::-webkit-details-marker { display: none; }
     .club-item summary::after { content: "+"; font-size: 1.2rem; color: #16a34a; font-weight: 800; }
-    .club-item[open] summary::after { content: "−"; }
+    .club-item[open] summary::after { content: "-"; }
     .club-item[open] summary { background: #dcfce7; border-bottom: 1px solid #bbf7d0; }
     .club-details { padding: 0.85rem 1rem; background: #ffffff; color: #374151; font-size: 0.95rem; }
 
     /* Side-by-Side Image Line + Full-Screen Expansion */
     .gallery-line { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; align-items: flex-start; }
     .gallery-line img { flex: 1 1 260px; max-width: 100%; height: auto; border-radius: 8px; display: block; }
+
+    /* Member & Alumni Allowlist Gates */
+    .studio-form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; align-items: center; }
+    .studio-input { flex: 1 1 240px; padding: 0.65rem 0.9rem; border: 1px solid #86efac; border-radius: 6px; font-size: 0.95rem; color: #1f2937; background: #f4fbf7; }
+    .studio-input:focus { outline: 2px solid #16a34a; border-color: #16a34a; }
+    .studio-status { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: #b91c1c; }
+    .studio-panel { margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; background: #f4fbf7; border: 1px solid #bbf7d0; }
+    .studio-panel[hidden], .studio-form[hidden] { display: none; }
 
     /* Full-Screen Page View Mode */
     body.page-mode nav,
@@ -79,6 +87,8 @@
         <a href="#presented-articles" data-page="presented-articles">Presented articles</a>
         <a href="#zest-newspaper" data-page="zest-newspaper">Zest newspaper</a>
         <a href="#zest-awards" data-page="zest-awards">Zest awards</a>
+        <a href="#broadcast-studio" data-page="broadcast-studio">Broadcast studio</a>
+        <a href="#alumni-corner" data-page="alumni-corner">Alumni corner</a>
         <a href="#join" data-page="join">Contact us</a>
       </div>
     </div>
@@ -123,6 +133,48 @@
       </details>
     </section>
 
+    <section id="broadcast-studio">
+      <h2>Broadcast Studio</h2>
+      <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors.</p>
+
+      <form class="studio-form" id="studioLoginForm">
+        <input class="studio-input" type="email" id="studioEmailInput" placeholder="Enter your approved MBC email" required>
+        <button class="btn" type="submit" style="margin-top: 0;">Enter Studio</button>
+      </form>
+      <p class="studio-status" id="studioStatus" role="alert"></p>
+
+      <div class="studio-panel" id="studioPanel" hidden>
+        <h3>Welcome to Broadcast Studio</h3>
+        <p id="studioMemberGreeting" style="margin-top: 0.35rem;"></p>
+        <ul>
+          <li><strong>Studio Desk:</strong> Prepare upcoming Monday Morning Brief and Friday Roundup segments.</li>
+          <li><strong>Editorial Notes:</strong> Coordinate script drafts and presented articles with the team.</li>
+        </ul>
+        <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 0.9rem;">Sign Out</button>
+      </div>
+    </section>
+
+    <section id="alumni-corner">
+      <h2>Alumni Corner</h2>
+      <p>Exclusive space for verified Mbita Broadcasting Corporation alumni.</p>
+
+      <form class="studio-form" id="alumniLoginForm">
+        <input class="studio-input" type="email" id="alumniEmailInput" placeholder="Enter your approved alumni email" required>
+        <button class="btn" type="submit" style="margin-top: 0;">Enter Alumni Corner</button>
+      </form>
+      <p class="studio-status" id="alumniStatus" role="alert"></p>
+
+      <div class="studio-panel" id="alumniPanel" hidden>
+        <h3>Welcome to the MBC Alumni Corner</h3>
+        <p id="alumniMemberGreeting" style="margin-top: 0.35rem;"></p>
+        <ul>
+          <li><strong>Alumni Network:</strong> Stay connected with former MBC presenters, editors, and producers.</li>
+          <li><strong>Mentorship &amp; Updates:</strong> Share guidance, campus memories, and upcoming alumni initiatives.</li>
+        </ul>
+        <button class="back-btn" type="button" id="alumniSignOutBtn" style="margin-top: 0.9rem;">Sign Out</button>
+      </div>
+    </section>
+
     <section id="clubs">
       <h2>Clubs and Societies</h2>
       <p>Mbita School is home to a diverse student body, with learners coming from different backgrounds and various Kenyan counties. These students come together in smaller communities that merge personalities, interests, and ideas into common groups best known as clubs. These clubs bring people together, encourage social networking, and give students a channel to turn their creative and technological ideas into a resource that not only helps them, but also assists others. Here are some of the clubs that Mbita School offers to the student body:</p>
@@ -137,113 +189,4 @@
       <details class="club-item">
         <summary>Chess Club</summary>
         <div class="club-details">
-          <p>Sharpens strategic thinking, patience, focus, and problem-solving skills through regular practice matches and inter-house or school tournaments.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Seventh Day Adventists (SDAs)</summary>
-        <div class="club-details">
-          <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Music Club</summary>
-        <div class="club-details">
-          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Science Club</summary>
-        <div class="club-details">
-          <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Christian Union (CU)</summary>
-        <div class="club-details">
-          <p>Brings students together for Christian fellowship, mentorship, worship, Bible study, and positive peer support.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Young Catholic Society (YCS)</summary>
-        <div class="club-details">
-          <p>Guides Catholic students in faith formation, leadership, prayer, and service.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Student Council</summary>
-        <div class="club-details">
-          <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Muslim Society</summary>
-        <div class="club-details">
-          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
-        </div>
-      </details>
-    </section>
-
-    <section id="join">
-      <h2>Get Involved</h2>
-      <p>Interested in presenting and scriptwriting? New members are welcome at our weekly meetings.</p>
-      <a class="btn" href="mailto:mbitabroadcasting@example.com">Contact MBC</a>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 Mbita Broadcasting Corporation (MBC).
-  </footer>
-
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const dropdownMenu = document.getElementById('dropdownMenu');
-    const backHomeBtn = document.getElementById('backHomeBtn');
-
-    menuToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      dropdownMenu.classList.toggle('open');
-    });
-
-    document.addEventListener('click', () => {
-      dropdownMenu.classList.remove('open');
-    });
-
-    function showHomePage() {
-      document.body.classList.remove('page-mode');
-      document.querySelectorAll('main > section').forEach((sec) => {
-        sec.classList.remove('active-page');
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openPageSection(targetId) {
-      const targetSection = document.getElementById(targetId);
-      if (!targetSection) return;
-      document.body.classList.add('page-mode');
-      document.querySelectorAll('main > section').forEach((sec) => {
-        sec.classList.remove('active-page');
-      });
-      targetSection.classList.add('active-page');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        dropdownMenu.classList.remove('open');
-        openPageSection(link.getAttribute('data-page'));
-      });
-    });
-
-    backHomeBtn.addEventListener('click', showHomePage);
-  </script>
-</body>
-</html>
+          <p>Sharp
