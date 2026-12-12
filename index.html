@@ -63,7 +63,7 @@
 
     /* Top-Right Three-Line Menu */
     .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 1000; text-align: left; }
-    .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; }
+    .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; touch-action: manipulation; }
     .menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
     .menu-btn span { display: block; width: 26px; height: 3px; background: #ffffff; border-radius: 2px; }
     .dropdown-menu { display: none; position: absolute; right: 0; top: 44px; background: #065f46; min-width: 220px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); overflow: hidden; border: 1px solid #84cc16; }
@@ -94,10 +94,6 @@
     .club-item[open] summary { background: #dcfce7; border-bottom: 1px solid #bbf7d0; }
     .club-details { padding: 0.85rem 1rem; background: #ffffff; color: #374151; font-size: 0.95rem; }
 
-    /* Side-by-Side Image Line + Full-Screen Expansion */
-    .gallery-line { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; align-items: flex-start; }
-    .gallery-line img { flex: 1 1 260px; max-width: 100%; height: auto; border-radius: 8px; display: block; }
-
     /* Member & Alumni Allowlist Gates + Personal Panels */
     .studio-form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; align-items: center; }
     .studio-input { flex: 1 1 240px; padding: 0.65rem 0.9rem; border: 1px solid #86efac; border-radius: 6px; font-size: 0.95rem; color: #1f2937; background: #f4fbf7; }
@@ -119,7 +115,6 @@
     body.page-mode main > section:not(.active-page) { display: none; }
     body.page-mode main { max-width: 100%; width: 100%; margin: 1.5rem auto; padding: 0 1.5rem; }
     body.page-mode section.active-page { min-height: 75vh; padding: 2.25rem; }
-    body.page-mode .gallery-line img { flex: 1 1 360px; }
     .back-bar { display: none; margin-bottom: 1.25rem; }
     body.page-mode .back-bar { display: block; }
     .back-btn { background: #065f46; color: #ecfdf5; border: 1px solid #84cc16; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
@@ -160,7 +155,7 @@
     </div>
 
     <div class="menu-wrapper">
-      <button class="menu-btn" id="menuToggle" aria-label="Open menu">
+      <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu">
         <span></span>
         <span></span>
         <span></span>
@@ -204,12 +199,12 @@
   <nav>
     <a href="#about">About</a>
     <a href="#schedule">Broadcasts</a>
-    <a href="#join">Join MBC</a>
+    <a href="#join">Contact Us</a>
   </nav>
 
   <main>
     <div class="back-bar">
-      <button class="back-btn" id="backHomeBtn">&larr; Back to Home</button>
+      <button class="back-btn" id="backHomeBtn" type="button">&larr; Back to Home</button>
     </div>
 
     <section id="about">
@@ -287,4 +282,302 @@
         <div class="member-meta">
           <p><strong>Club Status:</strong> <span class="status-pill" id="alumniClubStatus"></span></p>
           <p style="margin-top: 0.5rem;"><strong>Role:</strong> <span id="alumniMemberRole"></span></p>
-          <p style="margin-top: 0.3
+          <p style="margin-top: 0.35rem;"><strong>Current Assignment:</strong> <span id="alumniMemberAssignment"></span></p>
+          <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="alumniMemberNotes"></span></p>
+        </div>
+        <button class="back-btn" type="button" id="alumniSignOutBtn" style="margin-top: 0.9rem;">Sign Out</button>
+      </div>
+    </section>
+
+    <section id="clubs">
+      <h2>Clubs and Societies</h2>
+      <p>Mbita School is home to a diverse student body, with learners coming from different backgrounds and various Kenyan counties. These students come together in smaller communities that merge personalities, interests, and ideas into common groups best known as clubs. These clubs bring people together, encourage social networking, and give students a channel to turn their creative and technological ideas into a resource that not only helps them, but also assists others. Here are some of the clubs that Mbita School offers to the student body:</p>
+
+      <details class="club-item">
+        <summary>Amani Club</summary>
+        <div class="club-details">
+          <p>Promotes peacebuilding, cohesion, conflict resolution, and unity across diverse backgrounds within Mbita School and the wider community.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Chess Club</summary>
+        <div class="club-details">
+          <p>Sharpens strategic thinking, patience, focus, and problem-solving skills through regular practice matches and inter-house or school tournaments.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Seventh Day Adventists (SDAs)</summary>
+        <div class="club-details">
+          <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Music Club</summary>
+        <div class="club-details">
+          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Science Club</summary>
+        <div class="club-details">
+          <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Christian Union (CU)</summary>
+        <div class="club-details">
+          <p>Brings students together for Christian fellowship, mentorship, worship, Bible study, and positive peer support.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Young Catholic Society (YCS)</summary>
+        <div class="club-details">
+          <p>Guides Catholic students in faith formation, leadership, prayer, and service.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Student Council</summary>
+        <div class="club-details">
+          <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Muslim Society</summary>
+        <div class="club-details">
+          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="join">
+      <h2>Contact Us</h2>
+      <p>Interested in presenting, scriptwriting, or reaching out to Mbita Broadcasting Corporation? Connect with our team at weekly meetings or by email.</p>
+      <a class="btn" href="mailto:mbitabroadcasting@example.com">Email MBC</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mbita Broadcasting Corporation (MBC).
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const backHomeBtn = document.getElementById('backHomeBtn');
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      dropdownMenu.classList.remove('open');
+    });
+
+    function showHomePage() {
+      document.body.classList.remove('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPageSection(targetId) {
+      const targetSection = document.getElementById(targetId);
+      if (!targetSection) return;
+      document.body.classList.add('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      targetSection.classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownMenu.classList.remove('open');
+        openPageSection(link.getAttribute('data-page'));
+      });
+    });
+
+    backHomeBtn.addEventListener('click', showHomePage);
+
+    const STUDIO_MEMBER_PROFILES = {
+      "ryanjoddy00@gmail.com": {
+        displayName: "Ryan Joddy",
+        clubStatus: "Active Studio Member",
+        role: "Studio Lead & Producer",
+        assignment: "Monday Morning Brief & Studio Coordination",
+        notes: "Access granted to studio desk briefs, script review, and member editorial."
+      },
+      "mysteriouscrimson09@gmail.com": {
+        displayName: "MBC Studio Member",
+        clubStatus: "Active Studio Member",
+        role: "Broadcast Contributor",
+        assignment: "Feature Reporting & Friday Roundup",
+        notes: "Submit draft segments ahead of weekly broadcast."
+      }
+    };
+
+    const ALUMNI_MEMBER_PROFILES = {};
+
+    const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
+    const EDITORIAL_STORAGE_KEY = "mbc_studio_member_editorial_v1";
+
+    const studioEditorialBox = document.getElementById('studioEditorialBox');
+    const studioEditorialText = document.getElementById('studioEditorialText');
+    const saveEditorialBtn = document.getElementById('saveEditorialBtn');
+    const editorialSavedStatus = document.getElementById('editorialSavedStatus');
+
+    function loadEditorialDraft() {
+      try {
+        studioEditorialText.value = localStorage.getItem(EDITORIAL_STORAGE_KEY) || '';
+      } catch (err) {
+        studioEditorialText.value = '';
+      }
+    }
+
+    saveEditorialBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(EDITORIAL_STORAGE_KEY, studioEditorialText.value);
+        editorialSavedStatus.textContent = 'Editorial saved in this browser.';
+      } catch (err) {
+        editorialSavedStatus.textContent = 'Could not save locally.';
+      }
+    });
+
+    function setupMemberPanelGate({
+      formId,
+      inputId,
+      statusId,
+      panelId,
+      headingId,
+      greetingId,
+      clubStatusId,
+      roleId,
+      assignmentId,
+      notesId,
+      signOutId,
+      profilesByEmail,
+      defaultPanelTitle,
+      deniedMessage,
+      onLoginSuccess,
+      onSignOut
+    }) {
+      const form = document.getElementById(formId);
+      const input = document.getElementById(inputId);
+      const status = document.getElementById(statusId);
+      const panel = document.getElementById(panelId);
+      const heading = document.getElementById(headingId);
+      const greeting = document.getElementById(greetingId);
+      const clubStatusEl = document.getElementById(clubStatusId);
+      const roleEl = document.getElementById(roleId);
+      const assignmentEl = document.getElementById(assignmentId);
+      const notesEl = document.getElementById(notesId);
+      const signOutBtn = document.getElementById(signOutId);
+
+      const normalizedProfiles = {};
+      Object.keys(profilesByEmail).forEach((emailKey) => {
+        normalizedProfiles[emailKey.trim().toLowerCase()] = profilesByEmail[emailKey];
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const enteredEmail = input.value.trim().toLowerCase();
+        const profile = normalizedProfiles[enteredEmail];
+
+        if (profile) {
+          status.textContent = '';
+          heading.textContent = profile.displayName
+            ? `${profile.displayName}'s ${defaultPanelTitle}`
+            : defaultPanelTitle;
+          greeting.textContent = `Private session for ${enteredEmail}.`;
+          clubStatusEl.textContent = profile.clubStatus || "Member";
+          roleEl.textContent = profile.role || "MBC Member";
+          assignmentEl.textContent = profile.assignment || "General Broadcast Support";
+          notesEl.textContent = profile.notes || "No additional notes.";
+          panel.hidden = false;
+          form.hidden = true;
+          if (typeof onLoginSuccess === 'function') {
+            onLoginSuccess(enteredEmail);
+          }
+        } else {
+          panel.hidden = true;
+          status.textContent = deniedMessage;
+          if (typeof onSignOut === 'function') {
+            onSignOut();
+          }
+        }
+      });
+
+      signOutBtn.addEventListener('click', () => {
+        panel.hidden = true;
+        form.hidden = false;
+        input.value = '';
+        status.textContent = '';
+        if (typeof onSignOut === 'function') {
+          onSignOut();
+        }
+      });
+    }
+
+    setupMemberPanelGate({
+      formId: 'studioLoginForm',
+      inputId: 'studioEmailInput',
+      statusId: 'studioStatus',
+      panelId: 'studioPanel',
+      headingId: 'studioMemberHeading',
+      greetingId: 'studioMemberGreeting',
+      clubStatusId: 'studioClubStatus',
+      roleId: 'studioMemberRole',
+      assignmentId: 'studioMemberAssignment',
+      notesId: 'studioMemberNotes',
+      signOutId: 'studioSignOutBtn',
+      profilesByEmail: STUDIO_MEMBER_PROFILES,
+      defaultPanelTitle: 'Broadcast Studio Panel',
+      deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.',
+      onLoginSuccess: (email) => {
+        const canAccessEditorial = email === STUDIO_EDITOR_EMAIL.trim().toLowerCase();
+        studioEditorialBox.hidden = !canAccessEditorial;
+        editorialSavedStatus.textContent = '';
+        if (canAccessEditorial) {
+          loadEditorialDraft();
+        } else {
+          studioEditorialText.value = '';
+        }
+      },
+      onSignOut: () => {
+        studioEditorialBox.hidden = true;
+        studioEditorialText.value = '';
+        editorialSavedStatus.textContent = '';
+      }
+    });
+
+    setupMemberPanelGate({
+      formId: 'alumniLoginForm',
+      inputId: 'alumniEmailInput',
+      statusId: 'alumniStatus',
+      panelId: 'alumniPanel',
+      headingId: 'alumniMemberHeading',
+      greetingId: 'alumniMemberGreeting',
+      clubStatusId: 'alumniClubStatus',
+      roleId: 'alumniMemberRole',
+      assignmentId: 'alumniMemberAssignment',
+      notesId: 'alumniMemberNotes',
+      signOutId: 'alumniSignOutBtn',
+      profilesByEmail: ALUMNI_MEMBER_PROFILES,
+      defaultPanelTitle: 'Alumni Corner Panel',
+      deniedMessage: 'This email is not on the approved Alumni Corner allowlist.'
+    });
+  </script>
+</body>
+</html>
