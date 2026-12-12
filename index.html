@@ -7,10 +7,121 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; background: #f4fbf7; line-height: 1.6; }
-    header { position: relative; background: #064e3b; color: #ffffff; padding: 3.5rem 1.5rem; text-align: center; }
-    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
-    header p { color: #d1fae5; max-width: 600px; margin: 0 auto 1.25rem; font-size: 1.1rem; }
-    .badge { display: inline-block; background: #84cc16; color: #052e16; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+
+    /* Hero Header with Media Doodles & Popping Title */
+    header {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top center, #065f46 0%, #064e3b 68%, #04392b 100%);
+      color: #ffffff;
+      padding: 3.75rem 1.5rem 3.5rem;
+      text-align: center;
+      border-bottom: 4px solid #84cc16;
+    }
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin: 0.25rem 0 0.65rem;
+      max-width: 100%;
+    }
+    header h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 3px 0 #042f24, 0 0 24px rgba(163, 230, 53, 0.28);
+    }
+    .title-burst {
+      width: 30px;
+      height: 36px;
+      flex-shrink: 0;
+      color: #a3e635;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+    .title-burst-left {
+      transform: translateY(-6px);
+    }
+    .title-burst-right {
+      transform: translateY(6px);
+    }
+    header p {
+      color: #d1fae5;
+      max-width: 600px;
+      margin: 0 auto 1.1rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    .badge {
+      display: inline-block;
+      background: #84cc16;
+      color: #052e16;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Floating Media Background Doodles */
+    .header-doodles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .doodle {
+      position: absolute;
+      color: #a3e635;
+      opacity: 0.14;
+    }
+    .doodle-mic-left {
+      width: 78px;
+      height: 78px;
+      top: 14px;
+      left: 4%;
+      transform: rotate(-16deg);
+    }
+    .doodle-papers-right {
+      width: 86px;
+      height: 86px;
+      bottom: 10px;
+      right: 5%;
+      transform: rotate(12deg);
+    }
+    .doodle-papers-left {
+      width: 68px;
+      height: 68px;
+      bottom: 12px;
+      left: 9%;
+      transform: rotate(-10deg);
+    }
+    .doodle-waves-right {
+      width: 74px;
+      height: 74px;
+      top: 18px;
+      right: 14%;
+      transform: rotate(14deg);
+    }
+
+    @media (max-width: 540px) {
+      .title-burst { width: 22px; height: 28px; }
+      .doodle-mic-left { width: 58px; height: 58px; left: 2%; top: 10px; }
+      .doodle-papers-right { width: 64px; height: 64px; right: 2%; bottom: 8px; }
+      .doodle-papers-left, .doodle-waves-right { opacity: 0.09; }
+    }
 
     /* Top-Right Three-Line Menu */
     .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 1000; text-align: left; }
@@ -72,6 +183,50 @@
 </head>
 <body>
   <header>
+    <!-- Media Background Doodles (Mics, Papers & Broadcast Waves) -->
+    <div class="header-doodles" aria-hidden="true">
+      <!-- Studio Microphone Doodle -->
+      <svg class="doodle doodle-mic-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="24" y="8" width="16" height="26" rx="8"/>
+        <line x1="24" y1="16" x2="40" y2="16"/>
+        <line x1="24" y1="22" x2="40" y2="22"/>
+        <line x1="24" y1="28" x2="40" y2="28"/>
+        <path d="M16 26a16 16 0 0 0 32 0"/>
+        <line x1="32" y1="42" x2="32" y2="54"/>
+        <line x1="22" y1="54" x2="42" y2="54"/>
+      </svg>
+
+      <!-- Script / Paper Sheet Doodle (Bottom Left) -->
+      <svg class="doodle doodle-papers-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 10h24l10 10v34H16z"/>
+        <polyline points="40 10 40 20 50 20"/>
+        <line x1="22" y1="28" x2="42" y2="28"/>
+        <line x1="22" y1="35" x2="42" y2="35"/>
+        <line x1="22" y1="42" x2="34" y2="42"/>
+      </svg>
+
+      <!-- Broadcast Signal & Mic Doodle (Top Right) -->
+      <svg class="doodle doodle-waves-right" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="5"/>
+        <path d="M22 22a14 14 0 0 0 0 20"/>
+        <path d="M42 22a14 14 0 0 1 0 20"/>
+        <path d="M15 15a24 24 0 0 0 0 34"/>
+        <path d="M49 15a24 24 0 0 1 0 34"/>
+      </svg>
+
+      <!-- Stacked Newspaper / Press Pages Doodle (Bottom Right) -->
+      <svg class="doodle doodle-papers-right" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="10" y="14" width="36" height="40" rx="3"/>
+        <path d="M46 20h6a2 2 0 0 1 2 2v28a4 4 0 0 1-4 4H16"/>
+        <rect x="16" y="20" width="14" height="10" rx="1"/>
+        <line x1="34" y1="22" x2="41" y2="22"/>
+        <line x1="34" y1="28" x2="41" y2="28"/>
+        <line x1="16" y1="36" x2="41" y2="36"/>
+        <line x1="16" y1="42" x2="41" y2="42"/>
+        <line x1="16" y1="48" x2="32" y2="48"/>
+      </svg>
+    </div>
+
     <div class="menu-wrapper">
       <button class="menu-btn" id="menuToggle" aria-label="Open menu">
         <span></span>
@@ -92,9 +247,28 @@
         <a href="#join" data-page="join">Contact us</a>
       </div>
     </div>
-    <span class="badge">On Air &bull; Campus Media</span>
-    <h1>Mbita Broadcasting Corporation</h1>
-    <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
+
+    <div class="header-inner">
+      <span class="badge">On Air &bull; Campus Media</span>
+      <div class="hero-title-wrap">
+        <!-- Three Doodle Burst Lines Before 'M' -->
+        <svg class="title-burst title-burst-left" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="25" y1="11" x2="9" y2="5"/>
+          <line x1="23" y1="20" x2="4" y2="19"/>
+          <line x1="25" y1="29" x2="10" y2="34"/>
+        </svg>
+
+        <h1>Mbita Broadcasting Corporation</h1>
+
+        <!-- Three Doodle Burst Lines After Title -->
+        <svg class="title-burst title-burst-right" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="7" y1="9" x2="22" y2="4"/>
+          <line x1="9" y1="18" x2="28" y2="19"/>
+          <line x1="7" y1="27" x2="23" y2="33"/>
+        </svg>
+      </div>
+      <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
+    </div>
   </header>
 
   <nav>
@@ -189,4 +363,171 @@
       <details class="club-item">
         <summary>Chess Club</summary>
         <div class="club-details">
-          <p>Sharp
+          <p>Sharpens strategic thinking, patience, focus, and problem-solving skills through regular practice matches and inter-house or school tournaments.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Seventh Day Adventists (SDAs)</summary>
+        <div class="club-details">
+          <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Music Club</summary>
+        <div class="club-details">
+          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Science Club</summary>
+        <div class="club-details">
+          <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Christian Union (CU)</summary>
+        <div class="club-details">
+          <p>Brings students together for Christian fellowship, mentorship, worship, Bible study, and positive peer support.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Young Catholic Society (YCS)</summary>
+        <div class="club-details">
+          <p>Guides Catholic students in faith formation, leadership, prayer, and service.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Student Council</summary>
+        <div class="club-details">
+          <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Muslim Society</summary>
+        <div class="club-details">
+          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="join">
+      <h2>Get Involved</h2>
+      <p>Interested in presenting and scriptwriting? New members are welcome at our weekly meetings.</p>
+      <a class="btn" href="mailto:mbitabroadcasting@example.com">Contact MBC</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mbita Broadcasting Corporation (MBC).
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const backHomeBtn = document.getElementById('backHomeBtn');
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      dropdownMenu.classList.remove('open');
+    });
+
+    function showHomePage() {
+      document.body.classList.remove('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPageSection(targetId) {
+      const targetSection = document.getElementById(targetId);
+      if (!targetSection) return;
+      document.body.classList.add('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      targetSection.classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownMenu.classList.remove('open');
+        openPageSection(link.getAttribute('data-page'));
+      });
+    });
+
+    backHomeBtn.addEventListener('click', showHomePage);
+
+    /* Reusable Allowlist Gate Setup */
+    function setupAllowlistGate({ formId, inputId, statusId, panelId, greetingId, signOutId, allowedEmails, deniedMessage }) {
+      const form = document.getElementById(formId);
+      const input = document.getElementById(inputId);
+      const status = document.getElementById(statusId);
+      const panel = document.getElementById(panelId);
+      const greeting = document.getElementById(greetingId);
+      const signOutBtn = document.getElementById(signOutId);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const enteredEmail = input.value.trim().toLowerCase();
+        const normalizedList = allowedEmails.map((addr) => addr.trim().toLowerCase());
+
+        if (normalizedList.includes(enteredEmail)) {
+          status.textContent = '';
+          greeting.textContent = `Signed in as ${enteredEmail}.`;
+          panel.hidden = false;
+          form.hidden = true;
+        } else {
+          panel.hidden = true;
+          status.textContent = deniedMessage;
+        }
+      });
+
+      signOutBtn.addEventListener('click', () => {
+        panel.hidden = true;
+        form.hidden = false;
+        input.value = '';
+        status.textContent = '';
+      });
+    }
+
+    /* Broadcast Studio Allowlist */
+    const STUDIO_ALLOWED_EMAILS = [
+      // Add approved Broadcast Studio emails here, e.g. "member@example.com",
+    ];
+
+    /* Alumni Corner Allowlist */
+    const ALUMNI_ALLOWED_EMAILS = [
+      // Add approved Alumni Corner emails here, e.g. "alumni@example.com",
+    ];
+
+    setupAllowlistGate({
+      formId: 'studioLoginForm',
+      inputId: 'studioEmailInput',
+      statusId: 'studioStatus',
+      panelId: 'studioPanel',
+      greetingId: 'studioMemberGreeting',
+      signOutId: 'studioSignOutBtn',
+      allowedEmails: STUDIO_ALLOWED_EMAILS,
+      deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.'
+    });
+
+    setupAllowlistGate({
+      formId: 'alumniLoginForm',
+      inputId: 'alumniEmailInput',
+      statusId: 'alumniStatus',
+      panelId: 'alumniPanel',
+      greetingId: 'alumniMemberGreeting',
