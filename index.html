@@ -7,97 +7,13 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; background: #f4fbf7; line-height: 1.6; }
+    header { position: relative; background: #064e3b; color: #ffffff; padding: 3.5rem 1.5rem; text-align: center; }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    header p { color: #d1fae5; max-width: 600px; margin: 0 auto 1.25rem; font-size: 1.1rem; }
+    .badge { display: inline-block; background: #84cc16; color: #052e16; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
 
-    /* Hero Header with Media Doodles & Popping Title */
-    header {
-      position: relative;
-      overflow: hidden;
-      background: radial-gradient(circle at top center, #065f46 0%, #064e3b 68%, #04392b 100%);
-      color: #ffffff;
-      padding: 3.75rem 1.5rem 3.5rem;
-      text-align: center;
-      border-bottom: 4px solid #84cc16;
-    }
-    .header-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    .hero-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      margin: 0.25rem 0 0.65rem;
-      max-width: 100%;
-    }
-    header h1 {
-      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: #ffffff;
-      text-shadow: 0 3px 0 #042f24, 0 0 24px rgba(163, 230, 53, 0.28);
-    }
-    .title-burst {
-      width: 30px;
-      height: 36px;
-      flex-shrink: 0;
-      color: #a3e635;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-    }
-    .title-burst-left { transform: translateY(-6px); }
-    .title-burst-right { transform: translateY(6px); }
-    header p {
-      color: #d1fae5;
-      max-width: 600px;
-      margin: 0 auto 1.1rem;
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-    .badge {
-      display: inline-block;
-      background: #84cc16;
-      color: #052e16;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 0.28rem 0.85rem;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.75rem;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Floating Media Background Doodles */
-    .header-doodles {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .doodle {
-      position: absolute;
-      color: #a3e635;
-      opacity: 0.14;
-    }
-    .doodle-mic-left { width: 78px; height: 78px; top: 14px; left: 4%; transform: rotate(-16deg); }
-    .doodle-papers-right { width: 86px; height: 86px; bottom: 10px; right: 5%; transform: rotate(12deg); }
-    .doodle-papers-left { width: 68px; height: 68px; bottom: 12px; left: 9%; transform: rotate(-10deg); }
-    .doodle-waves-right { width: 74px; height: 74px; top: 18px; right: 14%; transform: rotate(14deg); }
-
-    @media (max-width: 540px) {
-      .title-burst { width: 22px; height: 28px; }
-      .doodle-mic-left { width: 58px; height: 58px; left: 2%; top: 10px; }
-      .doodle-papers-right { width: 64px; height: 64px; right: 2%; bottom: 8px; }
-      .doodle-papers-left, .doodle-waves-right { opacity: 0.09; }
-    }
-
-    /* Top-Right Three-Line Menu */
     .menu-wrapper { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 1000; text-align: left; }
-    .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; touch-action: manipulation; }
+    .menu-btn { background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 6px; }
     .menu-btn:hover { background: rgba(255, 255, 255, 0.12); }
     .menu-btn span { display: block; width: 26px; height: 3px; background: #ffffff; border-radius: 2px; }
     .dropdown-menu { display: none; position: absolute; right: 0; top: 44px; background: #065f46; min-width: 220px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); overflow: hidden; border: 1px solid #84cc16; }
@@ -118,7 +34,6 @@
     .btn { display: inline-block; background: #16a34a; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; border: none; cursor: pointer; }
     .btn:hover { background: #15803d; }
 
-    /* Expandable Items (+ / -) */
     .club-item { margin-top: 0.75rem; border: 1px solid #d1fae5; border-left: 4px solid #16a34a; border-radius: 8px; background: #f4fbf7; overflow: hidden; }
     .club-item summary { list-style: none; cursor: pointer; padding: 0.85rem 1rem; font-weight: 700; color: #064e3b; display: flex; justify-content: space-between; align-items: center; }
     .club-item summary::-webkit-details-marker { display: none; }
@@ -127,19 +42,15 @@
     .club-item[open] summary { background: #dcfce7; border-bottom: 1px solid #bbf7d0; }
     .club-details { padding: 0.85rem 1rem; background: #ffffff; color: #374151; font-size: 0.95rem; }
 
-    /* Side-by-Side Image Line + Full-Screen Expansion */
     .gallery-line { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; align-items: flex-start; }
     .gallery-line img { flex: 1 1 260px; max-width: 100%; height: auto; border-radius: 8px; display: block; }
 
-    /* Member & Alumni Allowlist Gates */
     .studio-form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; align-items: center; }
     .studio-input { flex: 1 1 240px; padding: 0.65rem 0.9rem; border: 1px solid #86efac; border-radius: 6px; font-size: 0.95rem; color: #1f2937; background: #f4fbf7; }
-    .studio-input:focus { outline: 2px solid #16a34a; border-color: #16a34a; }
     .studio-status { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: #b91c1c; }
     .studio-panel { margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; background: #f4fbf7; border: 1px solid #bbf7d0; }
     .studio-panel[hidden], .studio-form[hidden] { display: none; }
 
-    /* Full-Screen Page View Mode */
     body.page-mode nav,
     body.page-mode main > section:not(.active-page) { display: none; }
     body.page-mode main { max-width: 100%; width: 100%; margin: 1.5rem auto; padding: 0 1.5rem; }
@@ -155,28 +66,287 @@
 </head>
 <body>
   <header>
-    <div class="header-doodles" aria-hidden="true">
-      <svg class="doodle doodle-mic-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="24" y="8" width="16" height="26" rx="8"/>
-        <line x1="24" y1="16" x2="40" y2="16"/>
-        <line x1="24" y1="22" x2="40" y2="22"/>
-        <line x1="24" y1="28" x2="40" y2="28"/>
-        <path d="M16 26a16 16 0 0 0 32 0"/>
-        <line x1="32" y1="42" x2="32" y2="54"/>
-        <line x1="22" y1="54" x2="42" y2="54"/>
-      </svg>
+    <div class="menu-wrapper">
+      <button class="menu-btn" id="menuToggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="#mbitas-history" data-page="mbitas-history">Mbita's history</a>
+        <a href="#meet-our-team" data-page="meet-our-team">Meet our team</a>
+        <a href="#teaching-staff" data-page="teaching-staff">Teaching staff</a>
+        <a href="#clubs" data-page="clubs">Clubs and societies</a>
+        <a href="#event-participants" data-page="event-participants">Event participants</a>
+        <a href="#presented-articles" data-page="presented-articles">Presented articles</a>
+        <a href="#zest-newspaper" data-page="zest-newspaper">Zest newspaper</a>
+        <a href="#zest-awards" data-page="zest-awards">Zest awards</a>
+        <a href="#broadcast-studio" data-page="broadcast-studio">Broadcast studio</a>
+        <a href="#alumni-corner" data-page="alumni-corner">Alumni corner</a>
+        <a href="#join" data-page="join">Contact us</a>
+      </div>
+    </div>
+    <span class="badge">On Air &bull; Campus Media</span>
+    <h1>Mbita Broadcasting Corporation</h1>
+    <p>The voice of Mbita High—Tangy, Bold, Enjoyable!</p>
+  </header>
 
-      <svg class="doodle doodle-papers-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 10h24l10 10v34H16z"/>
-        <polyline points="40 10 40 20 50 20"/>
-        <line x1="22" y1="28" x2="42" y2="28"/>
-        <line x1="22" y1="35" x2="42" y2="35"/>
-        <line x1="22" y1="42" x2="34" y2="42"/>
-      </svg>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#schedule">Broadcasts</a>
+    <a href="#join">Join MBC</a>
+  </nav>
 
-      <svg class="doodle doodle-waves-right" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="32" cy="32" r="5"/>
-        <path d="M22 22a14 14 0 0 0 0 20"/>
-        <path d="M42 22a14 14 0 0 1 0 20"/>
-        <path d="M15 15a24 24 0 0 0 0 34"/>
-        <path d="M49 15a24 24
+  <main>
+    <div class="back-bar">
+      <button class="back-btn" id="backHomeBtn">&larr; Back to Home</button>
+    </div>
+
+    <section id="about">
+      <h2>About MBC</h2>
+      <p>Mbita Broadcasting Corporation (MBC) brings together student presenters, reporters and editors at Mbita High. We cover school events, produce weekly news updates, and amplify student voices.</p>
+    </section>
+
+    <section id="schedule">
+      <h2>Weekly Program Lineup</h2>
+      <ul>
+        <li><strong>Monday Morning Brief:</strong> Campus news, announcements, and weekly highlights.</li>
+        <li><strong>Friday Roundup:</strong> Sports updates, entertainment, and weekend previews.</li>
+      </ul>
+    </section>
+
+    <section id="presented-articles">
+      <h2>Presented Articles</h2>
+      <p>Scripts, broadcast features, and articles presented by Mbita Broadcasting Corporation members.</p>
+
+      <details class="club-item">
+        <summary>Featured Broadcast Articles</summary>
+        <div class="club-details">
+          <p>Add your presented articles, broadcast scripts, or feature notes here as your team publishes them.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="broadcast-studio">
+      <h2>Broadcast Studio</h2>
+      <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors.</p>
+
+      <form class="studio-form" id="studioLoginForm">
+        <input class="studio-input" type="email" id="studioEmailInput" placeholder="Enter your approved MBC email" required>
+        <button class="btn" type="submit" style="margin-top: 0;">Enter Studio</button>
+      </form>
+      <p class="studio-status" id="studioStatus" role="alert"></p>
+
+      <div class="studio-panel" id="studioPanel" hidden>
+        <h3>Welcome to Broadcast Studio</h3>
+        <p id="studioMemberGreeting" style="margin-top: 0.35rem;"></p>
+        <ul>
+          <li><strong>Studio Desk:</strong> Prepare upcoming Monday Morning Brief and Friday Roundup segments.</li>
+          <li><strong>Editorial Notes:</strong> Coordinate script drafts and presented articles with the team.</li>
+        </ul>
+        <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 0.9rem;">Sign Out</button>
+      </div>
+    </section>
+
+    <section id="alumni-corner">
+      <h2>Alumni Corner</h2>
+      <p>Exclusive space for verified Mbita Broadcasting Corporation alumni.</p>
+
+      <form class="studio-form" id="alumniLoginForm">
+        <input class="studio-input" type="email" id="alumniEmailInput" placeholder="Enter your approved alumni email" required>
+        <button class="btn" type="submit" style="margin-top: 0;">Enter Alumni Corner</button>
+      </form>
+      <p class="studio-status" id="alumniStatus" role="alert"></p>
+
+      <div class="studio-panel" id="alumniPanel" hidden>
+        <h3>Welcome to the MBC Alumni Corner</h3>
+        <p id="alumniMemberGreeting" style="margin-top: 0.35rem;"></p>
+        <ul>
+          <li><strong>Alumni Network:</strong> Stay connected with former MBC presenters, editors, and producers.</li>
+          <li><strong>Mentorship &amp; Updates:</strong> Share guidance, campus memories, and upcoming alumni initiatives.</li>
+        </ul>
+        <button class="back-btn" type="button" id="alumniSignOutBtn" style="margin-top: 0.9rem;">Sign Out</button>
+      </div>
+    </section>
+
+    <section id="clubs">
+      <h2>Clubs and Societies</h2>
+      <p>Mbita School is home to a diverse student body, with learners coming from different backgrounds and various Kenyan counties. These students come together in smaller communities that merge personalities, interests, and ideas into common groups best known as clubs. These clubs bring people together, encourage social networking, and give students a channel to turn their creative and technological ideas into a resource that not only helps them, but also assists others. Here are some of the clubs that Mbita School offers to the student body:</p>
+
+      <details class="club-item">
+        <summary>Amani Club</summary>
+        <div class="club-details">
+          <p>Promotes peacebuilding, cohesion, conflict resolution, and unity across diverse backgrounds within Mbita School and the wider community.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Chess Club</summary>
+        <div class="club-details">
+          <p>Sharpens strategic thinking, patience, focus, and problem-solving skills through regular practice matches and inter-house or school tournaments.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Seventh Day Adventists (SDAs)</summary>
+        <div class="club-details">
+          <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Music Club</summary>
+        <div class="club-details">
+          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Science Club</summary>
+        <div class="club-details">
+          <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Christian Union (CU)</summary>
+        <div class="club-details">
+          <p>Brings students together for Christian fellowship, mentorship, worship, Bible study, and positive peer support.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Young Catholic Society (YCS)</summary>
+        <div class="club-details">
+          <p>Guides Catholic students in faith formation, leadership, prayer, and service.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Student Council</summary>
+        <div class="club-details">
+          <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Muslim Society</summary>
+        <div class="club-details">
+          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="join">
+      <h2>Get Involved</h2>
+      <p>Interested in presenting and scriptwriting? New members are welcome at our weekly meetings.</p>
+      <a class="btn" href="mailto:mbitabroadcasting@example.com">Contact MBC</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mbita Broadcasting Corporation (MBC).
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const backHomeBtn = document.getElementById('backHomeBtn');
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      dropdownMenu.classList.remove('open');
+    });
+
+    function showHomePage() {
+      document.body.classList.remove('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPageSection(targetId) {
+      const targetSection = document.getElementById(targetId);
+      if (!targetSection) return;
+      document.body.classList.add('page-mode');
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      targetSection.classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownMenu.classList.remove('open');
+        openPageSection(link.getAttribute('data-page'));
+      });
+    });
+
+    backHomeBtn.addEventListener('click', showHomePage);
+
+    function setupAllowlistGate({ formId, inputId, statusId, panelId, greetingId, signOutId, allowedEmails, deniedMessage }) {
+      const form = document.getElementById(formId);
+      const input = document.getElementById(inputId);
+      const status = document.getElementById(statusId);
+      const panel = document.getElementById(panelId);
+      const greeting = document.getElementById(greetingId);
+      const signOutBtn = document.getElementById(signOutId);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const enteredEmail = input.value.trim().toLowerCase();
+        const normalizedList = allowedEmails.map((addr) => addr.trim().toLowerCase());
+
+        if (normalizedList.includes(enteredEmail)) {
+          status.textContent = '';
+          greeting.textContent = `Signed in as ${enteredEmail}.`;
+          panel.hidden = false;
+          form.hidden = true;
+        } else {
+          panel.hidden = true;
+          status.textContent = deniedMessage;
+        }
+      });
+
+      signOutBtn.addEventListener('click', () => {
+        panel.hidden = true;
+        form.hidden = false;
+        input.value = '';
+        status.textContent = '';
+      });
+    }
+
+    const STUDIO_ALLOWED_EMAILS = [];
+    const ALUMNI_ALLOWED_EMAILS = [];
+
+    setupAllowlistGate({
+      formId: 'studioLoginForm',
+      inputId: 'studioEmailInput',
+      statusId: 'studioStatus',
+      panelId: 'studioPanel',
+      greetingId: 'studioMemberGreeting',
+      signOutId: 'studioSignOutBtn',
+      allowedEmails: STUDIO_ALLOWED_EMAILS,
+      deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.'
+    });
+
+    setupAllowlistGate({
+      formId: 'alumniLoginForm',
+      inputId: 'alumniEmailInput',
+      statusId: 'alumniStatus',
+      panelId: 'alumniPanel',
+      greetingId: 'alumniMemberGreeting',
+      signOutId: 'alumniSignOutBtn',
+      allowedEmails: ALUMNI_ALLOWED_EMAILS,
+      deniedMessage: 'This email is not on the approved Alumni Corner allowlist.'
+    });
+  </script>
+</body>
+</html>
