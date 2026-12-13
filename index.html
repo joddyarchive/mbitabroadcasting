@@ -77,7 +77,7 @@
     h4 { color: #064e3b; font-size: 1rem; margin-top: 1rem; }
     ul { padding-left: 1.25rem; margin-top: 0.5rem; }
     li { margin-bottom: 0.5rem; }
-    .btn { display: inline-block; background: #16a34a; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; border: none; cursor: pointer; }
+    .btn { display: inline-block; background: #16a34a; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; border: none; cursor: pointer; font-size: 0.92rem; }
     .btn:hover { background: #15803d; }
 
     /* Expandable Items (+ / -) */
@@ -99,11 +99,133 @@
     .member-meta { margin-top: 0.65rem; padding: 0.85rem 1rem; background: #ffffff; border-radius: 6px; border: 1px solid #d1fae5; }
     .status-pill { display: inline-block; background: #dcfce7; color: #064e3b; border: 1px solid #86efac; font-size: 0.82rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; margin-left: 0.35rem; }
 
-    /* Web Mod Editorial Box */
-    .editorial-box { margin-top: 1rem; padding: 1rem; background: #ecfdf5; border-left: 4px solid #065f46; border-radius: 6px; }
-    .editorial-textarea { width: 100%; min-height: 140px; margin-top: 0.5rem; padding: 0.7rem 0.85rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.95rem; color: #1f2937; background: #ffffff; resize: vertical; }
-    .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.65rem; }
-    .editorial-saved { font-size: 0.85rem; font-weight: 600; color: #065f46; }
+    /* Editorial Workspace Styling */
+    .editorial-box { margin-top: 0.5rem; padding: 1.25rem; background: #ecfdf5; border-left: 4px solid #065f46; border-radius: 8px; }
+    .workspace-banner {
+      background: #064e3b;
+      color: #ffffff;
+      padding: 1.35rem 1rem;
+      border-radius: 8px;
+      border-bottom: 3px solid #84cc16;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .workspace-cursive-title {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Apple Chancery', 'Snell Roundhand', cursive;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .workspace-banner .title-burst { color: #84cc16; width: 30px; height: 36px; }
+    .editor-card {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 1.15rem;
+      margin-top: 1rem;
+    }
+    .profile-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.7rem;
+    }
+    .profile-field {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: #1f2937;
+      background: #f4fbf7;
+    }
+    .profile-field:focus { outline: 2px solid #16a34a; border-color: #16a34a; background: #ffffff; }
+    .group-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .group-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #f4fbf7;
+      border: 1px solid #86efac;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #064e3b;
+      cursor: pointer;
+    }
+    .group-check-pill input[type="checkbox"] { accent-color: #16a34a; width: 16px; height: 16px; cursor: pointer; }
+    .allowlist-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+    .allowlist-col {
+      background: #f4fbf7;
+      border: 1px solid #d1fae5;
+      border-top: 3px solid #16a34a;
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+    .allowlist-col h5 {
+      color: #064e3b;
+      font-size: 0.95rem;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .allowlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.84rem;
+    }
+    .allowlist-item-info { min-width: 0; flex: 1; }
+    .allowlist-email-btn {
+      background: none;
+      border: none;
+      color: #064e3b;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: left;
+      cursor: pointer;
+      word-break: break-all;
+      padding: 0;
+    }
+    .allowlist-email-btn:hover { color: #16a34a; text-decoration: underline; }
+    .allowlist-role-sub { display: block; color: #4b5563; font-size: 0.78rem; }
+    .mini-remove-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mini-remove-btn:hover { background: #fecaca; }
+    .editorial-textarea { width: 100%; min-height: 120px; margin-top: 0.5rem; padding: 0.7rem 0.85rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.95rem; color: #1f2937; background: #ffffff; resize: vertical; }
+    .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+    .editorial-saved { font-size: 0.86rem; font-weight: 600; color: #065f46; }
 
     /* Full-Screen Page View Mode */
     body.page-mode nav,
@@ -115,7 +237,7 @@
     .back-btn { background: #065f46; color: #ecfdf5; border: 1px solid #84cc16; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
     .back-btn:hover { background: #064e3b; color: #a3e635; }
 
-    /* Dedicated Full-Screen Mode for Broadcast Studio, Broadcast Channel & Alumni Corner */
+    /* Dedicated Full-Screen Mode for Broadcast Studio, Broadcast Channel, Alumni Corner & Editorial Workspace */
     body.studio-fullscreen header,
     body.studio-fullscreen nav,
     body.studio-fullscreen footer { display: none; }
@@ -133,7 +255,8 @@
       padding: clamp(1.5rem, 3vw, 2.5rem);
       border-radius: 12px;
     }
-    body.group-session-active section.active-page .studio-panel {
+    body.group-session-active section.active-page .studio-panel,
+    body.group-session-active section.active-page .editorial-box {
       margin-top: 0;
       padding: clamp(1.25rem, 3vw, 2rem);
       min-height: calc(100vh - 11rem);
@@ -214,116 +337,12 @@
     </section>
 
     <section id="web-mod-editorial">
-      <h2>Web Mod Editorial</h2>
-      <p>Restricted editorial workspace for the MBC Web Moderator.</p>
+      <div class="gate-chrome" id="webModGateChrome">
+        <h2>Web Mod Editorial</h2>
+        <p>Restricted editorial workspace for the MBC Web Moderator. Signing in opens your full-screen editorial workspace.</p>
+      </div>
 
       <form class="studio-form" id="webModLoginForm">
         <input class="studio-input" type="email" id="webModEmailInput" placeholder="Web Mod Email" required>
         <input class="studio-input" type="password" id="webModPasswordInput" placeholder="Password" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Unlock Editorial</button>
-      </form>
-      <p class="studio-status" id="webModStatus" role="alert"></p>
-
-      <div class="editorial-box" id="webModEditorialBox" hidden>
-        <h3>Web Mod Editorial Desk <span class="status-pill">ryanjoddy00@gmail.com</span></h3>
-        <p style="margin-top: 0.25rem; font-size: 0.9rem;">Write, update, and save your site editorial notes below.</p>
-        <textarea class="editorial-textarea" id="webModEditorialText" placeholder="Write your web mod editorial notes or site updates..."></textarea>
-        <div class="editorial-actions">
-          <button class="btn" type="button" id="saveWebModEditorialBtn" style="margin-top: 0;">Save Editorial</button>
-          <button class="back-btn" type="button" id="lockWebModEditorialBtn">Lock Editorial</button>
-          <span class="editorial-saved" id="webModSavedStatus"></span>
-        </div>
-      </div>
-    </section>
-
-    <section id="presented-articles">
-      <h2>Presented Articles</h2>
-      <p>Scripts, broadcast features, and articles presented by Mbita Broadcasting Corporation members.</p>
-
-      <details class="club-item">
-        <summary>Featured Broadcast Articles</summary>
-        <div class="club-details">
-          <p>Add your presented articles, broadcast scripts, or feature notes here as your team publishes them.</p>
-        </div>
-      </details>
-    </section>
-
-    <section id="broadcast-studio">
-      <div class="gate-chrome" id="studioGateChrome">
-        <h2>Broadcast Studio</h2>
-        <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors. Signing in opens your full-screen studio workspace.</p>
-      </div>
-
-      <form class="studio-form" id="studioLoginForm">
-        <input class="studio-input" type="email" id="studioEmailInput" placeholder="Enter your approved MBC email" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Enter Studio</button>
-      </form>
-      <p class="studio-status" id="studioStatus" role="alert"></p>
-
-      <div class="studio-panel" id="studioPanel" hidden>
-        <h3 id="studioMemberHeading">Member Panel</h3>
-        <p id="studioMemberGreeting" style="margin-top: 0.35rem;"></p>
-        <div class="member-meta">
-          <p><strong>Club Status:</strong> <span class="status-pill" id="studioClubStatus"></span></p>
-          <p style="margin-top: 0.5rem;"><strong>Role:</strong> <span id="studioMemberRole"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Current Assignment:</strong> <span id="studioMemberAssignment"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="studioMemberNotes"></span></p>
-        </div>
-
-        <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
-      </div>
-    </section>
-
-    <section id="broadcast-channel">
-      <div class="gate-chrome" id="channelGateChrome">
-        <h2>Broadcast Channel</h2>
-        <p>Communal studio channel shared by all emails on the Broadcast Studio allowlist. Signing in opens the full-screen shared channel page.</p>
-      </div>
-
-      <form class="studio-form" id="channelLoginForm">
-        <input class="studio-input" type="email" id="channelEmailInput" placeholder="Enter your approved MBC studio email" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Join Broadcast Channel</button>
-      </form>
-      <p class="studio-status" id="channelStatus" role="alert"></p>
-
-      <div class="studio-panel" id="channelPanel" hidden>
-        <h3>MBC Communal Broadcast Channel</h3>
-        <p id="channelActiveMember" style="margin-top: 0.35rem;"></p>
-        <div class="member-meta">
-          <p><strong>Shared Room Status:</strong> <span class="status-pill">Communal Studio Access</span></p>
-          <p style="margin-top: 0.5rem;"><strong>Active Rundown:</strong> Coordinated segments for Monday Morning Brief and Friday Roundup.</p>
-          <p style="margin-top: 0.35rem;"><strong>Shared Team Bulletin:</strong> <span id="channelBulletinDisplay">All approved Broadcast Studio members share this space.</span></p>
-        </div>
-
-        <div class="editorial-box" style="margin-top: 1rem;">
-          <h4>Shared Channel Board (Visible to All Allowed Studio Emails)</h4>
-          <textarea class="editorial-textarea" id="channelBulletinInput" placeholder="Post a shared note or rundown update for the studio team..."></textarea>
-          <div class="editorial-actions">
-            <button class="btn" type="button" id="saveChannelBulletinBtn" style="margin-top: 0;">Post to Channel</button>
-            <span class="editorial-saved" id="channelBulletinStatus"></span>
-          </div>
-        </div>
-
-        <button class="back-btn" type="button" id="channelSignOutBtn" style="margin-top: 1rem;">Leave Channel</button>
-      </div>
-    </section>
-
-    <section id="alumni-corner">
-      <div class="gate-chrome" id="alumniGateChrome">
-        <h2>Alumni Corner</h2>
-        <p>Exclusive space for verified Mbita Broadcasting Corporation alumni. Signing in opens your full-screen alumni workspace.</p>
-      </div>
-
-      <form class="studio-form" id="alumniLoginForm">
-        <input class="studio-input" type="email" id="alumniEmailInput" placeholder="Enter your approved alumni email" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Enter Alumni Corner</button>
-      </form>
-      <p class="studio-status" id="alumniStatus" role="alert"></p>
-
-      <div class="studio-panel" id="alumniPanel" hidden>
-        <h3 id="alumniMemberHeading">Alumni Panel</h3>
-        <p id="alumniMemberGreeting" style="margin-top: 0.35rem;"></p>
-        <div class="member-meta">
-          <p><strong>Club Status:</strong> <span class="status-pill" id="alumniClubStatus"></span></p>
-          <p style="margin-top: 0.5rem;"><strong>Role:</strong> <span id="alumniMemberRole"></span></p>
-          
+        <button class="btn" type="submit" style="margin-top: 0;">
