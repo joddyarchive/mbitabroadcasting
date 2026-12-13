@@ -91,7 +91,7 @@
 
     /* Member & Alumni Allowlist Gates + Full-Screen Workspaces */
     .studio-form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; align-items: center; }
-    .studio-input { flex: 1 1 220px; padding: 0.65rem 0.9rem; border: 1px solid #86efac; border-radius: 6px; font-size: 0.95rem; color: #1f2937; background: #f4fbf7; }
+    .studio-input { flex: 1 1 240px; padding: 0.65rem 0.9rem; border: 1px solid #86efac; border-radius: 6px; font-size: 0.95rem; color: #1f2937; background: #f4fbf7; }
     .studio-input:focus { outline: 2px solid #16a34a; border-color: #16a34a; }
     .studio-status { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: #b91c1c; }
     .studio-panel { margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; background: #f4fbf7; border: 1px solid #bbf7d0; }
@@ -99,11 +99,13 @@
     .member-meta { margin-top: 0.65rem; padding: 0.85rem 1rem; background: #ffffff; border-radius: 6px; border: 1px solid #d1fae5; }
     .status-pill { display: inline-block; background: #dcfce7; color: #064e3b; border: 1px solid #86efac; font-size: 0.82rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; margin-left: 0.35rem; }
 
-    /* Web Mod Editorial Box */
+    /* Restricted Member Editorial (ryanjoddy00@gmail.com only) */
     .editorial-box { margin-top: 1rem; padding: 1rem; background: #ecfdf5; border-left: 4px solid #065f46; border-radius: 6px; }
-    .editorial-textarea { width: 100%; min-height: 140px; margin-top: 0.5rem; padding: 0.7rem 0.85rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.95rem; color: #1f2937; background: #ffffff; resize: vertical; }
+    .editorial-textarea { width: 100%; min-height: 110px; margin-top: 0.5rem; padding: 0.7rem 0.85rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.95rem; color: #1f2937; background: #ffffff; resize: vertical; }
     .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.65rem; }
     .editorial-saved { font-size: 0.85rem; font-weight: 600; color: #065f46; }
+    .profile-editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; margin-top: 0.6rem; }
+    .profile-field { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.92rem; color: #1f2937; background: #ffffff; }
 
     /* Full-Screen Page View Mode */
     body.page-mode nav,
@@ -162,7 +164,6 @@
         <a href="#broadcast-studio" data-page="broadcast-studio">Broadcast studio</a>
         <a href="#broadcast-channel" data-page="broadcast-channel">Broadcast channel</a>
         <a href="#alumni-corner" data-page="alumni-corner">Alumni corner</a>
-        <a href="#web-mod-editorial" data-page="web-mod-editorial">Web mod editorial</a>
         <a href="#join" data-page="join">Contact us</a>
       </div>
     </div>
@@ -191,7 +192,6 @@
   <nav>
     <a href="#about">About</a>
     <a href="#schedule">Broadcasts</a>
-    <a href="#web-mod-editorial">Web Mod Editorial</a>
     <a href="#join">Contact Us</a>
   </nav>
 
@@ -211,29 +211,6 @@
         <li><strong>Monday Morning Brief:</strong> Campus news, announcements, and weekly highlights.</li>
         <li><strong>Friday Roundup:</strong> Sports updates, entertainment, and weekend previews.</li>
       </ul>
-    </section>
-
-    <section id="web-mod-editorial">
-      <h2>Web Mod Editorial</h2>
-      <p>Restricted editorial workspace for the MBC Web Moderator.</p>
-
-      <form class="studio-form" id="webModLoginForm">
-        <input class="studio-input" type="email" id="webModEmailInput" placeholder="Web Mod Email" required>
-        <input class="studio-input" type="password" id="webModPasswordInput" placeholder="Password" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Unlock Editorial</button>
-      </form>
-      <p class="studio-status" id="webModStatus" role="alert"></p>
-
-      <div class="editorial-box" id="webModEditorialBox" hidden>
-        <h3>Web Mod Editorial Desk <span class="status-pill">ryanjoddy00@gmail.com</span></h3>
-        <p style="margin-top: 0.25rem; font-size: 0.9rem;">Write, update, and save your site editorial notes below.</p>
-        <textarea class="editorial-textarea" id="webModEditorialText" placeholder="Write your web mod editorial notes or site updates..."></textarea>
-        <div class="editorial-actions">
-          <button class="btn" type="button" id="saveWebModEditorialBtn" style="margin-top: 0;">Save Editorial</button>
-          <button class="back-btn" type="button" id="lockWebModEditorialBtn">Lock Editorial</button>
-          <span class="editorial-saved" id="webModSavedStatus"></span>
-        </div>
-      </div>
     </section>
 
     <section id="presented-articles">
@@ -268,6 +245,32 @@
           <p style="margin-top: 0.5rem;"><strong>Role:</strong> <span id="studioMemberRole"></span></p>
           <p style="margin-top: 0.35rem;"><strong>Current Assignment:</strong> <span id="studioMemberAssignment"></span></p>
           <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="studioMemberNotes"></span></p>
+        </div>
+
+        <div class="editorial-box" id="studioEditorialBox" hidden>
+          <h3>Member Editorial Workspace (Editor Access Only)</h3>
+          <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial workspace for <strong>ryanjoddy00@gmail.com</strong>.</p>
+
+          <h4>Update a Member's Profile &amp; Club Status</h4>
+          <div class="profile-editor-grid">
+            <select class="profile-field" id="targetMemberSelect" aria-label="Select member email"></select>
+            <input class="profile-field" type="text" id="editClubStatusInput" placeholder="Club Status (e.g., Active Studio Member)">
+            <input class="profile-field" type="text" id="editRoleInput" placeholder="Role (e.g., Broadcast Contributor)">
+            <input class="profile-field" type="text" id="editAssignmentInput" placeholder="Current Assignment">
+          </div>
+          <input class="profile-field" type="text" id="editNotesInput" placeholder="Personal Notes for this member" style="margin-top: 0.65rem;">
+          <div class="editorial-actions">
+            <button class="btn" type="button" id="updateMemberProfileBtn" style="margin-top: 0;">Update Member Profile</button>
+            <button class="back-btn" type="button" id="resetMemberOverridesBtn">Reset to Code Defaults</button>
+            <span class="editorial-saved" id="memberUpdateStatus"></span>
+          </div>
+
+          <h4 style="margin-top: 1.15rem;">Editorial Desk Notes</h4>
+          <textarea class="editorial-textarea" id="studioEditorialText" placeholder="Write full-page editorial notes or broadcast directives..."></textarea>
+          <div class="editorial-actions">
+            <button class="btn" type="button" id="saveEditorialBtn" style="margin-top: 0;">Save Editorial</button>
+            <span class="editorial-saved" id="editorialSavedStatus"></span>
+          </div>
         </div>
 
         <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
@@ -354,22 +357,4 @@
       <details class="club-item">
         <summary>Seventh Day Adventists (SDAs)</summary>
         <div class="club-details">
-          <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Music Club</summary>
-        <div class="club-details">
-          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
-        </div>
-      </details>
-
-      <details class="club-item">
-        <summary>Science Club</summary>
-        <div class="club-details">
-          <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
-        </div>
-      </details>
-
-      <details class="cl
+          <p>A faith-based student fellowship supporting spiritual growth
