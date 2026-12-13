@@ -247,32 +247,6 @@
           <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="studioMemberNotes"></span></p>
         </div>
 
-        <div class="editorial-box" id="studioEditorialBox" hidden>
-          <h3>Member Editorial Workspace (Editor Access Only)</h3>
-          <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial workspace for <strong>ryanjoddy00@gmail.com</strong>.</p>
-
-          <h4>Update a Member's Profile &amp; Club Status</h4>
-          <div class="profile-editor-grid">
-            <select class="profile-field" id="targetMemberSelect" aria-label="Select member email"></select>
-            <input class="profile-field" type="text" id="editClubStatusInput" placeholder="Club Status (e.g., Active Studio Member)">
-            <input class="profile-field" type="text" id="editRoleInput" placeholder="Role (e.g., Broadcast Contributor)">
-            <input class="profile-field" type="text" id="editAssignmentInput" placeholder="Current Assignment">
-          </div>
-          <input class="profile-field" type="text" id="editNotesInput" placeholder="Personal Notes for this member" style="margin-top: 0.65rem;">
-          <div class="editorial-actions">
-            <button class="btn" type="button" id="updateMemberProfileBtn" style="margin-top: 0;">Update Member Profile</button>
-            <button class="back-btn" type="button" id="resetMemberOverridesBtn">Reset to Code Defaults</button>
-            <span class="editorial-saved" id="memberUpdateStatus"></span>
-          </div>
-
-          <h4 style="margin-top: 1.15rem;">Editorial Desk Notes</h4>
-          <textarea class="editorial-textarea" id="studioEditorialText" placeholder="Write full-page editorial notes or broadcast directives..."></textarea>
-          <div class="editorial-actions">
-            <button class="btn" type="button" id="saveEditorialBtn" style="margin-top: 0;">Save Editorial</button>
-            <span class="editorial-saved" id="editorialSavedStatus"></span>
-          </div>
-        </div>
-
         <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
       </div>
     </section>
@@ -402,6 +376,48 @@
           <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
         </div>
       </details>
+    </section>
+
+    <!-- Editorial Desk: moved here from the Broadcast Studio (editor access only) -->
+    <section id="editorial">
+      <div class="gate-chrome" id="editorialGateChrome">
+        <h2>Editorial Desk</h2>
+        <p>Restricted to the MBC editor. Sign in to manage member profiles and editorial desk notes.</p>
+      </div>
+
+      <form class="studio-form" id="editorialLoginForm">
+        <input class="studio-input" type="email" id="editorialEmailInput" placeholder="Enter the editor email" required>
+        <button class="btn" type="submit" style="margin-top: 0;">Open Editorial Desk</button>
+      </form>
+      <p class="studio-status" id="editorialStatus" role="alert"></p>
+
+      <div class="editorial-box" id="studioEditorialBox" hidden>
+        <h3>Member Editorial Workspace (Editor Access Only)</h3>
+        <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial workspace for <strong>ryanjoddy00@gmail.com</strong>.</p>
+
+        <h4>Update a Member's Profile &amp; Club Status</h4>
+        <div class="profile-editor-grid">
+          <select class="profile-field" id="targetMemberSelect" aria-label="Select member email"></select>
+          <input class="profile-field" type="text" id="editClubStatusInput" placeholder="Club Status (e.g., Active Studio Member)">
+          <input class="profile-field" type="text" id="editRoleInput" placeholder="Role (e.g., Broadcast Contributor)">
+          <input class="profile-field" type="text" id="editAssignmentInput" placeholder="Current Assignment">
+        </div>
+        <input class="profile-field" type="text" id="editNotesInput" placeholder="Personal Notes for this member" style="margin-top: 0.65rem;">
+        <div class="editorial-actions">
+          <button class="btn" type="button" id="updateMemberProfileBtn" style="margin-top: 0;">Update Member Profile</button>
+          <button class="back-btn" type="button" id="resetMemberOverridesBtn">Reset to Code Defaults</button>
+          <span class="editorial-saved" id="memberUpdateStatus"></span>
+        </div>
+
+        <h4 style="margin-top: 1.15rem;">Editorial Desk Notes</h4>
+        <textarea class="editorial-textarea" id="studioEditorialText" placeholder="Write full-page editorial notes or broadcast directives..."></textarea>
+        <div class="editorial-actions">
+          <button class="btn" type="button" id="saveEditorialBtn" style="margin-top: 0;">Save Editorial</button>
+          <span class="editorial-saved" id="editorialSavedStatus"></span>
+        </div>
+
+        <button class="back-btn" type="button" id="editorialSignOutBtn" style="margin-top: 1rem;">Close Editorial Desk</button>
+      </div>
     </section>
 
     <section id="join">
@@ -570,6 +586,13 @@
         return merged;
       }
 
+      /* Editorial Desk (main page, editor only) */
+      const editorialGateChrome = document.getElementById('editorialGateChrome');
+      const editorialLoginForm = document.getElementById('editorialLoginForm');
+      const editorialEmailInput = document.getElementById('editorialEmailInput');
+      const editorialStatus = document.getElementById('editorialStatus');
+      const editorialSignOutBtn = document.getElementById('editorialSignOutBtn');
+
       const studioEditorialBox = document.getElementById('studioEditorialBox');
       const studioEditorialText = document.getElementById('studioEditorialText');
       const saveEditorialBtn = document.getElementById('saveEditorialBtn');
@@ -695,6 +718,41 @@
         });
       }
 
+      function closeEditorialDesk() {
+        if (studioEditorialBox) studioEditorialBox.hidden = true;
+        if (studioEditorialText) studioEditorialText.value = '';
+        if (editorialSavedStatus) editorialSavedStatus.textContent = '';
+        if (memberUpdateStatus) memberUpdateStatus.textContent = '';
+        if (editorialGateChrome) editorialGateChrome.hidden = false;
+        if (editorialLoginForm) editorialLoginForm.hidden = false;
+        if (editorialEmailInput) editorialEmailInput.value = '';
+        if (editorialStatus) editorialStatus.textContent = '';
+      }
+
+      if (editorialLoginForm && editorialEmailInput && editorialStatus && studioEditorialBox) {
+        editorialLoginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const enteredEmail = editorialEmailInput.value.trim().toLowerCase();
+          if (enteredEmail === STUDIO_EDITOR_EMAIL.trim().toLowerCase()) {
+            editorialStatus.textContent = '';
+            if (editorialSavedStatus) editorialSavedStatus.textContent = '';
+            if (memberUpdateStatus) memberUpdateStatus.textContent = '';
+            loadEditorialDraft();
+            populateMemberEditorSelect(enteredEmail);
+            if (editorialGateChrome) editorialGateChrome.hidden = true;
+            editorialLoginForm.hidden = true;
+            studioEditorialBox.hidden = false;
+          } else {
+            studioEditorialBox.hidden = true;
+            editorialStatus.textContent = 'This email does not have Editorial Desk access.';
+          }
+        });
+      }
+
+      if (editorialSignOutBtn) {
+        editorialSignOutBtn.addEventListener('click', closeEditorialDesk);
+      }
+
       function setupMemberPanelGate({
         sectionId,
         gateChromeId,
@@ -805,37 +863,9 @@
         deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.',
         onLoginSuccess: (email) => {
           activeStudioEmail = email;
-          const canAccessEditorial = email === STUDIO_EDITOR_EMAIL.trim().toLowerCase();
-          if (studioEditorialBox) {
-            studioEditorialBox.hidden = !canAccessEditorial;
-          }
-          if (editorialSavedStatus) {
-            editorialSavedStatus.textContent = '';
-          }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = '';
-          }
-          if (canAccessEditorial) {
-            loadEditorialDraft();
-            populateMemberEditorSelect(email);
-          } else if (studioEditorialText) {
-            studioEditorialText.value = '';
-          }
         },
         onSignOut: () => {
           activeStudioEmail = null;
-          if (studioEditorialBox) {
-            studioEditorialBox.hidden = true;
-          }
-          if (studioEditorialText) {
-            studioEditorialText.value = '';
-          }
-          if (editorialSavedStatus) {
-            editorialSavedStatus.textContent = '';
-          }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = '';
-          }
         }
       });
 
