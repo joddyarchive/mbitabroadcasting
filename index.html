@@ -107,6 +107,43 @@
     .profile-editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; margin-top: 0.6rem; }
     .profile-field { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #86efac; border-radius: 6px; font-family: inherit; font-size: 0.92rem; color: #1f2937; background: #ffffff; }
 
+    /* Editorial Page (title + allowlist) */
+    .editorial-title-row { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 1.25rem; padding-bottom: 0.9rem; border-bottom: 2px solid #d1fae5; }
+    .editorial-title { font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", "Lucida Handwriting", cursive; font-style: italic; font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.25rem); color: #064e3b; line-height: 1.2; margin: 0; padding: 0; border: none; text-align: center; }
+    .editorial-burst { width: 30px; height: 36px; flex-shrink: 0; color: #16a34a; }
+    body.studio-fullscreen #editorial .editorial-box { margin-top: 0; padding: clamp(1.25rem, 3vw, 2rem); min-height: calc(100vh - 11rem); }
+    body.studio-fullscreen #editorial .allowlist { max-height: 45vh; }
+    .allowlist-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .allowlist-search { flex: 0 1 280px; background: #ffffff; }
+    .allowlist-note { margin-top: 0.4rem; font-size: 0.88rem; color: #374151; }
+    .allowlist { list-style: none; padding: 0; margin-top: 0.75rem; max-height: 320px; overflow-y: auto; border: 1px solid #bbf7d0; border-radius: 8px; background: #ffffff; }
+    .allowlist-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0; padding: 0.6rem 0.85rem; border-bottom: 1px solid #d1fae5; cursor: pointer; }
+    .allowlist-item:last-child { border-bottom: none; }
+    .allowlist-item:hover { background: #f4fbf7; }
+    .allowlist-email { font-weight: 600; color: #064e3b; word-break: break-all; }
+    .allowlist-pills { display: flex; gap: 0.35rem; }
+    .allowlist-pill { background: #dcfce7; color: #064e3b; border: 1px solid #86efac; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 999px; }
+    .allowlist-empty { padding: 0.85rem; color: #4b5563; font-size: 0.9rem; }
+    .allowlist-count { margin-top: 0.5rem; font-size: 0.85rem; color: #4b5563; }
+
+    /* Club links: tapping a club opens its full-screen page instead of expanding */
+    .club-item.club-link summary::after { content: "\2192"; }
+    #club-page .club-page-body { max-width: 720px; margin: 1.5rem auto 0; font-size: 1.1rem; color: #374151; }
+    #club-page .club-page-actions { max-width: 720px; margin: 1.75rem auto 0; }
+
+    /* Presented Articles */
+    .article-card { margin-top: 0.85rem; padding: 1rem 1.15rem; border: 1px solid #d1fae5; border-left: 4px solid #16a34a; border-radius: 8px; background: #f4fbf7; }
+    .article-meta { margin-top: 0.2rem; font-size: 0.85rem; color: #4b5563; }
+    .article-body { margin-top: 0.65rem; white-space: pre-wrap; color: #374151; }
+    .article-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .article-empty { margin-top: 0.85rem; color: #4b5563; }
+    #articleEditorGate { margin-top: 1.25rem; }
+    #articleEditorGate[hidden] { display: none; }
+
+    /* Menu-only pages: not on the home page, only opened from the dropdown menu */
+    section.menu-only { display: none; }
+    body.page-mode section.menu-only.active-page { display: block; }
+
     /* Full-Screen Page View Mode */
     body.page-mode nav,
     body.page-mode main > section:not(.active-page) { display: none; }
@@ -156,6 +193,7 @@
         <a href="#mbitas-history" data-page="mbitas-history">Mbita's history</a>
         <a href="#meet-our-team" data-page="meet-our-team">Meet our team</a>
         <a href="#teaching-staff" data-page="teaching-staff">Teaching staff</a>
+        <a href="#mbita-culture" data-page="mbita-culture">Mbita culture</a>
         <a href="#clubs" data-page="clubs">Clubs and societies</a>
         <a href="#event-participants" data-page="event-participants">Event participants</a>
         <a href="#presented-articles" data-page="presented-articles">Presented articles</a>
@@ -213,16 +251,70 @@
       </ul>
     </section>
 
-    <section id="presented-articles">
+    <section id="mbita-culture" class="menu-only">
+      <h2>Mbita Culture</h2>
+      <p>Add your write-up about the culture of Mbita here: traditions, language, food, dress, music, and community life.</p>
+    </section>
+
+    <section id="club-page" class="menu-only">
+      <div class="editorial-title-row">
+        <svg class="editorial-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <line x1="25" y1="11" x2="9" y2="5"/>
+          <line x1="23" y1="20" x2="4" y2="19"/>
+          <line x1="25" y1="29" x2="10" y2="34"/>
+        </svg>
+        <h2 class="editorial-title" id="clubPageTitle">Club</h2>
+        <svg class="editorial-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <line x1="7" y1="9" x2="22" y2="4"/>
+          <line x1="9" y1="18" x2="28" y2="19"/>
+          <line x1="7" y1="27" x2="23" y2="33"/>
+        </svg>
+      </div>
+      <p class="club-page-body" id="clubPageDesc"></p>
+      <div class="club-page-actions">
+        <button class="back-btn" type="button" id="clubPageBackBtn">&larr; Back to Clubs</button>
+      </div>
+    </section>
+
+    <section id="presented-articles" class="menu-only">
       <h2>Presented Articles</h2>
       <p>Scripts, broadcast features, and articles presented by Mbita Broadcasting Corporation members.</p>
 
-      <details class="club-item">
-        <summary>Featured Broadcast Articles</summary>
+      <div id="articlesList"></div>
+
+      <details class="club-item" id="articleEditorGate">
+        <summary>Editor access: write or edit articles</summary>
         <div class="club-details">
-          <p>Add your presented articles, broadcast scripts, or feature notes here as your team publishes them.</p>
+          <p>Restricted to the MBC editor. Sign in to type, edit, or delete articles.</p>
+          <form class="studio-form" id="articleEditorForm">
+            <input class="studio-input" type="email" id="articleEditorEmail" placeholder="Enter the editor email" required>
+            <input class="studio-input" type="password" id="articleEditorPassword" placeholder="Enter the editorial password" autocomplete="off" required>
+            <button class="btn" type="submit" style="margin-top: 0;">Unlock Editor</button>
+          </form>
+          <p class="studio-status" id="articleEditorStatus" role="alert"></p>
         </div>
       </details>
+
+      <div class="editorial-box" id="articleEditorPanel" hidden>
+        <h3 id="articleEditorHeading">Write a New Article</h3>
+        <input class="profile-field" type="text" id="articleTitleInput" placeholder="Article title" aria-label="Article title" style="margin-top: 0.65rem;">
+        <input class="profile-field" type="text" id="articleAuthorInput" placeholder="Presented by (optional)" aria-label="Presented by" style="margin-top: 0.65rem;">
+        <textarea class="editorial-textarea" id="articleBodyInput" placeholder="Type or paste the article or broadcast script here..." aria-label="Article text" style="min-height: 240px;"></textarea>
+        <div class="editorial-actions">
+          <button class="btn" type="button" id="saveArticleBtn" style="margin-top: 0;">Publish Article</button>
+          <button class="back-btn" type="button" id="cancelArticleEditBtn" hidden>Cancel Edit</button>
+          <span class="editorial-saved" id="articleSaveStatus" role="status"></span>
+        </div>
+
+        <h4>Put Articles on the Website</h4>
+        <p style="font-size: 0.9rem; margin-top: 0.25rem;">Articles you write are saved in this browser only. Use this to copy them, then send them to be built into the site so every visitor can read them.</p>
+        <div class="editorial-actions">
+          <button class="back-btn" type="button" id="exportArticlesBtn">Copy Articles for the Website</button>
+        </div>
+        <textarea class="editorial-textarea" id="articleExportBox" readonly hidden aria-label="Articles export" style="min-height: 140px;"></textarea>
+
+        <button class="back-btn" type="button" id="lockArticleEditorBtn" style="margin-top: 1rem;">Lock Editor</button>
+      </div>
     </section>
 
     <section id="broadcast-studio">
@@ -314,109 +406,152 @@
       <h2>Clubs and Societies</h2>
       <p>Mbita School is home to a diverse student body, with learners coming from different backgrounds and various Kenyan counties. These students come together in smaller communities that merge personalities, interests, and ideas into common groups best known as clubs. These clubs bring people together, encourage social networking, and give students a channel to turn their creative and technological ideas into a resource that not only helps them, but also assists others. Here are some of the clubs that Mbita School offers to the student body:</p>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Amani Club</summary>
         <div class="club-details">
           <p>Promotes peacebuilding, cohesion, conflict resolution, and unity across diverse backgrounds within Mbita School and the wider community.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Chess Club</summary>
         <div class="club-details">
           <p>Sharpens strategic thinking, patience, focus, and problem-solving skills through regular practice matches and inter-house or school tournaments.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Seventh Day Adventists (SDAs)</summary>
         <div class="club-details">
           <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Music Club</summary>
         <div class="club-details">
           <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Science Club</summary>
         <div class="club-details">
           <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Christian Union (CU)</summary>
         <div class="club-details">
           <p>Brings students together for Christian fellowship, mentorship, worship, Bible study, and positive peer support.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Young Catholic Society (YCS)</summary>
         <div class="club-details">
           <p>Guides Catholic students in faith formation, leadership, prayer, and service.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Student Council</summary>
         <div class="club-details">
           <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
         </div>
       </details>
 
-      <details class="club-item">
+      <details class="club-item club-link">
         <summary>Muslim Society</summary>
         <div class="club-details">
           <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
         </div>
       </details>
+
+      <details class="club-item club-link">
+        <summary>Amnesty Club</summary>
+        <div class="club-details">
+          <p>Raises awareness of human rights, dignity, and justice, and encourages students to speak up for fairness and respect for everyone in school and the wider community.</p>
+        </div>
+      </details>
+
+      <details class="club-item club-link">
+        <summary>Integrity Club</summary>
+        <div class="club-details">
+          <p>Builds honesty, accountability, and strong values among students, and promotes ethical leadership and responsible conduct in school and beyond.</p>
+        </div>
+      </details>
+
+      <details class="club-item club-link">
+        <summary>St. John Ambulance Club</summary>
+        <div class="club-details">
+          <p>Trains students in first aid, health awareness, and emergency response, and builds a spirit of service and care for others at Mbita School.</p>
+        </div>
+      </details>
+
+      <details class="club-item club-link">
+        <summary>Peer Counselling Club</summary>
+        <div class="club-details">
+          <p>Trains students to listen, support, and guide their peers, promoting emotional well-being, healthy choices, and a caring school community.</p>
+        </div>
+      </details>
+
+      <details class="club-item club-link">
+        <summary>Mbita Broadcasting Corporation (MBC)</summary>
+        <div class="club-details">
+          <p>Brings together student presenters, reporters, and editors to cover school events, produce weekly news updates, and amplify student voices.</p>
+        </div>
+      </details>
     </section>
 
-    <!-- Editorial Desk: moved here from the Broadcast Studio (editor access only) -->
+    <!-- Editorial Page (editor access only) -->
     <section id="editorial">
       <div class="gate-chrome" id="editorialGateChrome">
-        <h2>Editorial Desk</h2>
-        <p>Restricted to the MBC editor. Sign in to manage member profiles and editorial desk notes.</p>
+        <h2>Editorial Page</h2>
+        <p>Restricted to the MBC editor. Enter the editor email and password. Signing in opens your full-screen editorial workspace.</p>
       </div>
 
       <form class="studio-form" id="editorialLoginForm">
         <input class="studio-input" type="email" id="editorialEmailInput" placeholder="Enter the editor email" required>
-        <button class="btn" type="submit" style="margin-top: 0;">Open Editorial Desk</button>
+        <input class="studio-input" type="password" id="editorialPasswordInput" placeholder="Enter the editorial password" autocomplete="off" required>
+        <button class="btn" type="submit" style="margin-top: 0;">Open Editorial Page</button>
       </form>
       <p class="studio-status" id="editorialStatus" role="alert"></p>
 
       <div class="editorial-box" id="studioEditorialBox" hidden>
-        <h3>Member Editorial Workspace (Editor Access Only)</h3>
-        <p style="margin-top: 0.25rem; font-size: 0.9rem;">Restricted editorial workspace for <strong>ryanjoddy00@gmail.com</strong>.</p>
-
-        <h4>Update a Member's Profile &amp; Club Status</h4>
-        <div class="profile-editor-grid">
-          <select class="profile-field" id="targetMemberSelect" aria-label="Select member email"></select>
-          <input class="profile-field" type="text" id="editClubStatusInput" placeholder="Club Status (e.g., Active Studio Member)">
-          <input class="profile-field" type="text" id="editRoleInput" placeholder="Role (e.g., Broadcast Contributor)">
-          <input class="profile-field" type="text" id="editAssignmentInput" placeholder="Current Assignment">
-        </div>
-        <input class="profile-field" type="text" id="editNotesInput" placeholder="Personal Notes for this member" style="margin-top: 0.65rem;">
-        <div class="editorial-actions">
-          <button class="btn" type="button" id="updateMemberProfileBtn" style="margin-top: 0;">Update Member Profile</button>
-          <button class="back-btn" type="button" id="resetMemberOverridesBtn">Reset to Code Defaults</button>
-          <span class="editorial-saved" id="memberUpdateStatus"></span>
+        <div class="editorial-title-row">
+          <svg class="editorial-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <line x1="25" y1="11" x2="9" y2="5"/>
+            <line x1="23" y1="20" x2="4" y2="19"/>
+            <line x1="25" y1="29" x2="10" y2="34"/>
+          </svg>
+          <h2 class="editorial-title">Editorial Page</h2>
+          <svg class="editorial-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <line x1="7" y1="9" x2="22" y2="4"/>
+            <line x1="9" y1="18" x2="28" y2="19"/>
+            <line x1="7" y1="27" x2="23" y2="33"/>
+          </svg>
         </div>
 
-        <h4 style="margin-top: 1.15rem;">Editorial Desk Notes</h4>
-        <textarea class="editorial-textarea" id="studioEditorialText" placeholder="Write full-page editorial notes or broadcast directives..."></textarea>
-        <div class="editorial-actions">
-          <button class="btn" type="button" id="saveEditorialBtn" style="margin-top: 0;">Save Editorial</button>
-          <span class="editorial-saved" id="editorialSavedStatus"></span>
+        <div class="allowlist-header">
+          <h3>Allowlist</h3>
+          <input class="studio-input allowlist-search" type="search" id="allowlistSearch" placeholder="Search allowed emails..." aria-label="Search allowed emails">
         </div>
+        <p class="allowlist-note">One shared list: every email below can enter both the Broadcast Studio and the Broadcast Channel.</p>
 
-        <button class="back-btn" type="button" id="editorialSignOutBtn" style="margin-top: 1rem;">Close Editorial Desk</button>
+        <ul class="allowlist" id="allowlistList"></ul>
+        <p class="allowlist-count" id="allowlistCount"></p>
+
+        <h4>Add or Remove an Email</h4>
+        <div class="studio-form" style="margin-top: 0.5rem;">
+          <input class="studio-input" type="email" id="allowlistEmailInput" placeholder="name@example.com (tap an email above to fill this in)" aria-label="Email to add or remove">
+          <button class="btn" type="button" id="addAllowlistBtn" style="margin-top: 0;">Add Email</button>
+          <button class="back-btn" type="button" id="removeAllowlistBtn">Remove Email</button>
+        </div>
+        <p class="editorial-saved" id="allowlistStatus" role="status" style="margin-top: 0.6rem;"></p>
+
+        <button class="back-btn" type="button" id="editorialSignOutBtn" style="margin-top: 1rem;">Close Editorial Page</button>
       </div>
     </section>
 
@@ -440,7 +575,9 @@
       const FULLSCREEN_PAGE_IDS = new Set([
         'broadcast-studio',
         'broadcast-channel',
-        'alumni-corner'
+        'alumni-corner',
+        'editorial',
+        'club-page'
       ]);
 
       function setMenuOpen(isOpen) {
@@ -549,209 +686,478 @@
 
       const ALUMNI_MEMBER_PROFILES = {};
 
-      function getAllowedStudioEmails() {
-        return Object.keys(STUDIO_MEMBER_PROFILES).map((email) => email.trim().toLowerCase());
+      const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
+      const EDITORIAL_PASSWORD = "ryanjoddy11#";
+      const ALLOWLIST_KEY = "mbc_studio_allowlist_v1";
+      const CHANNEL_BULLETIN_KEY = "mbc_communal_broadcast_channel_v1";
+      const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      let activeStudioEmail = null;
+
+      function normalizeEmail(email) {
+        return String(email || '').trim().toLowerCase();
       }
 
-      const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
-      const EDITORIAL_STORAGE_KEY = "mbc_studio_member_editorial_v1";
-      const PROFILE_OVERRIDES_KEY = "mbc_studio_profile_overrides_v1";
-      const CHANNEL_BULLETIN_KEY = "mbc_communal_broadcast_channel_v1";
-
-      function loadProfileOverrides() {
+      function loadAllowlistChanges() {
         try {
-          const raw = localStorage.getItem(PROFILE_OVERRIDES_KEY);
-          return raw ? JSON.parse(raw) : {};
+          const raw = localStorage.getItem(ALLOWLIST_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            added: Array.isArray(parsed.added) ? parsed.added.map(normalizeEmail) : [],
+            removed: Array.isArray(parsed.removed) ? parsed.removed.map(normalizeEmail) : []
+          };
         } catch (err) {
-          return {};
+          return { added: [], removed: [] };
         }
       }
 
-      function saveProfileOverrides(overrides) {
+      function saveAllowlistChanges(changes) {
         try {
-          localStorage.setItem(PROFILE_OVERRIDES_KEY, JSON.stringify(overrides));
+          localStorage.setItem(ALLOWLIST_KEY, JSON.stringify(changes));
           return true;
         } catch (err) {
           return false;
         }
       }
 
+      /* One shared allowlist: used by both the Broadcast Studio and the Broadcast Channel */
       function getMergedStudioProfiles() {
+        const changes = loadAllowlistChanges();
+        const removed = new Set(changes.removed);
         const merged = {};
-        const overrides = loadProfileOverrides();
         Object.keys(STUDIO_MEMBER_PROFILES).forEach((emailKey) => {
-          const norm = emailKey.trim().toLowerCase();
-          merged[norm] = Object.assign({}, STUDIO_MEMBER_PROFILES[emailKey], overrides[norm] || {});
+          const norm = normalizeEmail(emailKey);
+          if (!removed.has(norm)) {
+            merged[norm] = Object.assign({}, STUDIO_MEMBER_PROFILES[emailKey]);
+          }
+        });
+        changes.added.forEach((norm) => {
+          if (!removed.has(norm) && !merged[norm]) {
+            merged[norm] = {
+              displayName: "",
+              clubStatus: "Active Studio Member",
+              role: "Broadcast Contributor",
+              assignment: "General Broadcast Support",
+              notes: "Added by the editor."
+            };
+          }
         });
         return merged;
       }
 
-      /* Editorial Desk (main page, editor only) */
+      function getAllowedStudioEmails() {
+        return Object.keys(getMergedStudioProfiles());
+      }
+
+      /* Editorial Page (main page, editor only) */
       const editorialGateChrome = document.getElementById('editorialGateChrome');
       const editorialLoginForm = document.getElementById('editorialLoginForm');
       const editorialEmailInput = document.getElementById('editorialEmailInput');
+      const editorialPasswordInput = document.getElementById('editorialPasswordInput');
       const editorialStatus = document.getElementById('editorialStatus');
       const editorialSignOutBtn = document.getElementById('editorialSignOutBtn');
-
       const studioEditorialBox = document.getElementById('studioEditorialBox');
-      const studioEditorialText = document.getElementById('studioEditorialText');
-      const saveEditorialBtn = document.getElementById('saveEditorialBtn');
-      const editorialSavedStatus = document.getElementById('editorialSavedStatus');
 
-      const targetMemberSelect = document.getElementById('targetMemberSelect');
-      const editClubStatusInput = document.getElementById('editClubStatusInput');
-      const editRoleInput = document.getElementById('editRoleInput');
-      const editAssignmentInput = document.getElementById('editAssignmentInput');
-      const editNotesInput = document.getElementById('editNotesInput');
-      const updateMemberProfileBtn = document.getElementById('updateMemberProfileBtn');
-      const resetMemberOverridesBtn = document.getElementById('resetMemberOverridesBtn');
-      const memberUpdateStatus = document.getElementById('memberUpdateStatus');
+      const allowlistSearch = document.getElementById('allowlistSearch');
+      const allowlistList = document.getElementById('allowlistList');
+      const allowlistCount = document.getElementById('allowlistCount');
+      const allowlistEmailInput = document.getElementById('allowlistEmailInput');
+      const addAllowlistBtn = document.getElementById('addAllowlistBtn');
+      const removeAllowlistBtn = document.getElementById('removeAllowlistBtn');
+      const allowlistStatus = document.getElementById('allowlistStatus');
 
-      const studioClubStatusEl = document.getElementById('studioClubStatus');
-      const studioMemberRoleEl = document.getElementById('studioMemberRole');
-      const studioMemberAssignmentEl = document.getElementById('studioMemberAssignment');
-      const studioMemberNotesEl = document.getElementById('studioMemberNotes');
+      function setAllowlistStatus(message, isError) {
+        if (!allowlistStatus) return;
+        allowlistStatus.textContent = message;
+        allowlistStatus.style.color = isError ? '#b91c1c' : '#065f46';
+      }
 
-      let activeStudioEmail = null;
+      function renderAllowlist() {
+        if (!allowlistList) return;
+        const query = normalizeEmail(allowlistSearch ? allowlistSearch.value : '');
+        const allEmails = getAllowedStudioEmails().sort();
+        const matches = allEmails.filter((email) => email.includes(query));
 
-      function populateMemberEditorSelect(selectedEmail) {
-        if (!targetMemberSelect) return;
-        const profiles = getMergedStudioProfiles();
-        const emails = Object.keys(profiles);
-        targetMemberSelect.innerHTML = '';
-        emails.forEach((email) => {
-          const opt = document.createElement('option');
-          opt.value = email;
-          opt.textContent = profiles[email].displayName ? `${profiles[email].displayName} (${email})` : email;
-          targetMemberSelect.appendChild(opt);
+        allowlistList.innerHTML = '';
+
+        if (matches.length === 0) {
+          const empty = document.createElement('li');
+          empty.className = 'allowlist-empty';
+          empty.textContent = allEmails.length === 0 ? 'The allowlist is empty.' : 'No matching emails.';
+          allowlistList.appendChild(empty);
+        }
+
+        matches.forEach((email) => {
+          const item = document.createElement('li');
+          item.className = 'allowlist-item';
+          item.title = 'Tap to select this email';
+
+          const emailText = document.createElement('span');
+          emailText.className = 'allowlist-email';
+          emailText.textContent = email;
+
+          const pills = document.createElement('span');
+          pills.className = 'allowlist-pills';
+          ['Studio', 'Channel'].forEach((label) => {
+            const pill = document.createElement('span');
+            pill.className = 'allowlist-pill';
+            pill.textContent = label;
+            pills.appendChild(pill);
+          });
+
+          item.appendChild(emailText);
+          item.appendChild(pills);
+          item.addEventListener('click', () => {
+            if (allowlistEmailInput) allowlistEmailInput.value = email;
+          });
+          allowlistList.appendChild(item);
         });
-        const chosen = selectedEmail && profiles[selectedEmail] ? selectedEmail : emails[0];
-        if (chosen) {
-          targetMemberSelect.value = chosen;
-          loadMemberFieldsIntoEditor(chosen);
+
+        if (allowlistCount) {
+          allowlistCount.textContent = `Showing ${matches.length} of ${allEmails.length} allowed emails.`;
         }
       }
 
-      function loadMemberFieldsIntoEditor(email) {
-        const profiles = getMergedStudioProfiles();
-        const p = profiles[email];
-        if (!p) return;
-        if (editClubStatusInput) editClubStatusInput.value = p.clubStatus || '';
-        if (editRoleInput) editRoleInput.value = p.role || '';
-        if (editAssignmentInput) editAssignmentInput.value = p.assignment || '';
-        if (editNotesInput) editNotesInput.value = p.notes || '';
+      if (allowlistSearch) {
+        allowlistSearch.addEventListener('input', renderAllowlist);
       }
 
-      if (targetMemberSelect) {
-        targetMemberSelect.addEventListener('change', () => {
-          if (memberUpdateStatus) memberUpdateStatus.textContent = '';
-          loadMemberFieldsIntoEditor(targetMemberSelect.value);
+      if (addAllowlistBtn && allowlistEmailInput) {
+        addAllowlistBtn.addEventListener('click', () => {
+          const email = normalizeEmail(allowlistEmailInput.value);
+          if (!EMAIL_PATTERN.test(email)) {
+            setAllowlistStatus('Enter a valid email address to add.', true);
+            return;
+          }
+          if (getAllowedStudioEmails().includes(email)) {
+            setAllowlistStatus(`${email} is already on the allowlist.`, true);
+            return;
+          }
+          const changes = loadAllowlistChanges();
+          changes.removed = changes.removed.filter((e) => e !== email);
+          if (!Object.keys(STUDIO_MEMBER_PROFILES).some((k) => normalizeEmail(k) === email) && !changes.added.includes(email)) {
+            changes.added.push(email);
+          }
+          const ok = saveAllowlistChanges(changes);
+          allowlistEmailInput.value = '';
+          renderAllowlist();
+          setAllowlistStatus(ok ? `Added ${email} to the Studio and Channel allowlist.` : 'Could not save the change.', !ok);
         });
       }
 
-      if (updateMemberProfileBtn) {
-        updateMemberProfileBtn.addEventListener('click', () => {
-          if (!targetMemberSelect) return;
-          const targetEmail = targetMemberSelect.value.trim().toLowerCase();
-          const overrides = loadProfileOverrides();
-          overrides[targetEmail] = {
-            clubStatus: (editClubStatusInput ? editClubStatusInput.value : '').trim() || 'Member',
-            role: (editRoleInput ? editRoleInput.value : '').trim() || 'MBC Member',
-            assignment: (editAssignmentInput ? editAssignmentInput.value : '').trim() || 'General Broadcast Support',
-            notes: (editNotesInput ? editNotesInput.value : '').trim() || 'No additional notes.'
-          };
-          const ok = saveProfileOverrides(overrides);
-          if (activeStudioEmail === targetEmail) {
-            const updated = getMergedStudioProfiles()[targetEmail];
-            if (studioClubStatusEl) studioClubStatusEl.textContent = updated.clubStatus;
-            if (studioMemberRoleEl) studioMemberRoleEl.textContent = updated.role;
-            if (studioMemberAssignmentEl) studioMemberAssignmentEl.textContent = updated.assignment;
-            if (studioMemberNotesEl) studioMemberNotesEl.textContent = updated.notes;
+      if (removeAllowlistBtn && allowlistEmailInput) {
+        removeAllowlistBtn.addEventListener('click', () => {
+          const email = normalizeEmail(allowlistEmailInput.value);
+          if (!email) {
+            setAllowlistStatus('Enter or tap an email to remove.', true);
+            return;
           }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = ok
-              ? `Updated ${targetEmail} in this browser.`
-              : 'Could not save profile update.';
+          if (email === normalizeEmail(STUDIO_EDITOR_EMAIL)) {
+            setAllowlistStatus('The editor email cannot be removed.', true);
+            return;
           }
+          if (!getAllowedStudioEmails().includes(email)) {
+            setAllowlistStatus(`${email} is not on the allowlist.`, true);
+            return;
+          }
+          const changes = loadAllowlistChanges();
+          changes.added = changes.added.filter((e) => e !== email);
+          if (Object.keys(STUDIO_MEMBER_PROFILES).some((k) => normalizeEmail(k) === email) && !changes.removed.includes(email)) {
+            changes.removed.push(email);
+          }
+          const ok = saveAllowlistChanges(changes);
+          allowlistEmailInput.value = '';
+          renderAllowlist();
+          setAllowlistStatus(ok ? `Removed ${email} from the Studio and Channel allowlist.` : 'Could not save the change.', !ok);
         });
       }
 
-      if (resetMemberOverridesBtn) {
-        resetMemberOverridesBtn.addEventListener('click', () => {
-          try {
-            localStorage.removeItem(PROFILE_OVERRIDES_KEY);
-          } catch (err) {
-            // ignore storage errors
-          }
-          const currentTarget = targetMemberSelect ? targetMemberSelect.value : activeStudioEmail;
-          populateMemberEditorSelect(currentTarget);
-          if (activeStudioEmail && getMergedStudioProfiles()[activeStudioEmail]) {
-            const base = getMergedStudioProfiles()[activeStudioEmail];
-            if (studioClubStatusEl) studioClubStatusEl.textContent = base.clubStatus;
-            if (studioMemberRoleEl) studioMemberRoleEl.textContent = base.role;
-            if (studioMemberAssignmentEl) studioMemberAssignmentEl.textContent = base.assignment;
-            if (studioMemberNotesEl) studioMemberNotesEl.textContent = base.notes;
-          }
-          if (memberUpdateStatus) {
-            memberUpdateStatus.textContent = 'Reset member profiles to defaults.';
-          }
-        });
-      }
-
-      function loadEditorialDraft() {
-        if (!studioEditorialText) return;
-        try {
-          studioEditorialText.value = localStorage.getItem(EDITORIAL_STORAGE_KEY) || '';
-        } catch (err) {
-          studioEditorialText.value = '';
-        }
-      }
-
-      if (saveEditorialBtn && studioEditorialText && editorialSavedStatus) {
-        saveEditorialBtn.addEventListener('click', () => {
-          try {
-            localStorage.setItem(EDITORIAL_STORAGE_KEY, studioEditorialText.value);
-            editorialSavedStatus.textContent = 'Editorial saved in this browser.';
-          } catch (err) {
-            editorialSavedStatus.textContent = 'Could not save locally.';
-          }
-        });
-      }
-
-      function closeEditorialDesk() {
+      function closeEditorialPage() {
         if (studioEditorialBox) studioEditorialBox.hidden = true;
-        if (studioEditorialText) studioEditorialText.value = '';
-        if (editorialSavedStatus) editorialSavedStatus.textContent = '';
-        if (memberUpdateStatus) memberUpdateStatus.textContent = '';
+        if (allowlistSearch) allowlistSearch.value = '';
+        if (allowlistEmailInput) allowlistEmailInput.value = '';
+        setAllowlistStatus('', false);
         if (editorialGateChrome) editorialGateChrome.hidden = false;
         if (editorialLoginForm) editorialLoginForm.hidden = false;
         if (editorialEmailInput) editorialEmailInput.value = '';
+        if (editorialPasswordInput) editorialPasswordInput.value = '';
         if (editorialStatus) editorialStatus.textContent = '';
       }
 
       if (editorialLoginForm && editorialEmailInput && editorialStatus && studioEditorialBox) {
         editorialLoginForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const enteredEmail = editorialEmailInput.value.trim().toLowerCase();
-          if (enteredEmail === STUDIO_EDITOR_EMAIL.trim().toLowerCase()) {
+          const enteredEmail = normalizeEmail(editorialEmailInput.value);
+          const enteredPassword = editorialPasswordInput ? editorialPasswordInput.value : '';
+          if (enteredEmail === normalizeEmail(STUDIO_EDITOR_EMAIL) && enteredPassword === EDITORIAL_PASSWORD) {
+            if (editorialPasswordInput) editorialPasswordInput.value = '';
             editorialStatus.textContent = '';
-            if (editorialSavedStatus) editorialSavedStatus.textContent = '';
-            if (memberUpdateStatus) memberUpdateStatus.textContent = '';
-            loadEditorialDraft();
-            populateMemberEditorSelect(enteredEmail);
+            setAllowlistStatus('', false);
+            if (allowlistSearch) allowlistSearch.value = '';
+            renderAllowlist();
             if (editorialGateChrome) editorialGateChrome.hidden = true;
             editorialLoginForm.hidden = true;
             studioEditorialBox.hidden = false;
+            enterFullScreenGroupWorkspace('editorial');
           } else {
             studioEditorialBox.hidden = true;
-            editorialStatus.textContent = 'This email does not have Editorial Desk access.';
+            if (editorialPasswordInput) editorialPasswordInput.value = '';
+            editorialStatus.textContent = 'Incorrect email or password.';
           }
         });
       }
 
       if (editorialSignOutBtn) {
-        editorialSignOutBtn.addEventListener('click', closeEditorialDesk);
+        editorialSignOutBtn.addEventListener('click', () => {
+          closeEditorialPage();
+          exitFullScreenGroupWorkspace('editorial');
+        });
       }
+
+      /* Presented Articles (menu-only page): everyone reads, the editor writes */
+      const ARTICLES_DEFAULT = [];
+      const ARTICLES_KEY = "mbc_presented_articles_v1";
+
+      const articlesListEl = document.getElementById('articlesList');
+      const articleEditorGate = document.getElementById('articleEditorGate');
+      const articleEditorForm = document.getElementById('articleEditorForm');
+      const articleEditorEmail = document.getElementById('articleEditorEmail');
+      const articleEditorPassword = document.getElementById('articleEditorPassword');
+      const articleEditorStatus = document.getElementById('articleEditorStatus');
+      const articleEditorPanel = document.getElementById('articleEditorPanel');
+      const articleEditorHeading = document.getElementById('articleEditorHeading');
+      const articleTitleInput = document.getElementById('articleTitleInput');
+      const articleAuthorInput = document.getElementById('articleAuthorInput');
+      const articleBodyInput = document.getElementById('articleBodyInput');
+      const saveArticleBtn = document.getElementById('saveArticleBtn');
+      const cancelArticleEditBtn = document.getElementById('cancelArticleEditBtn');
+      const articleSaveStatus = document.getElementById('articleSaveStatus');
+      const exportArticlesBtn = document.getElementById('exportArticlesBtn');
+      const articleExportBox = document.getElementById('articleExportBox');
+      const lockArticleEditorBtn = document.getElementById('lockArticleEditorBtn');
+
+      let articlesEditorUnlocked = false;
+      let editingArticleId = null;
+
+      function loadArticles() {
+        try {
+          const raw = localStorage.getItem(ARTICLES_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {
+          // fall through to defaults
+        }
+        return ARTICLES_DEFAULT.slice();
+      }
+
+      function saveArticles(list) {
+        try {
+          localStorage.setItem(ARTICLES_KEY, JSON.stringify(list));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function formatArticleDate(iso) {
+        const date = new Date(iso);
+        if (isNaN(date.getTime())) return '';
+        return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      function resetArticleForm() {
+        editingArticleId = null;
+        if (articleTitleInput) articleTitleInput.value = '';
+        if (articleAuthorInput) articleAuthorInput.value = '';
+        if (articleBodyInput) articleBodyInput.value = '';
+        if (articleEditorHeading) articleEditorHeading.textContent = 'Write a New Article';
+        if (saveArticleBtn) saveArticleBtn.textContent = 'Publish Article';
+        if (cancelArticleEditBtn) cancelArticleEditBtn.hidden = true;
+      }
+
+      function startEditingArticle(article) {
+        editingArticleId = article.id;
+        articleTitleInput.value = article.title || '';
+        articleAuthorInput.value = article.author || '';
+        articleBodyInput.value = article.body || '';
+        articleEditorHeading.textContent = 'Edit Article';
+        saveArticleBtn.textContent = 'Update Article';
+        cancelArticleEditBtn.hidden = false;
+        articleSaveStatus.textContent = '';
+        if (articleEditorPanel.scrollIntoView) {
+          articleEditorPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderArticles() {
+        if (!articlesListEl) return;
+        const list = loadArticles().slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        articlesListEl.innerHTML = '';
+
+        if (list.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'article-empty';
+          empty.textContent = 'No articles have been published yet.';
+          articlesListEl.appendChild(empty);
+          return;
+        }
+
+        list.forEach((article) => {
+          const card = document.createElement('article');
+          card.className = 'article-card';
+
+          const title = document.createElement('h3');
+          title.textContent = article.title;
+          card.appendChild(title);
+
+          const metaParts = [];
+          if (article.author) metaParts.push('Presented by ' + article.author);
+          const dateText = formatArticleDate(article.date);
+          if (dateText) metaParts.push(dateText);
+          if (metaParts.length) {
+            const meta = document.createElement('p');
+            meta.className = 'article-meta';
+            meta.textContent = metaParts.join(' · ');
+            card.appendChild(meta);
+          }
+
+          const body = document.createElement('p');
+          body.className = 'article-body';
+          body.textContent = article.body;
+          card.appendChild(body);
+
+          if (articlesEditorUnlocked) {
+            const actions = document.createElement('div');
+            actions.className = 'article-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'back-btn';
+            editBtn.textContent = 'Edit';
+            editBtn.addEventListener('click', () => startEditingArticle(article));
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'back-btn';
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.addEventListener('click', () => {
+              if (!window.confirm('Delete "' + article.title + '"? This cannot be undone.')) return;
+              saveArticles(loadArticles().filter((item) => item.id !== article.id));
+              if (editingArticleId === article.id) resetArticleForm();
+              renderArticles();
+              if (articleSaveStatus) articleSaveStatus.textContent = 'Article deleted.';
+            });
+
+            actions.appendChild(editBtn);
+            actions.appendChild(deleteBtn);
+            card.appendChild(actions);
+          }
+
+          articlesListEl.appendChild(card);
+        });
+      }
+
+      function setArticleEditorUnlocked(isUnlocked) {
+        articlesEditorUnlocked = isUnlocked;
+        if (articleEditorGate) articleEditorGate.hidden = isUnlocked;
+        if (articleEditorPanel) articleEditorPanel.hidden = !isUnlocked;
+        if (!isUnlocked) {
+          resetArticleForm();
+          if (articleExportBox) { articleExportBox.hidden = true; articleExportBox.value = ''; }
+          if (articleSaveStatus) articleSaveStatus.textContent = '';
+          if (articleEditorEmail) articleEditorEmail.value = '';
+          if (articleEditorPassword) articleEditorPassword.value = '';
+          if (articleEditorStatus) articleEditorStatus.textContent = '';
+          if (articleEditorGate) articleEditorGate.open = false;
+        }
+        renderArticles();
+      }
+
+      if (articleEditorForm) {
+        articleEditorForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const enteredEmail = normalizeEmail(articleEditorEmail.value);
+          const enteredPassword = articleEditorPassword.value;
+          articleEditorPassword.value = '';
+          if (enteredEmail === normalizeEmail(STUDIO_EDITOR_EMAIL) && enteredPassword === EDITORIAL_PASSWORD) {
+            articleEditorStatus.textContent = '';
+            setArticleEditorUnlocked(true);
+          } else {
+            articleEditorStatus.textContent = 'Incorrect email or password.';
+          }
+        });
+      }
+
+      if (saveArticleBtn) {
+        saveArticleBtn.addEventListener('click', () => {
+          const title = articleTitleInput.value.trim();
+          const author = articleAuthorInput.value.trim();
+          const body = articleBodyInput.value.trim();
+          if (!title || !body) {
+            articleSaveStatus.style.color = '#b91c1c';
+            articleSaveStatus.textContent = 'Add a title and the article text first.';
+            return;
+          }
+          const articles = loadArticles();
+          let message;
+          if (editingArticleId) {
+            const existing = articles.find((item) => item.id === editingArticleId);
+            if (existing) {
+              existing.title = title;
+              existing.author = author;
+              existing.body = body;
+            }
+            message = 'Article updated.';
+          } else {
+            articles.push({
+              id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+              title: title,
+              author: author,
+              body: body,
+              date: new Date().toISOString()
+            });
+            message = 'Article published.';
+          }
+          const ok = saveArticles(articles);
+          resetArticleForm();
+          renderArticles();
+          articleSaveStatus.style.color = ok ? '#065f46' : '#b91c1c';
+          articleSaveStatus.textContent = ok ? message : 'Could not save in this browser.';
+        });
+      }
+
+      if (cancelArticleEditBtn) {
+        cancelArticleEditBtn.addEventListener('click', () => {
+          resetArticleForm();
+          articleSaveStatus.textContent = '';
+        });
+      }
+
+      if (exportArticlesBtn && articleExportBox) {
+        exportArticlesBtn.addEventListener('click', () => {
+          articleExportBox.value = JSON.stringify(loadArticles(), null, 2);
+          articleExportBox.hidden = false;
+          articleExportBox.focus();
+          articleExportBox.select();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(articleExportBox.value).catch(() => {});
+            }
+          } catch (err) {
+            // the text is selected in the box, so it can be copied by hand
+          }
+          articleSaveStatus.style.color = '#065f46';
+          articleSaveStatus.textContent = 'Articles copied. If nothing was copied, press Ctrl+C on the selected text.';
+        });
+      }
+
+      if (lockArticleEditorBtn) {
+        lockArticleEditorBtn.addEventListener('click', () => setArticleEditorUnlocked(false));
+      }
+
+      renderArticles();
 
       function setupMemberPanelGate({
         sectionId,
@@ -868,6 +1274,26 @@
           activeStudioEmail = null;
         }
       });
+
+      /* Club links: tapping a club opens its full-screen page */
+      const clubPageTitle = document.getElementById('clubPageTitle');
+      const clubPageDesc = document.getElementById('clubPageDesc');
+      const clubPageBackBtn = document.getElementById('clubPageBackBtn');
+
+      document.querySelectorAll('#clubs .club-link > summary').forEach((summary) => {
+        summary.addEventListener('click', (e) => {
+          e.preventDefault();
+          const details = summary.parentElement.querySelector('.club-details');
+          if (clubPageTitle) clubPageTitle.textContent = summary.textContent.trim();
+          if (clubPageDesc) clubPageDesc.textContent = details ? details.textContent.trim() : '';
+          openPageSection('club-page');
+          history.replaceState(null, '', '#clubs');
+        });
+      });
+
+      if (clubPageBackBtn) {
+        clubPageBackBtn.addEventListener('click', () => openPageSection('clubs'));
+      }
 
       /* Communal Broadcast Channel Gate (same allowlist as Broadcast Studio) */
       const channelGateChrome = document.getElementById('channelGateChrome');
