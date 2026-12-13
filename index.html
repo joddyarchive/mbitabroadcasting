@@ -316,8 +316,7 @@
         <button class="back-btn" type="button" id="lockArticleEditorBtn" style="margin-top: 1rem;">Lock Editor</button>
       </div>
     </section>
-
-    <section id="broadcast-studio">
+        <section id="broadcast-studio">
       <div class="gate-chrome" id="studioGateChrome">
         <h2>Broadcast Studio</h2>
         <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors. Signing in opens your full-screen studio workspace.</p>
@@ -748,8 +747,7 @@
       function getAllowedStudioEmails() {
         return Object.keys(getMergedStudioProfiles());
       }
-
-      /* Editorial Page (main page, editor only) */
+            /* Editorial Page (main page, editor only) */
       const editorialGateChrome = document.getElementById('editorialGateChrome');
       const editorialLoginForm = document.getElementById('editorialLoginForm');
       const editorialEmailInput = document.getElementById('editorialEmailInput');
@@ -1058,8 +1056,7 @@
           articlesListEl.appendChild(card);
         });
       }
-
-      function setArticleEditorUnlocked(isUnlocked) {
+            function setArticleEditorUnlocked(isUnlocked) {
         articlesEditorUnlocked = isUnlocked;
         if (articleEditorGate) articleEditorGate.hidden = isUnlocked;
         if (articleEditorPanel) articleEditorPanel.hidden = !isUnlocked;
