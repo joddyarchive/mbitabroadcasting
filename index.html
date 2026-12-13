@@ -357,4 +357,585 @@
       <details class="club-item">
         <summary>Seventh Day Adventists (SDAs)</summary>
         <div class="club-details">
-          <p>A faith-based student fellowship supporting spiritual growth
+          <p>A faith-based student fellowship supporting spiritual growth, fellowship, moral values, and community service among Seventh Day Adventist members.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Music Club</summary>
+        <div class="club-details">
+          <p>Nurtures vocal, instrumental, choral, and performance talent for school assemblies, cultural celebrations, and music festivals.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Science Club</summary>
+        <div class="club-details">
+          <p>Brings the minds of creative and technological thinkers together to form a combined IQ of approximately nine Einsteins.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Christian Union (CU)</summary>
+        <div class="club-details">
+          <p>Brings students together for Christian fellowship, mentorship, worship, Bible study, and positive peer support.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Young Catholic Society (YCS)</summary>
+        <div class="club-details">
+          <p>Guides Catholic students in faith formation, leadership, prayer, and service.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Student Council</summary>
+        <div class="club-details">
+          <p>Represents student voices, coordinates student leadership, and partners with administration and clubs to support campus life.</p>
+        </div>
+      </details>
+
+      <details class="club-item">
+        <summary>Muslim Society</summary>
+        <div class="club-details">
+          <p>Supports Muslim students through fellowship, prayers, moral guidance, mentorship, and community service within Mbita School.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="join">
+      <h2>Contact Us</h2>
+      <p>Interested in presenting, scriptwriting, or reaching out to Mbita Broadcasting Corporation? Connect with our team at weekly meetings or by email.</p>
+      <a class="btn" href="mailto:mbitabroadcasting@example.com">Email MBC</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mbita Broadcasting Corporation (MBC).
+  </footer>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById('menuToggle');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      const backHomeBtn = document.getElementById('backHomeBtn');
+
+      const FULLSCREEN_PAGE_IDS = new Set([
+        'broadcast-studio',
+        'broadcast-channel',
+        'alumni-corner'
+      ]);
+
+      function setMenuOpen(isOpen) {
+        if (!menuToggle || !dropdownMenu) return;
+        dropdownMenu.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (menuToggle && dropdownMenu) {
+        menuToggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setMenuOpen(!dropdownMenu.classList.contains('open'));
+        });
+
+        dropdownMenu.addEventListener('click', (e) => {
+          e.stopPropagation();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+            setMenuOpen(false);
+          }
+        });
+
+        document.querySelectorAll('.dropdown-menu a[data-page]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            setMenuOpen(false);
+            openPageSection(link.getAttribute('data-page'));
+          });
+        });
+      }
+
+      function showHomePage() {
+        document.body.classList.remove('page-mode', 'studio-fullscreen', 'group-session-active');
+        document.querySelectorAll('main > section').forEach((sec) => {
+          sec.classList.remove('active-page');
+        });
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openPageSection(targetId) {
+        const targetSection = document.getElementById(targetId);
+        if (!targetSection) return;
+        document.body.classList.add('page-mode');
+        document.body.classList.toggle('studio-fullscreen', FULLSCREEN_PAGE_IDS.has(targetId));
+        if (!FULLSCREEN_PAGE_IDS.has(targetId)) {
+          document.body.classList.remove('group-session-active');
+        }
+        document.querySelectorAll('main > section').forEach((sec) => {
+          sec.classList.remove('active-page');
+        });
+        targetSection.classList.add('active-page');
+        if (window.location.hash !== '#' + targetId) {
+          history.replaceState(null, '', '#' + targetId);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function enterFullScreenGroupWorkspace(targetId) {
+        document.body.classList.add('page-mode', 'studio-fullscreen', 'group-session-active');
+        openPageSection(targetId);
+      }
+
+      function exitFullScreenGroupWorkspace(targetId) {
+        document.body.classList.remove('group-session-active');
+        openPageSection(targetId);
+      }
+
+      if (backHomeBtn) {
+        backHomeBtn.addEventListener('click', showHomePage);
+      }
+
+      const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+      if (initialHash && document.getElementById(initialHash)) {
+        openPageSection(initialHash);
+      }
+
+      const STUDIO_MEMBER_PROFILES = {
+        "ryanjoddy00@gmail.com": {
+          displayName: "Ryan Joddy",
+          clubStatus: "Active Studio Member",
+          role: "Studio Lead & Producer",
+          assignment: "Monday Morning Brief & Studio Coordination",
+          notes: "Access granted to studio desk briefs, script review, and member editorial."
+        },
+        "mysteriouscrimson09@gmail.com": {
+          displayName: "MBC Studio Member",
+          clubStatus: "Active Studio Member",
+          role: "Broadcast Contributor",
+          assignment: "Feature Reporting & Friday Roundup",
+          notes: "Submit draft segments ahead of weekly broadcast."
+        },
+        "markbenderrrr@gmail.com": {
+          displayName: "Mark Bender",
+          clubStatus: "Active Studio Member",
+          role: "Broadcast Contributor",
+          assignment: "Studio Segments & Weekly Coverage",
+          notes: "Approved for Broadcast Studio and Broadcast Channel."
+        }
+      };
+
+      const ALUMNI_MEMBER_PROFILES = {};
+
+      function getAllowedStudioEmails() {
+        return Object.keys(STUDIO_MEMBER_PROFILES).map((email) => email.trim().toLowerCase());
+      }
+
+      const STUDIO_EDITOR_EMAIL = "ryanjoddy00@gmail.com";
+      const EDITORIAL_STORAGE_KEY = "mbc_studio_member_editorial_v1";
+      const PROFILE_OVERRIDES_KEY = "mbc_studio_profile_overrides_v1";
+      const CHANNEL_BULLETIN_KEY = "mbc_communal_broadcast_channel_v1";
+
+      function loadProfileOverrides() {
+        try {
+          const raw = localStorage.getItem(PROFILE_OVERRIDES_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveProfileOverrides(overrides) {
+        try {
+          localStorage.setItem(PROFILE_OVERRIDES_KEY, JSON.stringify(overrides));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function getMergedStudioProfiles() {
+        const merged = {};
+        const overrides = loadProfileOverrides();
+        Object.keys(STUDIO_MEMBER_PROFILES).forEach((emailKey) => {
+          const norm = emailKey.trim().toLowerCase();
+          merged[norm] = Object.assign({}, STUDIO_MEMBER_PROFILES[emailKey], overrides[norm] || {});
+        });
+        return merged;
+      }
+
+      const studioEditorialBox = document.getElementById('studioEditorialBox');
+      const studioEditorialText = document.getElementById('studioEditorialText');
+      const saveEditorialBtn = document.getElementById('saveEditorialBtn');
+      const editorialSavedStatus = document.getElementById('editorialSavedStatus');
+
+      const targetMemberSelect = document.getElementById('targetMemberSelect');
+      const editClubStatusInput = document.getElementById('editClubStatusInput');
+      const editRoleInput = document.getElementById('editRoleInput');
+      const editAssignmentInput = document.getElementById('editAssignmentInput');
+      const editNotesInput = document.getElementById('editNotesInput');
+      const updateMemberProfileBtn = document.getElementById('updateMemberProfileBtn');
+      const resetMemberOverridesBtn = document.getElementById('resetMemberOverridesBtn');
+      const memberUpdateStatus = document.getElementById('memberUpdateStatus');
+
+      const studioClubStatusEl = document.getElementById('studioClubStatus');
+      const studioMemberRoleEl = document.getElementById('studioMemberRole');
+      const studioMemberAssignmentEl = document.getElementById('studioMemberAssignment');
+      const studioMemberNotesEl = document.getElementById('studioMemberNotes');
+
+      let activeStudioEmail = null;
+
+      function populateMemberEditorSelect(selectedEmail) {
+        if (!targetMemberSelect) return;
+        const profiles = getMergedStudioProfiles();
+        const emails = Object.keys(profiles);
+        targetMemberSelect.innerHTML = '';
+        emails.forEach((email) => {
+          const opt = document.createElement('option');
+          opt.value = email;
+          opt.textContent = profiles[email].displayName ? `${profiles[email].displayName} (${email})` : email;
+          targetMemberSelect.appendChild(opt);
+        });
+        const chosen = selectedEmail && profiles[selectedEmail] ? selectedEmail : emails[0];
+        if (chosen) {
+          targetMemberSelect.value = chosen;
+          loadMemberFieldsIntoEditor(chosen);
+        }
+      }
+
+      function loadMemberFieldsIntoEditor(email) {
+        const profiles = getMergedStudioProfiles();
+        const p = profiles[email];
+        if (!p) return;
+        if (editClubStatusInput) editClubStatusInput.value = p.clubStatus || '';
+        if (editRoleInput) editRoleInput.value = p.role || '';
+        if (editAssignmentInput) editAssignmentInput.value = p.assignment || '';
+        if (editNotesInput) editNotesInput.value = p.notes || '';
+      }
+
+      if (targetMemberSelect) {
+        targetMemberSelect.addEventListener('change', () => {
+          if (memberUpdateStatus) memberUpdateStatus.textContent = '';
+          loadMemberFieldsIntoEditor(targetMemberSelect.value);
+        });
+      }
+
+      if (updateMemberProfileBtn) {
+        updateMemberProfileBtn.addEventListener('click', () => {
+          if (!targetMemberSelect) return;
+          const targetEmail = targetMemberSelect.value.trim().toLowerCase();
+          const overrides = loadProfileOverrides();
+          overrides[targetEmail] = {
+            clubStatus: (editClubStatusInput ? editClubStatusInput.value : '').trim() || 'Member',
+            role: (editRoleInput ? editRoleInput.value : '').trim() || 'MBC Member',
+            assignment: (editAssignmentInput ? editAssignmentInput.value : '').trim() || 'General Broadcast Support',
+            notes: (editNotesInput ? editNotesInput.value : '').trim() || 'No additional notes.'
+          };
+          const ok = saveProfileOverrides(overrides);
+          if (activeStudioEmail === targetEmail) {
+            const updated = getMergedStudioProfiles()[targetEmail];
+            if (studioClubStatusEl) studioClubStatusEl.textContent = updated.clubStatus;
+            if (studioMemberRoleEl) studioMemberRoleEl.textContent = updated.role;
+            if (studioMemberAssignmentEl) studioMemberAssignmentEl.textContent = updated.assignment;
+            if (studioMemberNotesEl) studioMemberNotesEl.textContent = updated.notes;
+          }
+          if (memberUpdateStatus) {
+            memberUpdateStatus.textContent = ok
+              ? `Updated ${targetEmail} in this browser.`
+              : 'Could not save profile update.';
+          }
+        });
+      }
+
+      if (resetMemberOverridesBtn) {
+        resetMemberOverridesBtn.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(PROFILE_OVERRIDES_KEY);
+          } catch (err) {
+            // ignore storage errors
+          }
+          const currentTarget = targetMemberSelect ? targetMemberSelect.value : activeStudioEmail;
+          populateMemberEditorSelect(currentTarget);
+          if (activeStudioEmail && getMergedStudioProfiles()[activeStudioEmail]) {
+            const base = getMergedStudioProfiles()[activeStudioEmail];
+            if (studioClubStatusEl) studioClubStatusEl.textContent = base.clubStatus;
+            if (studioMemberRoleEl) studioMemberRoleEl.textContent = base.role;
+            if (studioMemberAssignmentEl) studioMemberAssignmentEl.textContent = base.assignment;
+            if (studioMemberNotesEl) studioMemberNotesEl.textContent = base.notes;
+          }
+          if (memberUpdateStatus) {
+            memberUpdateStatus.textContent = 'Reset member profiles to defaults.';
+          }
+        });
+      }
+
+      function loadEditorialDraft() {
+        if (!studioEditorialText) return;
+        try {
+          studioEditorialText.value = localStorage.getItem(EDITORIAL_STORAGE_KEY) || '';
+        } catch (err) {
+          studioEditorialText.value = '';
+        }
+      }
+
+      if (saveEditorialBtn && studioEditorialText && editorialSavedStatus) {
+        saveEditorialBtn.addEventListener('click', () => {
+          try {
+            localStorage.setItem(EDITORIAL_STORAGE_KEY, studioEditorialText.value);
+            editorialSavedStatus.textContent = 'Editorial saved in this browser.';
+          } catch (err) {
+            editorialSavedStatus.textContent = 'Could not save locally.';
+          }
+        });
+      }
+
+      function setupMemberPanelGate({
+        sectionId,
+        gateChromeId,
+        formId,
+        inputId,
+        statusId,
+        panelId,
+        headingId,
+        greetingId,
+        clubStatusId,
+        roleId,
+        assignmentId,
+        notesId,
+        signOutId,
+        getProfilesMap,
+        defaultPanelTitle,
+        deniedMessage,
+        onLoginSuccess,
+        onSignOut
+      }) {
+        const gateChrome = document.getElementById(gateChromeId);
+        const form = document.getElementById(formId);
+        const input = document.getElementById(inputId);
+        const status = document.getElementById(statusId);
+        const panel = document.getElementById(panelId);
+        const heading = document.getElementById(headingId);
+        const greeting = document.getElementById(greetingId);
+        const clubStatusEl = document.getElementById(clubStatusId);
+        const roleEl = document.getElementById(roleId);
+        const assignmentEl = document.getElementById(assignmentId);
+        const notesEl = document.getElementById(notesId);
+        const signOutBtn = document.getElementById(signOutId);
+
+        if (!form || !input || !status || !panel || !heading || !greeting || !clubStatusEl || !roleEl || !assignmentEl || !notesEl || !signOutBtn) {
+          return;
+        }
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const enteredEmail = input.value.trim().toLowerCase();
+          const rawProfiles = getProfilesMap();
+          const normalizedProfiles = {};
+          Object.keys(rawProfiles).forEach((emailKey) => {
+            normalizedProfiles[emailKey.trim().toLowerCase()] = rawProfiles[emailKey];
+          });
+
+          const profile = normalizedProfiles[enteredEmail];
+
+          if (profile) {
+            status.textContent = '';
+            heading.textContent = profile.displayName
+              ? `${profile.displayName}'s ${defaultPanelTitle}`
+              : defaultPanelTitle;
+            greeting.textContent = `Private session for ${enteredEmail}.`;
+            clubStatusEl.textContent = profile.clubStatus || "Member";
+            roleEl.textContent = profile.role || "MBC Member";
+            assignmentEl.textContent = profile.assignment || "General Broadcast Support";
+            notesEl.textContent = profile.notes || "No additional notes.";
+            if (gateChrome) gateChrome.hidden = true;
+            panel.hidden = false;
+            form.hidden = true;
+            if (sectionId) {
+              enterFullScreenGroupWorkspace(sectionId);
+            }
+            if (typeof onLoginSuccess === 'function') {
+              onLoginSuccess(enteredEmail);
+            }
+          } else {
+            panel.hidden = true;
+            status.textContent = deniedMessage;
+            if (typeof onSignOut === 'function') {
+              onSignOut();
+            }
+          }
+        });
+
+        signOutBtn.addEventListener('click', () => {
+          panel.hidden = true;
+          if (gateChrome) gateChrome.hidden = false;
+          form.hidden = false;
+          input.value = '';
+          status.textContent = '';
+          if (sectionId) {
+            exitFullScreenGroupWorkspace(sectionId);
+          }
+          if (typeof onSignOut === 'function') {
+            onSignOut();
+          }
+        });
+      }
+
+      setupMemberPanelGate({
+        sectionId: 'broadcast-studio',
+        gateChromeId: 'studioGateChrome',
+        formId: 'studioLoginForm',
+        inputId: 'studioEmailInput',
+        statusId: 'studioStatus',
+        panelId: 'studioPanel',
+        headingId: 'studioMemberHeading',
+        greetingId: 'studioMemberGreeting',
+        clubStatusId: 'studioClubStatus',
+        roleId: 'studioMemberRole',
+        assignmentId: 'studioMemberAssignment',
+        notesId: 'studioMemberNotes',
+        signOutId: 'studioSignOutBtn',
+        getProfilesMap: getMergedStudioProfiles,
+        defaultPanelTitle: 'Broadcast Studio Panel',
+        deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.',
+        onLoginSuccess: (email) => {
+          activeStudioEmail = email;
+          const canAccessEditorial = email === STUDIO_EDITOR_EMAIL.trim().toLowerCase();
+          if (studioEditorialBox) {
+            studioEditorialBox.hidden = !canAccessEditorial;
+          }
+          if (editorialSavedStatus) {
+            editorialSavedStatus.textContent = '';
+          }
+          if (memberUpdateStatus) {
+            memberUpdateStatus.textContent = '';
+          }
+          if (canAccessEditorial) {
+            loadEditorialDraft();
+            populateMemberEditorSelect(email);
+          } else if (studioEditorialText) {
+            studioEditorialText.value = '';
+          }
+        },
+        onSignOut: () => {
+          activeStudioEmail = null;
+          if (studioEditorialBox) {
+            studioEditorialBox.hidden = true;
+          }
+          if (studioEditorialText) {
+            studioEditorialText.value = '';
+          }
+          if (editorialSavedStatus) {
+            editorialSavedStatus.textContent = '';
+          }
+          if (memberUpdateStatus) {
+            memberUpdateStatus.textContent = '';
+          }
+        }
+      });
+
+      /* Communal Broadcast Channel Gate (same allowlist as Broadcast Studio) */
+      const channelGateChrome = document.getElementById('channelGateChrome');
+      const channelLoginForm = document.getElementById('channelLoginForm');
+      const channelEmailInput = document.getElementById('channelEmailInput');
+      const channelStatus = document.getElementById('channelStatus');
+      const channelPanel = document.getElementById('channelPanel');
+      const channelActiveMember = document.getElementById('channelActiveMember');
+      const channelBulletinDisplay = document.getElementById('channelBulletinDisplay');
+      const channelBulletinInput = document.getElementById('channelBulletinInput');
+      const saveChannelBulletinBtn = document.getElementById('saveChannelBulletinBtn');
+      const channelBulletinStatus = document.getElementById('channelBulletinStatus');
+      const channelSignOutBtn = document.getElementById('channelSignOutBtn');
+
+      function loadChannelBulletin() {
+        const fallback = 'All approved Broadcast Studio members share this space.';
+        try {
+          const saved = localStorage.getItem(CHANNEL_BULLETIN_KEY);
+          const text = saved && saved.trim() ? saved : fallback;
+          if (channelBulletinDisplay) channelBulletinDisplay.textContent = text;
+          if (channelBulletinInput) channelBulletinInput.value = saved || '';
+        } catch (err) {
+          if (channelBulletinDisplay) channelBulletinDisplay.textContent = fallback;
+        }
+      }
+
+      if (saveChannelBulletinBtn && channelBulletinInput && channelBulletinDisplay) {
+        saveChannelBulletinBtn.addEventListener('click', () => {
+          const nextText = channelBulletinInput.value.trim();
+          try {
+            localStorage.setItem(CHANNEL_BULLETIN_KEY, nextText);
+          } catch (err) {
+            // ignore storage errors
+          }
+          channelBulletinDisplay.textContent = nextText || 'All approved Broadcast Studio members share this space.';
+          if (channelBulletinStatus) {
+            channelBulletinStatus.textContent = 'Shared channel board updated.';
+          }
+        });
+      }
+
+      if (channelLoginForm && channelEmailInput && channelStatus && channelPanel && channelSignOutBtn) {
+        channelLoginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const enteredEmail = channelEmailInput.value.trim().toLowerCase();
+          const allowedStudioEmails = getAllowedStudioEmails();
+
+          if (allowedStudioEmails.includes(enteredEmail)) {
+            channelStatus.textContent = '';
+            if (channelActiveMember) {
+              channelActiveMember.textContent = `Signed in to shared channel as ${enteredEmail}.`;
+            }
+            if (channelBulletinStatus) {
+              channelBulletinStatus.textContent = '';
+            }
+            loadChannelBulletin();
+            if (channelGateChrome) channelGateChrome.hidden = true;
+            channelPanel.hidden = false;
+            channelLoginForm.hidden = true;
+            enterFullScreenGroupWorkspace('broadcast-channel');
+          } else {
+            channelPanel.hidden = true;
+            channelStatus.textContent = 'This email is not on the approved Broadcast Studio allowlist.';
+          }
+        });
+
+        channelSignOutBtn.addEventListener('click', () => {
+          channelPanel.hidden = true;
+          if (channelGateChrome) channelGateChrome.hidden = false;
+          channelLoginForm.hidden = false;
+          channelEmailInput.value = '';
+          channelStatus.textContent = '';
+          if (channelBulletinStatus) {
+            channelBulletinStatus.textContent = '';
+          }
+          exitFullScreenGroupWorkspace('broadcast-channel');
+        });
+      }
+
+      setupMemberPanelGate({
+        sectionId: 'alumni-corner',
+        gateChromeId: 'alumniGateChrome',
+        formId: 'alumniLoginForm',
+        inputId: 'alumniEmailInput',
+        statusId: 'alumniStatus',
+        panelId: 'alumniPanel',
+        headingId: 'alumniMemberHeading',
+        greetingId: 'alumniMemberGreeting',
+        clubStatusId: 'alumniClubStatus',
+        roleId: 'alumniMemberRole',
+        assignmentId: 'alumniMemberAssignment',
+        notesId: 'alumniMemberNotes',
+        signOutId: 'alumniSignOutBtn',
+        getProfilesMap: () => ALUMNI_MEMBER_PROFILES,
+        defaultPanelTitle: 'Alumni Corner Panel',
+        deniedMessage: 'This email is not on the approved Alumni Corner allowlist.'
+      });
+    })();
+  </script>
+</body>
+</html>
