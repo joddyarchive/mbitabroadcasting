@@ -345,4 +345,83 @@
       <form class="studio-form" id="webModLoginForm">
         <input class="studio-input" type="email" id="webModEmailInput" placeholder="Web Mod Email" required>
         <input class="studio-input" type="password" id="webModPasswordInput" placeholder="Password" required>
-        <button class="btn" type="submit" style="margin-top: 0;">
+        <button class="btn" type="submit" style="margin-top: 0;">Unlock Editorial</button>
+      </form>
+      <p class="studio-status" id="webModStatus" role="alert"></p>
+
+      <div class="editorial-box" id="webModEditorialBox" hidden>
+        <div class="workspace-banner">
+          <div class="title-row" style="margin-bottom: 0.25rem;">
+            <svg class="title-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="25" y1="11" x2="9" y2="5"/>
+              <line x1="23" y1="20" x2="4" y2="19"/>
+              <line x1="25" y1="29" x2="10" y2="34"/>
+            </svg>
+            <h2 class="workspace-cursive-title" style="border: none; padding: 0; margin: 0;">editorial workspace</h2>
+            <svg class="title-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="7" y1="9" x2="22" y2="4"/>
+              <line x1="9" y1="18" x2="28" y2="19"/>
+              <line x1="7" y1="27" x2="23" y2="33"/>
+            </svg>
+          </div>
+          <p style="color: #d1fae5; font-size: 0.92rem;">Signed in as <strong>ryanjoddy00@gmail.com</strong> &bull; Private Group Allowlist &amp; Role Control</p>
+        </div>
+
+        <div class="editor-card">
+          <h3 style="margin-bottom: 0.25rem;">Manage Private Group Allowlists &amp; Member Roles</h3>
+          <p style="font-size: 0.9rem; color: #374151;">Choose an existing email from the list or type a new email, select which of the three private groups they belong to, and customize their role and details.</p>
+
+          <div class="profile-editor-grid">
+            <div>
+              <label for="wmExistingEmailSelect" style="font-size: 0.82rem; font-weight: 700; color: #064e3b;">Choose Existing Email from List</label>
+              <select class="profile-field" id="wmExistingEmailSelect"></select>
+            </div>
+            <div>
+              <label for="wmTargetEmailInput" style="font-size: 0.82rem; font-weight: 700; color: #064e3b;">Email Address (Selected or New)</label>
+              <input class="profile-field" type="email" id="wmTargetEmailInput" placeholder="member@example.com">
+            </div>
+            <div>
+              <label for="wmDisplayNameInput" style="font-size: 0.82rem; font-weight: 700; color: #064e3b;">Display Name</label>
+              <input class="profile-field" type="text" id="wmDisplayNameInput" placeholder="e.g., Ryan Joddy">
+            </div>
+          </div>
+
+          <h4 style="margin-top: 0.9rem;">Assign to Private Group Allowlists (Check to Add, Uncheck to Remove)</h4>
+          <div class="group-checkboxes">
+            <label class="group-check-pill">
+              <input type="checkbox" id="wmInStudioCheck">
+              Broadcast Studio
+            </label>
+            <label class="group-check-pill">
+              <input type="checkbox" id="wmInChannelCheck">
+              Broadcast Channel
+            </label>
+            <label class="group-check-pill">
+              <input type="checkbox" id="wmInAlumniCheck">
+              Alumni Corner
+            </label>
+          </div>
+
+          <div class="profile-editor-grid" style="margin-top: 0.85rem;">
+            <div>
+              <label for="wmClubStatusInput" style="font-size: 0.82rem; font-weight: 700; color: #064e3b;">Club Status</label>
+              <input class="profile-field" type="text" id="wmClubStatusInput" placeholder="e.g., Active Studio Member">
+            </div>
+            <div>
+              <label for="wmRoleInput" style="font-size: 0.82rem; font-weight: 700; color: #064e3b;">Role</label>
+              <input class="profile-field" type="text" id="wmRoleInput" placeholder="e.g., Broadcast Contributor">
+            </div>
+            <div>
+              <label for="wmAssignmentInput" style="font-size: 0.82rem; font-weight: 700; color: #064e3b;">Current Assignment</label>
+              <input class="profile-field" type="text" id="wmAssignmentInput" placeholder="e.g., Friday Roundup">
+            </div>
+          </div>
+          <div style="margin-top: 0.7rem;">
+            <label for="wmNotesInput" style="font-size: 0.82rem; font-weight: 700; color: #064e3b;">Personal Notes</label>
+            <input class="profile-field" type="text" id="wmNotesInput" placeholder="Notes shown inside their member panel...">
+          </div>
+
+          <div class="editorial-actions">
+            <button class="btn" type="button" id="wmApplyMemberBtn" style="margin-top: 0;">Save Member &amp; Lists</button>
+            <button class="back-btn" type="button" id="wmRemoveAllListsBtn" style="background: #991b1b; border-color: #fecaca;">Remove from All 3 Lists</button>
+            <button c
