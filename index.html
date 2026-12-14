@@ -121,6 +121,9 @@
     .allowlist-item:last-child { border-bottom: none; }
     .allowlist-item:hover { background: #f4fbf7; }
     .allowlist-email { font-weight: 600; color: #064e3b; word-break: break-all; }
+    .allowlist-who { display: flex; flex-direction: column; min-width: 0; }
+    .allowlist-name { font-weight: 700; color: #064e3b; }
+    .allowlist-who .allowlist-email { font-weight: 500; font-size: 0.85rem; color: #4b5563; }
     .allowlist-pills { display: flex; gap: 0.35rem; }
     .allowlist-pill { background: #dcfce7; color: #064e3b; border: 1px solid #86efac; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 999px; }
     .allowlist-empty { padding: 0.85rem; color: #4b5563; font-size: 0.9rem; }
@@ -139,6 +142,16 @@
     .article-empty { margin-top: 0.85rem; color: #4b5563; }
     #articleEditorGate { margin-top: 1.25rem; }
     #articleEditorGate[hidden] { display: none; }
+
+    /* Member studio records: vertical lists */
+    .stat-list { margin-top: 0.5rem; }
+    .stat-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid #d1fae5; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row dt { font-weight: 700; color: #064e3b; }
+    .stat-row dd { margin: 0; text-align: right; color: #374151; word-break: break-word; }
+    .member-studios { margin-top: 1.5rem; padding: 1rem 1.15rem 1.15rem; background: #ffffff; border: 1px solid #bbf7d0; border-radius: 8px; }
+    .member-field { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.7rem; font-weight: 600; color: #064e3b; font-size: 0.9rem; }
+    .member-field input[readonly] { background: #f4fbf7; color: #4b5563; }
 
     /* Menu-only pages: not on the home page, only opened from the dropdown menu */
     section.menu-only { display: none; }
@@ -316,7 +329,8 @@
         <button class="back-btn" type="button" id="lockArticleEditorBtn" style="margin-top: 1rem;">Lock Editor</button>
       </div>
     </section>
-        <section id="broadcast-studio">
+
+    <section id="broadcast-studio">
       <div class="gate-chrome" id="studioGateChrome">
         <h2>Broadcast Studio</h2>
         <p>Member sign-in for approved Mbita Broadcasting Corporation studio contributors. Signing in opens your full-screen studio workspace.</p>
@@ -332,10 +346,8 @@
         <h3 id="studioMemberHeading">Member Panel</h3>
         <p id="studioMemberGreeting" style="margin-top: 0.35rem;"></p>
         <div class="member-meta">
-          <p><strong>Club Status:</strong> <span class="status-pill" id="studioClubStatus"></span></p>
-          <p style="margin-top: 0.5rem;"><strong>Role:</strong> <span id="studioMemberRole"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Current Assignment:</strong> <span id="studioMemberAssignment"></span></p>
-          <p style="margin-top: 0.35rem;"><strong>Personal Notes:</strong> <span id="studioMemberNotes"></span></p>
+          <h4 style="margin-top: 0;">Your Studio Record</h4>
+          <dl class="stat-list" id="studioStatList"></dl>
         </div>
 
         <button class="back-btn" type="button" id="studioSignOutBtn" style="margin-top: 1rem;">Sign Out</button>
@@ -535,7 +547,7 @@
 
         <div class="allowlist-header">
           <h3>Allowlist</h3>
-          <input class="studio-input allowlist-search" type="search" id="allowlistSearch" placeholder="Search allowed emails..." aria-label="Search allowed emails">
+          <input class="studio-input allowlist-search" type="search" id="allowlistSearch" placeholder="Search by name or email..." aria-label="Search allowed members by name or email">
         </div>
         <p class="allowlist-note">One shared list: every email below can enter both the Broadcast Studio and the Broadcast Channel.</p>
 
@@ -549,6 +561,28 @@
           <button class="back-btn" type="button" id="removeAllowlistBtn">Remove Email</button>
         </div>
         <p class="editorial-saved" id="allowlistStatus" role="status" style="margin-top: 0.6rem;"></p>
+
+        <div class="member-studios">
+          <h3>Member Studios</h3>
+          <p class="allowlist-note">Pick a member to edit what shows in their Broadcast Studio. Each member sees only their own record. The display name you set here is used everywhere that member appears: the Broadcast Studio, the Broadcast Channel, and the allowlist. Reporter score is for you only and is not shown to members.</p>
+          <label class="member-field">
+            <span>Member</span>
+            <select class="profile-field" id="memberEditorSelect" aria-label="Select member"></select>
+          </label>
+          <div id="memberEditorFields"></div>
+          <div class="editorial-actions">
+            <button class="btn" type="button" id="saveMemberRecordBtn" style="margin-top: 0;">Save Member Studio</button>
+            <button class="back-btn" type="button" id="resetMemberRecordBtn">Reset This Member</button>
+            <span class="editorial-saved" id="memberRecordStatus" role="status"></span>
+          </div>
+
+          <h4>Make Member Studios Show for Everyone</h4>
+          <p class="allowlist-note">What you type here is saved in this browser only. Copy it and send it to be built into the site, and then every member will see their own record when they sign in.</p>
+          <div class="editorial-actions">
+            <button class="back-btn" type="button" id="exportMembersBtn">Copy All Member Studios</button>
+          </div>
+          <textarea class="editorial-textarea" id="memberExportBox" readonly hidden aria-label="Member studios export" style="min-height: 180px;"></textarea>
+        </div>
 
         <button class="back-btn" type="button" id="editorialSignOutBtn" style="margin-top: 1rem;">Close Editorial Page</button>
       </div>
@@ -662,24 +696,36 @@
       const STUDIO_MEMBER_PROFILES = {
         "ryanjoddy00@gmail.com": {
           displayName: "Ryan Joddy",
-          clubStatus: "Active Studio Member",
           role: "Studio Lead & Producer",
-          assignment: "Monday Morning Brief & Studio Coordination",
-          notes: "Access granted to studio desk briefs, script review, and member editorial."
+          meetingsMissed: 0,
+          meetingsAttended: 0,
+          assemblyPresentations: 0,
+          dodgedPresentations: 0,
+          activity: "",
+          articlesEdited: 0,
+          reporterScore: 0
         },
         "mysteriouscrimson09@gmail.com": {
           displayName: "MBC Studio Member",
-          clubStatus: "Active Studio Member",
           role: "Broadcast Contributor",
-          assignment: "Feature Reporting & Friday Roundup",
-          notes: "Submit draft segments ahead of weekly broadcast."
+          meetingsMissed: 0,
+          meetingsAttended: 0,
+          assemblyPresentations: 0,
+          dodgedPresentations: 0,
+          activity: "",
+          articlesEdited: 0,
+          reporterScore: 0
         },
         "markbenderrrr@gmail.com": {
           displayName: "Mark Bender",
-          clubStatus: "Active Studio Member",
           role: "Broadcast Contributor",
-          assignment: "Studio Segments & Weekly Coverage",
-          notes: "Approved for Broadcast Studio and Broadcast Channel."
+          meetingsMissed: 0,
+          meetingsAttended: 0,
+          assemblyPresentations: 0,
+          dodgedPresentations: 0,
+          activity: "",
+          articlesEdited: 0,
+          reporterScore: 0
         }
       };
 
@@ -692,6 +738,7 @@
       const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       let activeStudioEmail = null;
+      let activeChannelEmail = null;
 
       function normalizeEmail(email) {
         return String(email || '').trim().toLowerCase();
@@ -719,26 +766,77 @@
         }
       }
 
+      /* Member studio records: the same ten fields on the Editorial Page and in each member's Broadcast Studio */
+      const MEMBER_RECORDS_KEY = "mbc_studio_member_records_v1";
+      const MEMBER_FIELDS = [
+        { key: 'email', label: 'Email', type: 'readonly' },
+        { key: 'displayName', label: 'Display name', type: 'text' },
+        { key: 'role', label: 'Role', type: 'text' },
+        { key: 'meetingsMissed', label: 'Meetings missed', type: 'count' },
+        { key: 'meetingsAttended', label: 'Meetings attended', type: 'count' },
+        { key: 'assemblyPresentations', label: 'Number of assembly presentations', type: 'count' },
+        { key: 'dodgedPresentations', label: 'Dodged presentations', type: 'count' },
+        { key: 'activity', label: 'Activity in meetings', type: 'text' },
+        { key: 'articlesEdited', label: 'Articles edited', type: 'count' },
+        { key: 'reporterScore', label: 'Reporter score', type: 'score', studioVisible: false }
+      ];
+
+      function blankMemberRecord() {
+        return {
+          displayName: '',
+          role: 'Broadcast Contributor',
+          meetingsMissed: 0,
+          meetingsAttended: 0,
+          assemblyPresentations: 0,
+          dodgedPresentations: 0,
+          activity: '',
+          articlesEdited: 0,
+          reporterScore: 0
+        };
+      }
+
+      function loadMemberRecords() {
+        try {
+          const raw = localStorage.getItem(MEMBER_RECORDS_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveMemberRecords(records) {
+        try {
+          localStorage.setItem(MEMBER_RECORDS_KEY, JSON.stringify(records));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function clearMemberRecord(email) {
+        const records = loadMemberRecords();
+        if (records[email]) {
+          delete records[email];
+          saveMemberRecords(records);
+        }
+      }
+
       /* One shared allowlist: used by both the Broadcast Studio and the Broadcast Channel */
       function getMergedStudioProfiles() {
         const changes = loadAllowlistChanges();
+        const records = loadMemberRecords();
         const removed = new Set(changes.removed);
         const merged = {};
         Object.keys(STUDIO_MEMBER_PROFILES).forEach((emailKey) => {
           const norm = normalizeEmail(emailKey);
           if (!removed.has(norm)) {
-            merged[norm] = Object.assign({}, STUDIO_MEMBER_PROFILES[emailKey]);
+            merged[norm] = Object.assign(blankMemberRecord(), STUDIO_MEMBER_PROFILES[emailKey], records[norm] || {}, { email: norm });
           }
         });
         changes.added.forEach((norm) => {
           if (!removed.has(norm) && !merged[norm]) {
-            merged[norm] = {
-              displayName: "",
-              clubStatus: "Active Studio Member",
-              role: "Broadcast Contributor",
-              assignment: "General Broadcast Support",
-              notes: "Added by the editor."
-            };
+            merged[norm] = Object.assign(blankMemberRecord(), records[norm] || {}, { email: norm });
           }
         });
         return merged;
@@ -747,7 +845,8 @@
       function getAllowedStudioEmails() {
         return Object.keys(getMergedStudioProfiles());
       }
-            /* Editorial Page (main page, editor only) */
+
+      /* Editorial Page (main page, editor only) */
       const editorialGateChrome = document.getElementById('editorialGateChrome');
       const editorialLoginForm = document.getElementById('editorialLoginForm');
       const editorialEmailInput = document.getElementById('editorialEmailInput');
@@ -773,8 +872,9 @@
       function renderAllowlist() {
         if (!allowlistList) return;
         const query = normalizeEmail(allowlistSearch ? allowlistSearch.value : '');
-        const allEmails = getAllowedStudioEmails().sort();
-        const matches = allEmails.filter((email) => email.includes(query));
+        const profiles = getMergedStudioProfiles();
+        const allEmails = Object.keys(profiles).sort();
+        const matches = allEmails.filter((email) => email.includes(query) || String(profiles[email].displayName || '').toLowerCase().includes(query));
 
         allowlistList.innerHTML = '';
 
@@ -790,9 +890,19 @@
           item.className = 'allowlist-item';
           item.title = 'Tap to select this email';
 
+          const who = document.createElement('span');
+          who.className = 'allowlist-who';
+          const memberName = profiles[email].displayName;
+          if (memberName) {
+            const nameText = document.createElement('span');
+            nameText.className = 'allowlist-name';
+            nameText.textContent = memberName;
+            who.appendChild(nameText);
+          }
           const emailText = document.createElement('span');
           emailText.className = 'allowlist-email';
           emailText.textContent = email;
+          who.appendChild(emailText);
 
           const pills = document.createElement('span');
           pills.className = 'allowlist-pills';
@@ -803,7 +913,7 @@
             pills.appendChild(pill);
           });
 
-          item.appendChild(emailText);
+          item.appendChild(who);
           item.appendChild(pills);
           item.addEventListener('click', () => {
             if (allowlistEmailInput) allowlistEmailInput.value = email;
@@ -839,6 +949,7 @@
           const ok = saveAllowlistChanges(changes);
           allowlistEmailInput.value = '';
           renderAllowlist();
+          populateMemberSelect();
           setAllowlistStatus(ok ? `Added ${email} to the Studio and Channel allowlist.` : 'Could not save the change.', !ok);
         });
       }
@@ -860,13 +971,196 @@
           }
           const changes = loadAllowlistChanges();
           changes.added = changes.added.filter((e) => e !== email);
+          clearMemberRecord(email);
           if (Object.keys(STUDIO_MEMBER_PROFILES).some((k) => normalizeEmail(k) === email) && !changes.removed.includes(email)) {
             changes.removed.push(email);
           }
           const ok = saveAllowlistChanges(changes);
           allowlistEmailInput.value = '';
           renderAllowlist();
+          populateMemberSelect();
           setAllowlistStatus(ok ? `Removed ${email} from the Studio and Channel allowlist.` : 'Could not save the change.', !ok);
+        });
+      }
+
+      /* Member Studios editor (Editorial Page) and per-member studio record (Broadcast Studio) */
+      const memberEditorSelect = document.getElementById('memberEditorSelect');
+      const memberEditorFields = document.getElementById('memberEditorFields');
+      const saveMemberRecordBtn = document.getElementById('saveMemberRecordBtn');
+      const resetMemberRecordBtn = document.getElementById('resetMemberRecordBtn');
+      const memberRecordStatus = document.getElementById('memberRecordStatus');
+
+      function setMemberStatus(message, isError) {
+        if (!memberRecordStatus) return;
+        memberRecordStatus.textContent = message;
+        memberRecordStatus.style.color = isError ? '#b91c1c' : '#065f46';
+      }
+
+      function toCount(value) {
+        const n = Math.floor(Number(value));
+        return isFinite(n) && n >= 0 ? n : 0;
+      }
+
+      function toScore(value) {
+        const n = Number(value);
+        return isFinite(n) ? n : 0;
+      }
+
+      function buildMemberEditorFields() {
+        if (!memberEditorFields) return;
+        memberEditorFields.innerHTML = '';
+        MEMBER_FIELDS.forEach((field) => {
+          const label = document.createElement('label');
+          label.className = 'member-field';
+
+          const text = document.createElement('span');
+          text.textContent = field.label;
+
+          const input = document.createElement('input');
+          input.className = 'profile-field';
+          input.id = 'memberField_' + field.key;
+          input.type = field.type === 'count' || field.type === 'score' ? 'number' : 'text';
+          if (field.type === 'count') { input.min = '0'; input.step = '1'; }
+          if (field.type === 'score') { input.step = 'any'; }
+          if (field.type === 'readonly') { input.readOnly = true; }
+
+          label.appendChild(text);
+          label.appendChild(input);
+          memberEditorFields.appendChild(label);
+        });
+      }
+
+      function loadMemberIntoEditor(email) {
+        const profile = getMergedStudioProfiles()[email];
+        if (!profile) return;
+        MEMBER_FIELDS.forEach((field) => {
+          const input = document.getElementById('memberField_' + field.key);
+          if (input) input.value = profile[field.key] === undefined || profile[field.key] === null ? '' : profile[field.key];
+        });
+      }
+
+      function populateMemberSelect(preferredEmail) {
+        if (!memberEditorSelect) return;
+        const previous = preferredEmail || memberEditorSelect.value;
+        const profiles = getMergedStudioProfiles();
+        const emails = Object.keys(profiles).sort();
+        memberEditorSelect.innerHTML = '';
+        emails.forEach((email) => {
+          const option = document.createElement('option');
+          option.value = email;
+          option.textContent = profiles[email].displayName ? `${profiles[email].displayName} (${email})` : email;
+          memberEditorSelect.appendChild(option);
+        });
+        if (emails.length === 0) {
+          MEMBER_FIELDS.forEach((field) => {
+            const input = document.getElementById('memberField_' + field.key);
+            if (input) input.value = '';
+          });
+          return;
+        }
+        memberEditorSelect.value = emails.includes(previous) ? previous : emails[0];
+        loadMemberIntoEditor(memberEditorSelect.value);
+      }
+
+      function renderStudioRecord(email) {
+        const list = document.getElementById('studioStatList');
+        if (!list) return;
+        list.innerHTML = '';
+        const profile = email ? getMergedStudioProfiles()[email] : null;
+        if (!profile) return;
+        const studioHeading = document.getElementById('studioMemberHeading');
+        if (studioHeading) {
+          studioHeading.textContent = profile.displayName
+            ? `${profile.displayName}'s Broadcast Studio Panel`
+            : 'Broadcast Studio Panel';
+        }
+        MEMBER_FIELDS.filter((field) => field.studioVisible !== false).forEach((field) => {
+          const row = document.createElement('div');
+          row.className = 'stat-row';
+
+          const term = document.createElement('dt');
+          term.textContent = field.label;
+
+          const value = document.createElement('dd');
+          const raw = profile[field.key];
+          value.textContent = raw === undefined || raw === null || raw === '' ? '—' : String(raw);
+
+          row.appendChild(term);
+          row.appendChild(value);
+          list.appendChild(row);
+        });
+      }
+
+      const exportMembersBtn = document.getElementById('exportMembersBtn');
+      const memberExportBox = document.getElementById('memberExportBox');
+
+      if (exportMembersBtn && memberExportBox) {
+        exportMembersBtn.addEventListener('click', () => {
+          memberExportBox.value = JSON.stringify(getMergedStudioProfiles(), null, 2);
+          memberExportBox.hidden = false;
+          memberExportBox.focus();
+          memberExportBox.select();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(memberExportBox.value).catch(() => {});
+            }
+          } catch (err) {
+            // the text is selected in the box, so it can be copied by hand
+          }
+          setMemberStatus('Copied. If nothing was copied, press Ctrl+C on the selected text.', false);
+        });
+      }
+
+      buildMemberEditorFields();
+
+      if (memberEditorSelect) {
+        memberEditorSelect.addEventListener('change', () => {
+          setMemberStatus('', false);
+          loadMemberIntoEditor(memberEditorSelect.value);
+        });
+      }
+
+      if (saveMemberRecordBtn) {
+        saveMemberRecordBtn.addEventListener('click', () => {
+          if (!memberEditorSelect || !memberEditorSelect.value) {
+            setMemberStatus('Pick a member first.', true);
+            return;
+          }
+          const email = memberEditorSelect.value;
+          const record = {};
+          MEMBER_FIELDS.forEach((field) => {
+            if (field.type === 'readonly') return;
+            const input = document.getElementById('memberField_' + field.key);
+            const raw = input ? input.value : '';
+            if (field.type === 'count') record[field.key] = toCount(raw);
+            else if (field.type === 'score') record[field.key] = toScore(raw);
+            else record[field.key] = String(raw).trim();
+          });
+          if (!record.role) record.role = 'Broadcast Contributor';
+          const records = loadMemberRecords();
+          records[email] = record;
+          const ok = saveMemberRecords(records);
+          populateMemberSelect(email);
+          renderAllowlist();
+          if (activeStudioEmail === email) renderStudioRecord(email);
+          if (activeChannelEmail === email) renderChannelGreeting();
+          setMemberStatus(ok ? `Saved ${email}'s studio.` : 'Could not save the change.', !ok);
+        });
+      }
+
+      if (resetMemberRecordBtn) {
+        resetMemberRecordBtn.addEventListener('click', () => {
+          if (!memberEditorSelect || !memberEditorSelect.value) {
+            setMemberStatus('Pick a member first.', true);
+            return;
+          }
+          const email = memberEditorSelect.value;
+          clearMemberRecord(email);
+          populateMemberSelect(email);
+          renderAllowlist();
+          if (activeStudioEmail === email) renderStudioRecord(email);
+          if (activeChannelEmail === email) renderChannelGreeting();
+          setMemberStatus(`Reset ${email} to the starting record.`, false);
         });
       }
 
@@ -875,6 +1169,8 @@
         if (allowlistSearch) allowlistSearch.value = '';
         if (allowlistEmailInput) allowlistEmailInput.value = '';
         setAllowlistStatus('', false);
+        setMemberStatus('', false);
+        if (memberExportBox) { memberExportBox.hidden = true; memberExportBox.value = ''; }
         if (editorialGateChrome) editorialGateChrome.hidden = false;
         if (editorialLoginForm) editorialLoginForm.hidden = false;
         if (editorialEmailInput) editorialEmailInput.value = '';
@@ -893,6 +1189,8 @@
             setAllowlistStatus('', false);
             if (allowlistSearch) allowlistSearch.value = '';
             renderAllowlist();
+            setMemberStatus('', false);
+            populateMemberSelect(enteredEmail);
             if (editorialGateChrome) editorialGateChrome.hidden = true;
             editorialLoginForm.hidden = true;
             studioEditorialBox.hidden = false;
@@ -1056,7 +1354,8 @@
           articlesListEl.appendChild(card);
         });
       }
-            function setArticleEditorUnlocked(isUnlocked) {
+
+      function setArticleEditorUnlocked(isUnlocked) {
         articlesEditorUnlocked = isUnlocked;
         if (articleEditorGate) articleEditorGate.hidden = isUnlocked;
         if (articleEditorPanel) articleEditorPanel.hidden = !isUnlocked;
@@ -1189,7 +1488,7 @@
         const notesEl = document.getElementById(notesId);
         const signOutBtn = document.getElementById(signOutId);
 
-        if (!form || !input || !status || !panel || !heading || !greeting || !clubStatusEl || !roleEl || !assignmentEl || !notesEl || !signOutBtn) {
+        if (!form || !input || !status || !panel || !heading || !greeting || !signOutBtn) {
           return;
         }
 
@@ -1210,10 +1509,10 @@
               ? `${profile.displayName}'s ${defaultPanelTitle}`
               : defaultPanelTitle;
             greeting.textContent = `Private session for ${enteredEmail}.`;
-            clubStatusEl.textContent = profile.clubStatus || "Member";
-            roleEl.textContent = profile.role || "MBC Member";
-            assignmentEl.textContent = profile.assignment || "General Broadcast Support";
-            notesEl.textContent = profile.notes || "No additional notes.";
+            if (clubStatusEl) clubStatusEl.textContent = profile.clubStatus || "Member";
+            if (roleEl) roleEl.textContent = profile.role || "MBC Member";
+            if (assignmentEl) assignmentEl.textContent = profile.assignment || "General Broadcast Support";
+            if (notesEl) notesEl.textContent = profile.notes || "No additional notes.";
             if (gateChrome) gateChrome.hidden = true;
             panel.hidden = false;
             form.hidden = true;
@@ -1256,19 +1555,17 @@
         panelId: 'studioPanel',
         headingId: 'studioMemberHeading',
         greetingId: 'studioMemberGreeting',
-        clubStatusId: 'studioClubStatus',
-        roleId: 'studioMemberRole',
-        assignmentId: 'studioMemberAssignment',
-        notesId: 'studioMemberNotes',
         signOutId: 'studioSignOutBtn',
         getProfilesMap: getMergedStudioProfiles,
         defaultPanelTitle: 'Broadcast Studio Panel',
         deniedMessage: 'This email is not on the approved Broadcast Studio allowlist.',
         onLoginSuccess: (email) => {
           activeStudioEmail = email;
+          renderStudioRecord(email);
         },
         onSignOut: () => {
           activeStudioEmail = null;
+          renderStudioRecord(null);
         }
       });
 
@@ -1305,6 +1602,19 @@
       const channelBulletinStatus = document.getElementById('channelBulletinStatus');
       const channelSignOutBtn = document.getElementById('channelSignOutBtn');
 
+      function renderChannelGreeting() {
+        if (!channelActiveMember) return;
+        if (!activeChannelEmail) {
+          channelActiveMember.textContent = '';
+          return;
+        }
+        const profile = getMergedStudioProfiles()[activeChannelEmail];
+        const name = profile && profile.displayName ? profile.displayName : '';
+        channelActiveMember.textContent = name
+          ? `Signed in to shared channel as ${name} (${activeChannelEmail}).`
+          : `Signed in to shared channel as ${activeChannelEmail}.`;
+      }
+
       function loadChannelBulletin() {
         const fallback = 'All approved Broadcast Studio members share this space.';
         try {
@@ -1340,9 +1650,8 @@
 
           if (allowedStudioEmails.includes(enteredEmail)) {
             channelStatus.textContent = '';
-            if (channelActiveMember) {
-              channelActiveMember.textContent = `Signed in to shared channel as ${enteredEmail}.`;
-            }
+            activeChannelEmail = enteredEmail;
+            renderChannelGreeting();
             if (channelBulletinStatus) {
               channelBulletinStatus.textContent = '';
             }
@@ -1358,6 +1667,8 @@
         });
 
         channelSignOutBtn.addEventListener('click', () => {
+          activeChannelEmail = null;
+          renderChannelGreeting();
           channelPanel.hidden = true;
           if (channelGateChrome) channelGateChrome.hidden = false;
           channelLoginForm.hidden = false;
