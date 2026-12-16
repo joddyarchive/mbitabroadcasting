@@ -161,6 +161,12 @@
     #club-page .club-page-body { max-width: 720px; margin: 1.5rem auto 0; font-size: 1.1rem; color: #374151; }
     #club-page .club-page-actions { max-width: 720px; margin: 1.75rem auto 0; }
 
+    /* Chat screenshot inside About MBC */
+    .chat-shot { margin: 1.1rem 0 0; border: 1px solid #d1fae5; border-radius: 10px; overflow: hidden; background: #f4fbf7; }
+    .chat-shot img { display: block; width: 100%; height: auto; }
+    .chat-shot figcaption { padding: 0.5rem 0.75rem; font-size: 0.85rem; color: #4b5563; }
+    .chat-missing { display: none; padding: 1rem; font-size: 0.9rem; color: #4b5563; }
+
     /* Club page title doodles (only on the full-screen club pages) */
     #club-page .editorial-title-row { position: relative; min-height: 8rem; overflow: hidden; padding: 1.2rem 0.9rem; }
     #club-page .editorial-title-row > :not(.club-doodles) { position: relative; z-index: 1; }
@@ -367,7 +373,11 @@
         <li>Develop confidence, articulation and public speaking skills</li>
       </ul>
       <p style="margin-top: 0.9rem;">Not to mention that MBC is the primary avenue through which students can reach the administration.</p>
-      <img scr="image/photo.jpg" alt="MBC chat screens.pgn">
+      <figure class="chat-shot">
+        <img src="MBC%20chat%20screens.png" alt="Screenshots of the MBC team chat" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <p class="chat-missing">The picture "MBC chat screens.png" will show here once the image file is added next to this page.</p>
+        <figcaption>MBC team chat</figcaption>
+      </figure>
     </section>
 
     <section id="schedule">
