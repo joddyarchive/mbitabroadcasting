@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mbita Broadcasting Corporation (MBC)</title>
+  <meta name="claude:search" content="Website for the Mbita Broadcasting Corporation school media club. A green header decorated with broadcast doodles, a dropdown menu of pages, program lineup, club pages, member sign-in areas, an editor page and presented articles. Resembles a school club homepage.">
   <style>
+    :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    html { background: #f4fbf7; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; background: #f4fbf7; line-height: 1.6; }
 
@@ -40,6 +43,30 @@
 
     @media (max-width: 540px) {
       .title-burst { width: 22px; height: 28px; }
+    }
+
+    /* Broadcast doodles around the header */
+    .doodles { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+    .doodle { position: absolute; width: 54px; height: 54px; fill: none; stroke: #a3e635; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5; }
+    .doodle.lg { width: 72px; height: 72px; }
+    .doodle.sm { width: 38px; height: 38px; opacity: 0.4; }
+    .d1  { left: 2%;  top: 12%; transform: rotate(-12deg); }
+    .d2  { left: 11%; bottom: 6%; transform: rotate(8deg); }
+    .d3  { left: 21%; top: 5%;  transform: rotate(-6deg); }
+    .d4  { left: 6%;  top: 58%; transform: rotate(14deg); }
+    .d5  { left: 30%; bottom: 4%; transform: rotate(-10deg); }
+    .d6  { right: 24%; top: 6%;  transform: rotate(10deg); }
+    .d7  { right: 4%;  bottom: 8%; transform: rotate(-8deg); }
+    .d8  { right: 14%; bottom: 3%; transform: rotate(12deg); }
+    .d9  { right: 30%; bottom: 8%; transform: rotate(-14deg); }
+    .d10 { right: 2%;  top: 48%; transform: rotate(6deg); }
+    @media (max-width: 760px) {
+      .d3, .d5, .d6, .d9 { display: none; }
+      .doodle { width: 40px; height: 40px; }
+      .doodle.lg { width: 50px; height: 50px; }
+    }
+    @media (max-width: 480px) {
+      .d4, .d8, .d10 { display: none; }
     }
 
     /* Top-Right Three-Line Menu */
@@ -134,6 +161,23 @@
     #club-page .club-page-body { max-width: 720px; margin: 1.5rem auto 0; font-size: 1.1rem; color: #374151; }
     #club-page .club-page-actions { max-width: 720px; margin: 1.75rem auto 0; }
 
+    /* Club page title doodles (only on the full-screen club pages) */
+    #club-page .editorial-title-row { position: relative; min-height: 8rem; overflow: hidden; padding: 1.2rem 0.9rem; }
+    #club-page .editorial-title-row > :not(.club-doodles) { position: relative; z-index: 1; }
+    .club-doodles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .cdoodle { position: absolute; width: 46px; height: 46px; fill: none; stroke: #16a34a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.45; }
+    .cdoodle.lg { width: 58px; height: 58px; }
+    .cd1 { left: 2%;  top: 10%;    transform: rotate(-12deg); }
+    .cd2 { left: 12%; bottom: 8%;  transform: rotate(9deg); }
+    .cd3 { left: 22%; top: 12%;    transform: rotate(-6deg); }
+    .cd4 { left: 30%; bottom: 10%; transform: rotate(12deg); }
+    .cd5 { right: 2%;  top: 10%;   transform: rotate(12deg); }
+    .cd6 { right: 12%; bottom: 8%; transform: rotate(-9deg); }
+    .cd7 { right: 22%; top: 12%;   transform: rotate(7deg); }
+    .cd8 { right: 30%; bottom: 10%; transform: rotate(-12deg); }
+    @media (max-width: 900px) { .cd4, .cd8 { display: none; } }
+    @media (max-width: 640px) { .cd3, .cd7 { display: none; } .cdoodle { width: 36px; height: 36px; } .cdoodle.lg { width: 44px; height: 44px; } }
+
     /* Presented Articles */
     .article-card { margin-top: 0.85rem; padding: 1rem 1.15rem; border: 1px solid #d1fae5; border-left: 4px solid #16a34a; border-radius: 8px; background: #f4fbf7; }
     .article-meta { margin-top: 0.2rem; font-size: 0.85rem; color: #4b5563; }
@@ -196,6 +240,68 @@
 </head>
 <body>
   <header>
+    <div class="doodles" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <symbol id="d-mic" viewBox="0 0 60 60">
+            <rect x="22" y="6" width="16" height="26" rx="8"/>
+            <path d="M22 16h16M22 22h16"/>
+            <path d="M14 26q0 16 16 16t16-16"/>
+            <path d="M30 42v12M21 54h18"/>
+          </symbol>
+          <symbol id="d-paper" viewBox="0 0 60 60">
+            <path d="M14 6h24l8 8v40H14z"/>
+            <path d="M38 6v8h8"/>
+            <path d="M21 26h18M21 34h18M21 42h11"/>
+          </symbol>
+          <symbol id="d-phones" viewBox="0 0 60 60">
+            <path d="M12 36v-6a18 18 0 0 1 36 0v6"/>
+            <rect x="8" y="34" width="9" height="16" rx="4"/>
+            <rect x="43" y="34" width="9" height="16" rx="4"/>
+          </symbol>
+          <symbol id="d-tv" viewBox="0 0 60 60">
+            <rect x="8" y="16" width="44" height="32" rx="5"/>
+            <path d="M22 6l8 10 10-10"/>
+            <path d="M16 26h12M16 33h8"/>
+            <path d="M20 54h20"/>
+          </symbol>
+          <symbol id="d-waves" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="3"/>
+            <path d="M21 22a13 13 0 0 0 0 16M39 22a13 13 0 0 1 0 16"/>
+            <path d="M14 15a23 23 0 0 0 0 30M46 15a23 23 0 0 1 0 30"/>
+          </symbol>
+          <symbol id="d-clap" viewBox="0 0 60 60">
+            <rect x="8" y="26" width="44" height="26" rx="3"/>
+            <path d="M8 22L50 12l2 8L10 30z"/>
+            <path d="M20 17l5 8M32 14l5 8"/>
+          </symbol>
+          <symbol id="d-mega" viewBox="0 0 60 60">
+            <path d="M10 24h10l22-12v36L20 36H10z"/>
+            <path d="M20 36v12h8"/>
+            <path d="M49 22q6 8 0 16"/>
+          </symbol>
+          <symbol id="d-pencil" viewBox="0 0 60 60">
+            <path d="M10 50l4-12 26-26 8 8-26 26z"/>
+            <path d="M36 16l8 8"/>
+          </symbol>
+          <symbol id="d-star" viewBox="0 0 60 60">
+            <path d="M30 6v14M30 40v14M6 30h14M40 30h14M14 14l9 9M37 37l9 9M46 14l-9 9M23 37l-9 9"/>
+          </symbol>
+        </defs>
+      </svg>
+
+      <svg class="doodle lg d1"  viewBox="0 0 60 60"><use href="#d-mic"/></svg>
+      <svg class="doodle d2"     viewBox="0 0 60 60"><use href="#d-paper"/></svg>
+      <svg class="doodle d3"     viewBox="0 0 60 60"><use href="#d-phones"/></svg>
+      <svg class="doodle sm d4"  viewBox="0 0 60 60"><use href="#d-star"/></svg>
+      <svg class="doodle d5"     viewBox="0 0 60 60"><use href="#d-pencil"/></svg>
+      <svg class="doodle d6"     viewBox="0 0 60 60"><use href="#d-tv"/></svg>
+      <svg class="doodle lg d7"  viewBox="0 0 60 60"><use href="#d-clap"/></svg>
+      <svg class="doodle sm d8"  viewBox="0 0 60 60"><use href="#d-star"/></svg>
+      <svg class="doodle d9"     viewBox="0 0 60 60"><use href="#d-mega"/></svg>
+      <svg class="doodle d10"    viewBox="0 0 60 60"><use href="#d-waves"/></svg>
+    </div>
+
     <div class="menu-wrapper">
       <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span>
@@ -271,6 +377,7 @@
 
     <section id="club-page" class="menu-only">
       <div class="editorial-title-row">
+        <div class="club-doodles" id="clubDoodles" aria-hidden="true"></div>
         <svg class="editorial-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
           <line x1="25" y1="11" x2="9" y2="5"/>
           <line x1="23" y1="20" x2="4" y2="19"/>
@@ -1338,8 +1445,15 @@
             deleteBtn.type = 'button';
             deleteBtn.className = 'back-btn';
             deleteBtn.textContent = 'Delete';
+            let deleteArmed = false;
             deleteBtn.addEventListener('click', () => {
-              if (!window.confirm('Delete "' + article.title + '"? This cannot be undone.')) return;
+              // Two-tap confirm (browser confirm() dialogs are not available on hosted pages)
+              if (!deleteArmed) {
+                deleteArmed = true;
+                deleteBtn.textContent = 'Tap again to confirm';
+                setTimeout(() => { deleteArmed = false; deleteBtn.textContent = 'Delete'; }, 4000);
+                return;
+              }
               saveArticles(loadArticles().filter((item) => item.id !== article.id));
               if (editingArticleId === article.id) resetArticleForm();
               renderArticles();
@@ -1574,11 +1688,102 @@
       const clubPageDesc = document.getElementById('clubPageDesc');
       const clubPageBackBtn = document.getElementById('clubPageBackBtn');
 
+      /* Themed doodles for each club's page title */
+      const CLUB_ICONS = {
+        peace: '<circle cx="30" cy="30" r="20"/><path d="M30 10v40M30 30L16 44M30 30l14 14"/>',
+        heart: '<path d="M30 50C10 36 10 18 22 16c6-1 8 3 8 6 0-3 2-7 8-6 12 2 12 20-8 34z"/>',
+        dove: '<path d="M10 34c8 0 14-4 18-12 2-4 6-6 10-4-2 2-2 5 0 7 4 0 8 2 10 5-4 0-6 1-8 3-3 8-12 14-24 12z"/><path d="M22 28c-4-6-8-8-12-8"/>',
+        leaf: '<path d="M12 48C20 30 34 18 50 12M22 38l-8-2M28 30l-6-8M36 24l-2-8M30 32l10 2M38 24l10 2"/>',
+        globe: '<circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="9" ry="20"/><path d="M10 30h40"/>',
+        sun: '<circle cx="30" cy="30" r="8"/><path d="M30 6v8M30 46v8M6 30h8M46 30h8M13 13l6 6M41 41l6 6M47 13l-6 6M19 41l-6 6"/>',
+        spark: '<path d="M30 6v14M30 40v14M6 30h14M40 30h14M14 14l9 9M37 37l9 9M46 14l-9 9M23 37l-9 9"/>',
+        star: '<path d="M30 6l7 16 17 2-13 12 4 17-15-9-15 9 4-17L6 24l17-2z"/>',
+        people: '<circle cx="20" cy="20" r="7"/><circle cx="42" cy="22" r="6"/><path d="M8 48c0-10 6-16 12-16s12 6 12 16M34 48c0-8 4-12 8-12s10 4 10 12"/>',
+        rook: '<path d="M16 52h28M19 52l2-12h18l2 12M21 40l2-16h14l2 16M20 24V12h6v5h4v-5h4v5h4v-5h6v12z"/>',
+        king: '<path d="M16 52h28M20 52l3-14h14l3 14M23 38c-6-6-4-16 7-16s13 10 7 16M30 22V10M25 15h10"/>',
+        pawn: '<circle cx="30" cy="18" r="8"/><path d="M14 52h32M18 52c0-8 4-10 8-16h8c4 6 8 8 8 16M24 36h12"/>',
+        board: '<rect x="10" y="10" width="40" height="40"/><path d="M10 23h40M10 37h40M23 10v40M37 10v40M10 10h13v13H10zM37 10h13v13H37zM23 23h14v14H23zM10 37h13v13H10zM37 37h13v13H37z"/>',
+        clock: '<circle cx="30" cy="30" r="20"/><path d="M30 18v13l9 6"/>',
+        crown: '<path d="M10 44l-2-24 14 12 8-16 8 16 14-12-2 24zM10 50h40"/>',
+        robot: '<rect x="14" y="20" width="32" height="26" rx="5"/><circle cx="24" cy="32" r="3"/><circle cx="36" cy="32" r="3"/><path d="M24 40h12M30 20v-8M27 10h6M14 30h-5M46 30h5"/>',
+        tube: '<path d="M20 10h12M23 10v34a6 6 0 0 0 12 0V10M23 30h12"/>',
+        flask: '<path d="M24 8h12M26 8v14L12 46a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L34 22V8M19 38h22"/>',
+        atom: '<circle cx="30" cy="30" r="3"/><ellipse cx="30" cy="30" rx="22" ry="9"/><ellipse cx="30" cy="30" rx="22" ry="9" transform="rotate(60 30 30)"/><ellipse cx="30" cy="30" rx="22" ry="9" transform="rotate(120 30 30)"/>',
+        gear: '<circle cx="30" cy="30" r="8"/><circle cx="30" cy="30" r="15"/><path d="M30 8v7M30 45v7M8 30h7M45 30h7M14 14l5 5M41 41l5 5M46 14l-5 5M19 41l-5 5"/>',
+        bulb: '<path d="M22 40c0-4-6-8-6-16a14 14 0 0 1 28 0c0 8-6 12-6 16zM24 46h12M26 52h8"/>',
+        note: '<path d="M24 46V14l22-6v32"/><circle cx="18" cy="46" r="6"/><circle cx="40" cy="40" r="6"/>',
+        piano: '<rect x="8" y="16" width="44" height="30" rx="3"/><path d="M19 16v30M30 16v30M41 16v30M16 16v16M22 16v16M27 16v16M33 16v16M38 16v16M44 16v16"/>',
+        drum: '<ellipse cx="30" cy="24" rx="18" ry="7"/><path d="M12 24v18c0 4 8 7 18 7s18-3 18-7V24M20 12l8 9M40 12l-8 9"/>',
+        cross: '<path d="M26 8h8v14h14v8H34v22h-8V30H12v-8h14z"/>',
+        church: '<path d="M12 52V28l18-12 18 12v24zM30 16V6M25 10h10M25 52V40h10v12"/>',
+        book: '<path d="M10 14c8-2 14 0 20 4 6-4 12-6 20-4v34c-8-2-14 0-20 4-6-4-12-6-20-4z"/><path d="M30 18v34"/>',
+        candle: '<rect x="23" y="26" width="14" height="26" rx="2"/><path d="M30 26v-4M30 8c5 5 5 10 0 14-5-4-5-9 0-14z"/>',
+        crescent: '<path d="M38 10a20 20 0 1 0 0 40a16 16 0 1 1 0-40z"/><path d="M44 22l2 5 5 .5-4 3.5 1.5 5-4.5-3-4.5 3 1.5-5-4-3.5 5-.5z"/>',
+        mosque: '<path d="M12 50V32h36v18M18 32c0-8 6-12 12-18 6 6 12 10 12 18M30 14V6M10 50h40M6 50V20M54 50V20"/>',
+        lantern: '<path d="M24 8h12M26 8v6h8V8M22 14h16l4 8-4 22H22l-4-22zM22 54h16M30 44v10"/>',
+        bubble: '<path d="M10 12h40v26H26l-10 10V38h-6z"/><path d="M18 22h24M18 29h14"/>',
+        ballot: '<rect x="12" y="28" width="36" height="24" rx="3"/><path d="M24 28h12M22 14h16v14H22zM26 21h8"/>',
+        ribbon: '<circle cx="30" cy="24" r="14"/><path d="M22 36l-4 16 12-6 12 6-4-16"/>',
+        flag: '<path d="M14 54V8M14 10h30l-6 10 6 10H14"/>',
+        scales: '<path d="M30 8v42M18 52h24M12 16h36M12 16l-8 18c0 4 16 4 16 0zM48 16l-8 18c0 4 16 4 16 0z"/>',
+        shield: '<path d="M30 6l20 8v14c0 12-8 20-20 26C18 48 10 40 10 28V14z"/><path d="M21 30l7 7 12-14"/>',
+        check: '<circle cx="30" cy="30" r="20"/><path d="M20 31l7 7 14-15"/>',
+        key: '<circle cx="20" cy="22" r="10"/><path d="M28 28l22 22M42 42l6-6M36 36l6-6"/>',
+        compass: '<circle cx="30" cy="30" r="20"/><path d="M40 20l-6 16-14 4 6-16z"/>',
+        magnifier: '<circle cx="26" cy="26" r="14"/><path d="M36 36l16 16"/>',
+        medcross: '<path d="M23 8h14v15h15v14H37v15H23V37H8V23h15z"/>',
+        heartbeat: '<path d="M6 32h14l5-12 8 24 5-12h16"/>',
+        bandage: '<g transform="rotate(-35 30 30)"><rect x="6" y="22" width="48" height="16" rx="8"/><circle cx="27" cy="30" r="1.5"/><circle cx="33" cy="30" r="1.5"/><path d="M22 22v16M38 22v16"/></g>',
+        ambulance: '<path d="M6 40V20h28v20M34 26h10l8 8v6H6"/><circle cx="16" cy="44" r="5"/><circle cx="42" cy="44" r="5"/><path d="M20 24v10M15 29h10"/>',
+        siren: '<path d="M18 44V30a12 12 0 0 1 24 0v14M12 44h36v8H12zM30 8v6M12 14l4 4M48 14l-4 4"/>',
+        smile: '<circle cx="30" cy="30" r="20"/><circle cx="23" cy="26" r="1.5"/><circle cx="37" cy="26" r="1.5"/><path d="M20 36q10 10 20 0"/>',
+        chat: '<path d="M8 10h28v18H20l-8 8v-8H8z"/><path d="M24 34h20l6 6v-6h4V20H40"/>',
+        mic: '<rect x="22" y="6" width="16" height="26" rx="8"/><path d="M22 16h16M22 22h16M14 26q0 16 16 16t16-16M30 42v12M21 54h18"/>',
+        paper: '<path d="M14 6h24l8 8v40H14z"/><path d="M38 6v8h8M21 26h18M21 34h18M21 42h11"/>',
+        phones: '<path d="M12 36v-6a18 18 0 0 1 36 0v6"/><rect x="8" y="34" width="9" height="16" rx="4"/><rect x="43" y="34" width="9" height="16" rx="4"/>',
+        tv: '<rect x="8" y="16" width="44" height="32" rx="5"/><path d="M22 6l8 10 10-10M16 26h12M16 33h8M20 54h20"/>',
+        waves: '<circle cx="30" cy="30" r="3"/><path d="M21 22a13 13 0 0 0 0 16M39 22a13 13 0 0 1 0 16M14 15a23 23 0 0 0 0 30M46 15a23 23 0 0 1 0 30"/>',
+        clap: '<rect x="8" y="26" width="44" height="26" rx="3"/><path d="M8 22L50 12l2 8L10 30zM20 17l5 8M32 14l5 8"/>',
+        mega: '<path d="M10 24h10l22-12v36L20 36H10z"/><path d="M20 36v12h8M49 22q6 8 0 16"/>',
+        pencil: '<path d="M10 50l4-12 26-26 8 8-26 26zM36 16l8 8"/>'
+      };
+
+      const CLUB_DOODLE_SETS = [
+        ['amani', ['dove', 'peace', 'leaf', 'heart', 'globe', 'people', 'sun', 'spark']],
+        ['chess', ['rook', 'pawn', 'king', 'clock', 'board', 'crown', 'pawn', 'spark']],
+        ['seventh day', ['book', 'sun', 'church', 'dove', 'heart', 'candle', 'spark', 'globe']],
+        ['music', ['note', 'piano', 'drum', 'mic', 'waves', 'phones', 'note', 'spark']],
+        ['science', ['robot', 'tube', 'flask', 'atom', 'gear', 'bulb', 'tube', 'spark']],
+        ['christian union', ['cross', 'book', 'dove', 'heart', 'church', 'candle', 'spark', 'sun']],
+        ['young catholic', ['cross', 'candle', 'church', 'book', 'dove', 'heart', 'spark', 'sun']],
+        ['student council', ['bubble', 'ballot', 'ribbon', 'flag', 'mega', 'people', 'spark', 'check']],
+        ['muslim', ['crescent', 'mosque', 'lantern', 'book', 'heart', 'spark', 'star', 'sun']],
+        ['amnesty', ['scales', 'dove', 'candle', 'bubble', 'globe', 'heart', 'people', 'star']],
+        ['integrity', ['scales', 'shield', 'check', 'key', 'compass', 'magnifier', 'star', 'spark']],
+        ['john ambulance', ['medcross', 'heartbeat', 'bandage', 'ambulance', 'siren', 'heart', 'medcross', 'spark']],
+        ['peer counselling', ['smile', 'people', 'chat', 'heart', 'bulb', 'bubble', 'spark', 'sun']],
+        ['broadcasting', ['mic', 'paper', 'phones', 'tv', 'waves', 'clap', 'mega', 'pencil']]
+      ];
+      const CLUB_DOODLE_DEFAULT = ['star', 'spark', 'heart', 'bulb', 'globe', 'people', 'spark', 'star'];
+
+      function renderClubDoodles(clubName) {
+        const layer = document.getElementById('clubDoodles');
+        if (!layer) return;
+        const lower = String(clubName || '').toLowerCase();
+        const match = CLUB_DOODLE_SETS.find((entry) => lower.includes(entry[0]));
+        const icons = match ? match[1] : CLUB_DOODLE_DEFAULT;
+        layer.innerHTML = icons.map((key, i) => {
+          const size = (i === 0 || i === 4) ? ' lg' : '';
+          return '<svg class="cdoodle' + size + ' cd' + (i + 1) + '" viewBox="0 0 60 60">' + (CLUB_ICONS[key] || CLUB_ICONS.spark) + '</svg>';
+        }).join('');
+      }
+
       document.querySelectorAll('#clubs .club-link > summary').forEach((summary) => {
         summary.addEventListener('click', (e) => {
           e.preventDefault();
           const details = summary.parentElement.querySelector('.club-details');
           if (clubPageTitle) clubPageTitle.textContent = summary.textContent.trim();
+          renderClubDoodles(summary.textContent.trim());
           if (clubPageDesc) clubPageDesc.textContent = details ? details.textContent.trim() : '';
           openPageSection('club-page');
           history.replaceState(null, '', '#clubs');
