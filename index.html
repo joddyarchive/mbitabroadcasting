@@ -162,7 +162,8 @@
     #club-page .club-page-actions { max-width: 720px; margin: 1.75rem auto 0; }
 
     /* Chat screenshot inside About MBC */
-    .chat-shot { margin: 1.1rem 0 0; border: 1px solid #d1fae5; border-radius: 10px; overflow: hidden; background: #f4fbf7; }
+    .chat-shot { margin: 1.1rem auto 0; max-width: 80%; border: 1px solid #d1fae5; border-radius: 10px; overflow: hidden; background: #f4fbf7; }
+    @media (max-width: 640px) { .chat-shot { max-width: 100%; } }
     .chat-shot img { display: block; width: 100%; height: auto; }
     .chat-shot figcaption { padding: 0.5rem 0.75rem; font-size: 0.85rem; color: #4b5563; }
     .chat-missing { display: none; padding: 1rem; font-size: 0.9rem; color: #4b5563; }
@@ -1701,11 +1702,6 @@
         }
       });
 
-      /* Club links: tapping a club opens its full-screen page */
-      const clubPageTitle = document.getElementById('clubPageTitle');
-      const clubPageDesc = document.getElementById('clubPageDesc');
-      const clubPageBackBtn = document.getElementById('clubPageBackBtn');
-
       /* Themed doodles for each club's page title */
       const CLUB_ICONS = {
         peace: '<circle cx="30" cy="30" r="20"/><path d="M30 10v40M30 30L16 44M30 30l14 14"/>',
@@ -1795,6 +1791,11 @@
           return '<svg class="cdoodle' + size + ' cd' + (i + 1) + '" viewBox="0 0 60 60">' + (CLUB_ICONS[key] || CLUB_ICONS.spark) + '</svg>';
         }).join('');
       }
+
+      /* Club links: tapping a club opens its full-screen page */
+      const clubPageTitle = document.getElementById('clubPageTitle');
+      const clubPageDesc = document.getElementById('clubPageDesc');
+      const clubPageBackBtn = document.getElementById('clubPageBackBtn');
 
       document.querySelectorAll('#clubs .club-link > summary').forEach((summary) => {
         summary.addEventListener('click', (e) => {
