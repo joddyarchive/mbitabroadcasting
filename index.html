@@ -158,7 +158,7 @@
 
     /* Club links: tapping a club opens its full-screen page instead of expanding */
     .club-item.club-link summary::after { content: "\2192"; }
-    #club-page .club-page-body { max-width: 720px; margin: 1.5rem auto 0; font-size: 1.1rem; color: #374151; }
+    #club-page .club-page-body, #zest-awards .club-page-body { max-width: 720px; margin: 1.5rem auto 0; font-size: 1.1rem; color: #374151; }
     #club-page .club-page-actions { max-width: 720px; margin: 1.75rem auto 0; }
 
     /* Chat screenshot inside About MBC */
@@ -168,9 +168,18 @@
     .chat-shot figcaption { padding: 0.5rem 0.75rem; font-size: 0.85rem; color: #4b5563; }
     .chat-missing { display: none; padding: 1rem; font-size: 0.9rem; color: #4b5563; }
 
+    /* Zest Awards categories */
+    .award-cats { max-width: 720px; margin: 1.5rem auto 0; }
+    .award-cat { display: grid; grid-template-columns: minmax(170px, 240px) 1fr; gap: 1.25rem; align-items: start; padding: 1.1rem 0; border-top: 2px solid #d1fae5; }
+    .award-cat-title { font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", "Lucida Handwriting", cursive; font-style: italic; font-weight: 400; font-size: clamp(1.9rem, 4.5vw, 2.5rem); color: #064e3b; line-height: 1.1; text-align: left; margin: 0; padding: 0; border: none; }
+    .award-cat-sub { display: block; margin-top: 0.3rem; font-family: system-ui, -apple-system, sans-serif; font-style: normal; font-size: 0.85rem; color: #4b5563; }
+    .award-cat ul { margin: 0; padding-left: 1.25rem; }
+    .award-cat li { margin-bottom: 0.6rem; color: #374151; }
+    @media (max-width: 640px) { .award-cat { grid-template-columns: 1fr; gap: 0.5rem; } }
+
     /* Club page title doodles (only on the full-screen club pages) */
-    #club-page .editorial-title-row { position: relative; min-height: 8rem; overflow: hidden; padding: 1.2rem 0.9rem; }
-    #club-page .editorial-title-row > :not(.club-doodles) { position: relative; z-index: 1; }
+    #club-page .editorial-title-row, #zest-awards .editorial-title-row { position: relative; min-height: 8rem; overflow: hidden; padding: 1.2rem 0.9rem; }
+    #club-page .editorial-title-row > :not(.club-doodles), #zest-awards .editorial-title-row > :not(.club-doodles) { position: relative; z-index: 1; }
     .club-doodles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
     .cdoodle { position: absolute; width: 46px; height: 46px; fill: none; stroke: #16a34a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.45; }
     .cdoodle.lg { width: 58px; height: 58px; }
@@ -412,6 +421,76 @@
       <p class="club-page-body" id="clubPageDesc"></p>
       <div class="club-page-actions">
         <button class="back-btn" type="button" id="clubPageBackBtn">&larr; Back to Clubs</button>
+      </div>
+    </section>
+
+    <section id="zest-awards" class="menu-only">
+      <div class="editorial-title-row">
+        <div class="club-doodles" aria-hidden="true">
+          <svg class="cdoodle lg cd1" viewBox="0 0 60 60"><path d="M20 8h20v14a10 10 0 0 1-20 0zM20 12h-8c0 8 4 12 10 12M40 12h8c0 8-4 12-10 12M30 32v10M22 52h16M24 42h12v10H24z"/></svg>
+          <svg class="cdoodle cd2" viewBox="0 0 60 60"><path d="M20 6l10 18M40 6L30 24"/><circle cx="30" cy="38" r="13"/><path d="M30 31l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg>
+          <svg class="cdoodle cd3" viewBox="0 0 60 60"><path d="M30 6l7 16 17 2-13 12 4 17-15-9-15 9 4-17L6 24l17-2z"/></svg>
+          <svg class="cdoodle cd4" viewBox="0 0 60 60"><path d="M10 44l-2-24 14 12 8-16 8 16 14-12-2 24zM10 50h40"/></svg>
+          <svg class="cdoodle lg cd5" viewBox="0 0 60 60"><path d="M20 30h20v22H20zM4 40h16v12H4zM40 36h16v16H40zM30 10l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z"/></svg>
+          <svg class="cdoodle cd6" viewBox="0 0 60 60"><circle cx="30" cy="24" r="14"/><path d="M22 36l-4 16 12-6 12 6-4-16"/></svg>
+          <svg class="cdoodle cd7" viewBox="0 0 60 60"><path d="M30 6l7 16 17 2-13 12 4 17-15-9-15 9 4-17L6 24l17-2z"/></svg>
+          <svg class="cdoodle cd8" viewBox="0 0 60 60"><path d="M20 6l10 18M40 6L30 24"/><circle cx="30" cy="38" r="13"/><path d="M30 31l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg>
+        </div>
+        <svg class="editorial-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <line x1="25" y1="11" x2="9" y2="5"/>
+          <line x1="23" y1="20" x2="4" y2="19"/>
+          <line x1="25" y1="29" x2="10" y2="34"/>
+        </svg>
+        <h2 class="editorial-title">Zest Awards</h2>
+        <svg class="editorial-burst" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <line x1="7" y1="9" x2="22" y2="4"/>
+          <line x1="9" y1="18" x2="28" y2="19"/>
+          <line x1="7" y1="27" x2="23" y2="33"/>
+        </svg>
+      </div>
+      <p class="club-page-body">It is common for individuals with extraordinary performance in various sectors to receive recognition for their achievements. In a school like Mbita High, the student body thrives in a lot of sectors, some of which fall under the non-academic category. Through the MBC, Mbita High recognizes these high achievers through the Zest Awards, which mainly focus on appreciating students who put in the most effort in a particular field and emerge among the top.</p>
+      <p class="club-page-body" style="margin-top: 1rem;">The Zest Awards are split into five categories, with two award slots each:</p>
+
+      <div class="award-cats">
+        <div class="award-cat">
+          <h3 class="award-cat-title">Vienna Awards<span class="award-cat-sub">Musical category</span></h3>
+          <ul>
+            <li><strong>Golden Voice Award:</strong> Best vocalist, particularly in the school choir.</li>
+            <li><strong>Maestro Award:</strong> Best instrumentalist, particularly in the school band.</li>
+          </ul>
+        </div>
+
+        <div class="award-cat">
+          <h3 class="award-cat-title">Geneva Awards<span class="award-cat-sub">Scientific category</span></h3>
+          <ul>
+            <li><strong>Young Innovator:</strong> Best invention or innovative project, particularly in the Science Club.</li>
+            <li><strong>Witty Einstein:</strong> Extraordinary achievement in brain-stimulating activities.</li>
+          </ul>
+        </div>
+
+        <div class="award-cat">
+          <h3 class="award-cat-title">Lausanne Awards<span class="award-cat-sub">Sports category</span></h3>
+          <ul>
+            <li><strong>Sportsmanship Award:</strong> Best display of discipline and fair play.</li>
+            <li><strong>Record Breaker:</strong> Exceptional sporting performance.</li>
+          </ul>
+        </div>
+
+        <div class="award-cat">
+          <h3 class="award-cat-title">Geneva Civic Awards<span class="award-cat-sub">Leadership category</span></h3>
+          <ul>
+            <li><strong>Mandla Award:</strong> Outstanding community service.</li>
+            <li><strong>Young Diplomat:</strong> Best in conflict resolution and bringing people together.</li>
+          </ul>
+        </div>
+
+        <div class="award-cat">
+          <h3 class="award-cat-title">Athens Awards<span class="award-cat-sub">Literary category</span></h3>
+          <ul>
+            <li><strong>Wordsmith Award:</strong> Best self-authored literature piece.</li>
+            <li><strong>Orator of the Year:</strong> Best verbal presentation.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -736,7 +815,8 @@
         'broadcast-channel',
         'alumni-corner',
         'editorial',
-        'club-page'
+        'club-page',
+        'zest-awards'
       ]);
 
       function setMenuOpen(isOpen) {
@@ -1702,6 +1782,11 @@
         }
       });
 
+      /* Club links: tapping a club opens its full-screen page */
+      const clubPageTitle = document.getElementById('clubPageTitle');
+      const clubPageDesc = document.getElementById('clubPageDesc');
+      const clubPageBackBtn = document.getElementById('clubPageBackBtn');
+
       /* Themed doodles for each club's page title */
       const CLUB_ICONS = {
         peace: '<circle cx="30" cy="30" r="20"/><path d="M30 10v40M30 30L16 44M30 30l14 14"/>',
@@ -1791,11 +1876,6 @@
           return '<svg class="cdoodle' + size + ' cd' + (i + 1) + '" viewBox="0 0 60 60">' + (CLUB_ICONS[key] || CLUB_ICONS.spark) + '</svg>';
         }).join('');
       }
-
-      /* Club links: tapping a club opens its full-screen page */
-      const clubPageTitle = document.getElementById('clubPageTitle');
-      const clubPageDesc = document.getElementById('clubPageDesc');
-      const clubPageBackBtn = document.getElementById('clubPageBackBtn');
 
       document.querySelectorAll('#clubs .club-link > summary').forEach((summary) => {
         summary.addEventListener('click', (e) => {
